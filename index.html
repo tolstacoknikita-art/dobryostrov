@@ -116,7 +116,7 @@
       overflow-y: auto;
       -webkit-overflow-scrolling: touch;
       touch-action: pan-y;
-      padding: 8px 12px 12px;
+      padding: 8px 12px calc(24px + env(safe-area-inset-bottom, 0px));
       scrollbar-width: none;
     }
     .main-area::-webkit-scrollbar { display: none; }
@@ -578,7 +578,7 @@
       padding: 16px; display: flex; flex-direction: column; gap: 10px;
       box-shadow: 0 18px 42px rgba(29, 42, 35, 0.25);
     }
-    .modal-scroll { overflow-y: auto; display: flex; flex-direction: column; gap: 8px; padding-right: 2px; }
+    .modal-scroll { overflow-y: auto; -webkit-overflow-scrolling: touch; touch-action: pan-y; display: flex; flex-direction: column; gap: 8px; padding-right: 2px; }
     .modal-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
     .close-x {
       width: 30px; height: 30px; border-radius: 99px;
@@ -710,7 +710,7 @@
             <span id="fundHeartIcon" style="display:inline-flex;"></span>
             <span>Сезон 1 · Общий банк</span>
           </span>
-          <span id="fundProgressText" style="color:#2E6F5E;font-variant-numeric:tabular-nums;">0 / 10 000</span>
+          <span id="fundProgressText" style="color:#2E6F5E;font-variant-numeric:tabular-nums;white-space:nowrap;flex-shrink:0;">0 / 200 000</span>
         </div>
         <div class="fund-track"><div id="fundProgressBar" class="fund-fill" style="width:0%;"></div></div>
       </div>
@@ -835,11 +835,11 @@
             <span id="hubFundPct" style="font-size:11px;font-weight:800;background:rgba(255,255,255,0.2);padding:2px 8px;border-radius:99px;">0.0%</span>
           </div>
           <p style="font-size:11.5px;line-height:1.45;opacity:0.94;">
-            Просмотры рекламы наполняют общий банк сезона. После <strong>10 000 просмотров</strong> сообщество выберет благотворительный фонд в канале <strong>@dobryostrov</strong>.
+            Просмотры рекламы наполняют общий банк сезона. После <strong>200 000 просмотров</strong> сообщество выберет благотворительный фонд в канале <strong>@dobryostrov</strong>.
           </p>
           <div class="fund-track" style="background:rgba(0,0,0,0.22);"><div id="hubFundBar" class="fund-fill" style="background:#F4C95D;width:0%;"></div></div>
           <div style="display:flex;justify-content:space-between;font-size:10.5px;font-weight:700;opacity:0.92;">
-            <span id="hubFundCount">0 просм.</span><span>Цель: 10 000</span>
+            <span id="hubFundCount">0 просм.</span><span>Цель: 200 000</span>
           </div>
           <div class="prize-grid">
             <div class="prize-cell"><div style="font-size:9px;opacity:0.78;font-weight:700;">#1</div><div style="font-size:11.5px;font-weight:800;">5%</div></div>
@@ -895,7 +895,10 @@
             <span id="lbHeading" style="font-size:14px;font-weight:800;">Топ-5 игроков сезона</span>
             <span id="lbBadge" style="font-size:10px;font-weight:800;background:#E2F0EB;color:#2E6F5E;padding:2px 8px;border-radius:99px;">20% банка</span>
           </div>
-          <div id="supabaseSyncStatus" style="font-size:10.5px;font-weight:700;color:#637067;">Онлайн-база: подключение...</div>
+          <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;">
+            <div id="supabaseSyncStatus" style="font-size:10.5px;font-weight:700;color:#637067;min-width:0;flex:1;">Онлайн-база: подключение...</div>
+            <button id="supabaseRefreshBtn" type="button" onclick="manualRefreshSupabase()" style="background:#F3EFE4;color:#2E6F5E;border:1px solid #DFD7C5;border-radius:99px;padding:2px 8px;font-size:10px;font-weight:800;cursor:pointer;flex-shrink:0;white-space:nowrap;">↻ Обновить</button>
+          </div>
           <div id="leaderboardList" style="display:flex;flex-direction:column;gap:6px;"></div>
         </div>
 
@@ -1031,9 +1034,9 @@
     const SUPABASE_URL = "https://lixtaytjyuldzleldfmo.supabase.co";
     const SUPABASE_ANON_KEY = "eyJhbGciOiJIUzI1NiIsInJlZiI6ImxpeHRheXRqeXVsZHpsZWxkZm1vIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTc0NTYzNjMsImV4cCI6MjExMzAzMjM2M30.nsa3Y1kGWi5JTiHr7DbqTt3Brt_N1-uGpib7Ypc9wDw";
     const BOT_USERNAME = "dobryostrov_bot";
-    const FUND_GOAL = 10000;
+    const FUND_GOAL = 200000;
     const DAILY_AD_LIMIT = 2;
-    const TOTAL_LEVELS = 200;
+    const TOTAL_LEVELS = 300;
     const BOARD_SIZE = 6;
 
     function toInt(v, fallback = 0) {
@@ -1250,17 +1253,17 @@
     ];
 
     const BIOMES = [
-      { id: 'cozy',   name: 'Уютный остров',   bg: '#E2F0EB', color: '#2E6F5E', start: 1,   end: 50,  bosses: ['Туманное облачко', 'Сонный пень', 'Ворчливая туча', 'Лесной грибочек'] },
-      { id: 'beach',  name: 'Пляжный остров',  bg: '#FEF3C7', color: '#9A5004', start: 51,  end: 100, bosses: ['Солёный шквал', 'Песчаный вихрь', 'Кракен-волна', 'Коралловый краб'] },
-      { id: 'winter', name: 'Зимний остров',   bg: '#DBEAFE', color: '#1E40AF', start: 101, end: 150, bosses: ['Вьюга', 'Ледяной голем', 'Снежная буря', 'Морозный дух'] },
-      { id: 'cosmic', name: 'Звёздный остров', bg: '#EDE9FE', color: '#5B21B6', start: 151, end: 200, bosses: ['Пыльный метеор', 'Аномалия', 'Тень скуки', 'Лунный титан'] }
+      { id: 'cozy',   name: 'Уютный остров',   bg: '#E2F0EB', color: '#2E6F5E', start: 1,   end: 75,  bosses: ['Туманное облачко', 'Сонный пень', 'Ворчливая туча', 'Лесной грибочек'] },
+      { id: 'beach',  name: 'Пляжный остров',  bg: '#FEF3C7', color: '#9A5004', start: 76,  end: 150, bosses: ['Солёный шквал', 'Песчаный вихрь', 'Кракен-волна', 'Коралловый краб'] },
+      { id: 'winter', name: 'Зимний остров',   bg: '#DBEAFE', color: '#1E40AF', start: 151, end: 225, bosses: ['Вьюга', 'Ледяной голем', 'Снежная буря', 'Морозный дух'] },
+      { id: 'cosmic', name: 'Звёздный остров', bg: '#EDE9FE', color: '#5B21B6', start: 226, end: 300, bosses: ['Пыльный метеор', 'Аномалия', 'Тень скуки', 'Лунный титан'] }
     ];
 
     function getBiome(lvl) {
       const n = Math.max(1, toInt(lvl, 1));
-      if (n <= 50) return BIOMES[0];
-      if (n <= 100) return BIOMES[1];
-      if (n <= 150) return BIOMES[2];
+      if (n <= 75) return BIOMES[0];
+      if (n <= 150) return BIOMES[1];
+      if (n <= 225) return BIOMES[2];
       return BIOMES[3];
     }
 
@@ -1630,14 +1633,15 @@
       if (isFarm) {
         return {
           every: 3,
-          dmg: Math.max(10, Math.floor(14 * Math.pow(1.10, Math.min(n - 1, 40))))
+          dmg: Math.max(14, Math.floor(19 * Math.pow(1.105, Math.min(n - 1, 60))))
         };
       }
       const cfg = getLevelConfig(n);
       const isHard = cfg.isBoss || cfg.isMega || (cfg.mod && cfg.mod.type === 'blitz');
       const every = isHard ? 2 : 3;
-      const mult = cfg.isMega ? 1.5 : (cfg.isBoss ? 1.3 : 1.0);
-      const dmg = Math.max(12, Math.floor(18 * Math.pow(1.085, Math.min(n - 1, 199)) * mult));
+      const baseDmg = n === 1 ? 18 : (n === 2 ? 22 : (26 + 1.15 * n + 3 * Math.sqrt(n)));
+      const mult = cfg.isMega ? 1.40 : (cfg.isBoss ? 1.22 : 1.0);
+      const dmg = Math.max(16, Math.floor(baseDmg * mult));
       return { every, dmg };
     }
     function showSquadFloat(text, isHeal = false) {
@@ -1677,7 +1681,7 @@
       const isMega = n % 10 === 0;
       const isBoss = n % 5 === 0;
       const biome = getBiome(n);
-      const baseHp = Math.floor(105 * Math.pow(1.095, Math.min(n - 1, 199)));
+      const baseHp = n === 1 ? 115 : (n === 2 ? 145 : Math.floor(175 + 16 * n + 0.048 * n * n));
       let mod = null;
       if (isMega) {
         mod = { type: 'mega', label: 'МЕГА-БОСС', bg: '#EEF2FF', color: '#4338CA' };
@@ -1693,7 +1697,7 @@
         const tok = TOKENS[elemIdx];
         mod = { type: 'element', elemIdx, label: `${tok.name} ×1.5`, bg: '#F6F3EB', color: tok.color };
       }
-      const hpMult = isMega ? 2.35 : (isBoss ? 1.75 : (mod.type === 'blitz' ? 0.82 : 1.0));
+      const hpMult = isMega ? 1.65 : (isBoss ? 1.35 : (mod.type === 'blitz' ? 0.82 : 1.0));
       const maxHp = Math.floor(baseHp * hpMult);
       const maxShield = isBoss ? Math.floor(maxHp * (isMega ? 0.25 : 0.20)) : 0;
       const baseMoves = Math.min(20, 12 + Math.floor(n / 14) + (isBoss ? 2 : 0)) - (mod.type === 'blitz' ? 3 : 0);
@@ -3133,8 +3137,37 @@
       };
     }
 
+    let supabaseSyncInFlight = false;
+    let supabaseSyncQueued = false;
+
+    async function fetchWithTimeout(url, options = {}, timeoutMs = 8000) {
+      const ctrl = new AbortController();
+      const timer = setTimeout(() => ctrl.abort(), timeoutMs);
+      try {
+        return await fetch(url, { ...options, signal: ctrl.signal });
+      } finally {
+        clearTimeout(timer);
+      }
+    }
+
+    function manualRefreshSupabase() {
+      supabaseStatus = 'Онлайн-база: обновление...';
+      renderLeaderboard();
+      syncToSupabase(true);
+    }
+
     async function syncToSupabase(immediate = false) {
-      if (!SUPABASE_URL || !SUPABASE_ANON_KEY) return;
+      if (!SUPABASE_URL || !SUPABASE_ANON_KEY) {
+        supabaseStatus = 'Онлайн-база: не настроена';
+        renderLeaderboard();
+        return;
+      }
+      if (supabaseSyncInFlight) {
+        if (immediate) supabaseSyncQueued = true;
+        return;
+      }
+      supabaseSyncInFlight = true;
+      let pushErr = null;
       try {
         const player = getPlayerIdentity();
         const seasonPts = state.adsWatched * 10 + state.referrals * 25 + state.missionPoints;
@@ -3148,27 +3181,52 @@
           island_level: toInt(state.maxUnlockedLevel, 1),
           max_tier: toInt(state.farmWave, 1)
         };
-        await fetch(`${SUPABASE_URL}/rest/v1/players?on_conflict=id`, {
-          method: 'POST',
-          headers: { ...getSupabaseHeaders(), Prefer: 'resolution=merge-duplicates,return=minimal' },
-          body: JSON.stringify(payload)
-        });
-        stateDirty = false;
-        const res = await fetch(`${SUPABASE_URL}/rest/v1/players?select=id,name,season_points,game_score,ads_watched,referrals,island_level,max_tier`, {
+        try {
+          const postRes = await fetchWithTimeout(`${SUPABASE_URL}/rest/v1/players?on_conflict=id`, {
+            method: 'POST',
+            headers: { ...getSupabaseHeaders(), Prefer: 'resolution=merge-duplicates,return=minimal' },
+            body: JSON.stringify(payload)
+          }, 8000);
+          if (postRes.ok) {
+            stateDirty = false;
+          } else {
+            pushErr = `HTTP ${postRes.status}`;
+          }
+        } catch (pe) {
+          pushErr = pe && pe.name === 'AbortError' ? 'timeout' : 'network';
+        }
+
+        const res = await fetchWithTimeout(`${SUPABASE_URL}/rest/v1/players?select=id,name,season_points,game_score,ads_watched,referrals,island_level,max_tier`, {
           headers: getSupabaseHeaders()
-        });
+        }, 8000);
         if (res.ok) {
           const rows = await res.json();
           if (Array.isArray(rows)) {
             livePlayers = rows;
             sharedFundTotal = rows.reduce((a, r) => a + toInt(r.ads_watched), 0);
-            supabaseStatus = `Онлайн-база: подключена · игроков: ${rows.length}`;
+            supabaseStatus = pushErr
+              ? `Онлайн-база: чтение (${rows.length} игр., запись: ${pushErr})`
+              : `Онлайн-база: подключена · игроков: ${rows.length}`;
             renderHUD();
+          } else {
+            supabaseStatus = 'Онлайн-база: неверный ответ сервера';
+            renderLeaderboard();
           }
+        } else {
+          supabaseStatus = `Онлайн-база: ошибка (${res.status})`;
+          renderLeaderboard();
         }
       } catch (e) {
-        supabaseStatus = 'Онлайн-база: оффлайн-режим';
+        supabaseStatus = e && e.name === 'AbortError'
+          ? 'Онлайн-база: таймаут, нажми ↻'
+          : 'Онлайн-база: нет связи, нажми ↻';
         renderLeaderboard();
+      } finally {
+        supabaseSyncInFlight = false;
+        if (supabaseSyncQueued) {
+          supabaseSyncQueued = false;
+          setTimeout(() => syncToSupabase(true), 120);
+        }
       }
     }
 
@@ -3250,7 +3308,7 @@
     function renderHUD() {
       const totalFund = sharedFundTotal !== null ? Math.max(sharedFundTotal, state.adsWatched) : state.adsWatched;
       const pct = Math.min(100, (totalFund / FUND_GOAL) * 100);
-      setElText('fundProgressText', `${formatNum(totalFund)} / 10 000`);
+      setElText('fundProgressText', `${formatNum(totalFund)} / 200 000`);
       const bar = document.getElementById('fundProgressBar');
       if (bar) bar.style.width = `${pct.toFixed(2)}%`;
 
@@ -3285,7 +3343,7 @@
       document.getElementById('tabHub')?.classList.toggle('hidden', activeTab !== 'hub');
       document.getElementById('navIslandBtn')?.classList.toggle('active', activeTab === 'island');
       document.getElementById('navHubBtn')?.classList.toggle('active', activeTab === 'hub');
-      if (activeTab === 'hub') renderLeaderboard();
+      if (activeTab === 'hub') { renderLeaderboard(); syncToSupabase(true); }
     }
 
     function mountIcons() {
