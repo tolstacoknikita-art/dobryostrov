@@ -1,0 +1,2600 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <title>Добрый остров — Уютный остров добра</title>
+  <script async src="https://telegram.org/js/telegram-web-app.js"></script>
+  <script async src="https://sad.adsgram.ai/js/sad.min.js"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@500;600;700;800&family=Rubik:wght@600;700;800&display=swap" rel="stylesheet" media="print" onload="this.media='all'" />
+  <style>
+
+    /* Inline utility & reset styles (zero external CSS/Tailwind CDN dependency) */
+    h1, h2, h3, p { margin: 0; font-size: inherit; font-weight: inherit; }
+    button, input { font: inherit; color: inherit; }
+    button { background: transparent; border: 0; padding: 0; cursor: pointer; }
+    a { color: inherit; }
+    .hidden { display: none !important; }
+    .block { display: block; }
+    .inline-block { display: inline-block; }
+    .inline-flex { display: inline-flex; }
+    .flex { display: flex; }
+    .grid { display: grid; }
+    .flex-col { flex-direction: column; }
+    .flex-1 { flex: 1 1 0%; }
+    .shrink-0 { flex-shrink: 0; }
+    .items-center { align-items: center; }
+    .items-start { align-items: flex-start; }
+    .items-end { align-items: flex-end; }
+    .justify-center { justify-content: center; }
+    .justify-between { justify-content: space-between; }
+    .self-start { align-self: flex-start; }
+    .grid-cols-2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .grid-cols-3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+    .grid-cols-5 { grid-template-columns: repeat(5, minmax(0, 1fr)); }
+    .gap-1 { gap: 0.25rem; }
+    .gap-1\.5 { gap: 0.375rem; }
+    .gap-2 { gap: 0.5rem; }
+    .gap-2\.5 { gap: 0.625rem; }
+    .gap-3 { gap: 0.75rem; }
+    .space-y-1 > :not([hidden]) ~ :not([hidden]) { margin-top: 0.25rem; }
+    .space-y-1\.5 > :not([hidden]) ~ :not([hidden]) { margin-top: 0.375rem; }
+    .space-y-2 > :not([hidden]) ~ :not([hidden]) { margin-top: 0.5rem; }
+    .space-y-2\.5 > :not([hidden]) ~ :not([hidden]) { margin-top: 0.625rem; }
+    .space-y-3 > :not([hidden]) ~ :not([hidden]) { margin-top: 0.75rem; }
+    .space-y-4 > :not([hidden]) ~ :not([hidden]) { margin-top: 1rem; }
+    .relative { position: relative; }
+    .fixed { position: fixed; }
+    .inset-0 { inset: 0; }
+    .left-1\/2 { left: 50%; }
+    .bottom-20 { bottom: 5rem; }
+    .-translate-x-1\/2 { transform: translateX(-50%); }
+    .z-40 { z-index: 40; }
+    .z-50 { z-index: 50; }
+    .pointer-events-none { pointer-events: none; }
+    .w-1\.5 { width: 0.375rem; }
+    .w-5 { width: 1.25rem; }
+    .w-6 { width: 1.5rem; }
+    .w-8 { width: 2rem; }
+    .w-9 { width: 2.25rem; }
+    .w-10 { width: 2.5rem; }
+    .w-20 { width: 5rem; }
+    .w-full { width: 100%; }
+    .min-w-0 { min-width: 0; }
+    .max-w-full { max-width: 100%; }
+    .max-w-\[340px\] { max-width: 340px; }
+    .h-1\.5 { height: 0.375rem; }
+    .h-2 { height: 0.5rem; }
+    .h-2\.5 { height: 0.625rem; }
+    .h-5 { height: 1.25rem; }
+    .h-6 { height: 1.5rem; }
+    .h-8 { height: 2rem; }
+    .h-9 { height: 2.25rem; }
+    .h-10 { height: 2.5rem; }
+    .h-20 { height: 5rem; }
+    .h-full { height: 100%; }
+    .max-h-\[82dvh\] { max-height: 82dvh; }
+    .p-1 { padding: 0.25rem; }
+    .p-1\.5 { padding: 0.375rem; }
+    .p-2 { padding: 0.5rem; }
+    .p-2\.5 { padding: 0.625rem; }
+    .p-3 { padding: 0.75rem; }
+    .p-3\.5 { padding: 0.875rem; }
+    .p-4 { padding: 1rem; }
+    .p-5 { padding: 1.25rem; }
+    .px-0\.5 { padding-left: 0.125rem; padding-right: 0.125rem; }
+    .px-1 { padding-left: 0.25rem; padding-right: 0.25rem; }
+    .px-1\.5 { padding-left: 0.375rem; padding-right: 0.375rem; }
+    .px-2 { padding-left: 0.5rem; padding-right: 0.5rem; }
+    .px-2\.5 { padding-left: 0.625rem; padding-right: 0.625rem; }
+    .px-3 { padding-left: 0.75rem; padding-right: 0.75rem; }
+    .px-3\.5 { padding-left: 0.875rem; padding-right: 0.875rem; }
+    .px-4 { padding-left: 1rem; padding-right: 1rem; }
+    .py-0\.2 { padding-top: 1px; padding-bottom: 1px; }
+    .py-0\.5 { padding-top: 0.125rem; padding-bottom: 0.125rem; }
+    .py-1 { padding-top: 0.25rem; padding-bottom: 0.25rem; }
+    .py-1\.5 { padding-top: 0.375rem; padding-bottom: 0.375rem; }
+    .py-2 { padding-top: 0.5rem; padding-bottom: 0.5rem; }
+    .py-2\.5 { padding-top: 0.625rem; padding-bottom: 0.625rem; }
+    .pt-0\.5 { padding-top: 0.125rem; }
+    .pt-1\.5 { padding-top: 0.375rem; }
+    .pt-2 { padding-top: 0.5rem; }
+    .pb-1\.5 { padding-bottom: 0.375rem; }
+    .pb-4 { padding-bottom: 1rem; }
+    .pl-2\.5 { padding-left: 0.625rem; }
+    .pr-1 { padding-right: 0.25rem; }
+    .mx-auto { margin-left: auto; margin-right: auto; }
+    .mt-0\.5 { margin-top: 0.125rem; }
+    .mt-1 { margin-top: 0.25rem; }
+    .mt-1\.5 { margin-top: 0.375rem; }
+    .mt-2 { margin-top: 0.5rem; }
+    .mb-1 { margin-bottom: 0.25rem; }
+    .mb-1\.5 { margin-bottom: 0.375rem; }
+    .overflow-hidden { overflow: hidden; }
+    .overflow-y-auto { overflow-y: auto; }
+    .truncate { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+    .whitespace-nowrap { white-space: nowrap; }
+    .outline-none { outline: none; }
+    .rounded { border-radius: 0.25rem; }
+    .rounded-md { border-radius: 0.375rem; }
+    .rounded-lg { border-radius: 0.5rem; }
+    .rounded-xl { border-radius: 0.75rem; }
+    .rounded-2xl { border-radius: 1rem; }
+    .rounded-3xl { border-radius: 1.5rem; }
+    .rounded-full { border-radius: 9999px; }
+    .border { border-width: 1px; border-style: solid; }
+    .border-t { border-top-width: 1px; border-top-style: solid; }
+    .border-b { border-bottom-width: 1px; border-bottom-style: solid; }
+    .border-dashed { border-style: dashed; }
+    .text-left { text-align: left; }
+    .text-center { text-align: center; }
+    .text-right { text-align: right; }
+    .text-\[8px\] { font-size: 8px; }
+    .text-\[9px\] { font-size: 9px; }
+    .text-\[9\.5px\] { font-size: 9.5px; }
+    .text-\[10px\] { font-size: 10px; }
+    .text-\[10\.5px\] { font-size: 10.5px; }
+    .text-\[11px\] { font-size: 11px; }
+    .text-xs { font-size: 0.75rem; line-height: 1rem; }
+    .text-\[13px\] { font-size: 13px; }
+    .text-sm { font-size: 0.875rem; line-height: 1.25rem; }
+    .text-base { font-size: 1rem; line-height: 1.5rem; }
+    .text-2xl { font-size: 1.5rem; line-height: 2rem; }
+    .font-semibold { font-weight: 600; }
+    .font-bold { font-weight: 700; }
+    .font-extrabold { font-weight: 800; }
+    .uppercase { text-transform: uppercase; }
+    .underline { text-decoration-line: underline; }
+    .no-underline { text-decoration-line: none; }
+    .tracking-tight { letter-spacing: -0.025em; }
+    .tracking-wide { letter-spacing: 0.025em; }
+    .tracking-wider { letter-spacing: 0.05em; }
+    .leading-none { line-height: 1; }
+    .leading-tight { line-height: 1.25; }
+    .leading-snug { line-height: 1.375; }
+    .leading-relaxed { line-height: 1.625; }
+    .opacity-0 { opacity: 0; }
+    .opacity-100 { opacity: 1; }
+    .shadow-sm { box-shadow: 0 1px 2px 0 rgba(0, 0, 0, 0.05); }
+    .shadow-lg { box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -4px rgba(0, 0, 0, 0.1); }
+    .shadow-2xl { box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.25); }
+    .backdrop-blur-\[2px\] { backdrop-filter: blur(2px); -webkit-backdrop-filter: blur(2px); }
+    .backdrop-blur-sm { backdrop-filter: blur(4px); -webkit-backdrop-filter: blur(4px); }
+    .transition { transition-property: color, background-color, border-color, opacity, box-shadow, transform, filter; transition-duration: 150ms; }
+    .transition-all { transition-property: all; transition-duration: 150ms; }
+    .transition-opacity { transition-property: opacity; transition-duration: 150ms; }
+    .duration-200 { transition-duration: 200ms; }
+    .duration-500 { transition-duration: 500ms; }
+    .duration-1000 { transition-duration: 1000ms; }
+    .bg-transparent { background-color: transparent; }
+    .bg-white { background-color: #ffffff; }
+    .bg-white\/15 { background-color: rgba(255, 255, 255, 0.15); }
+    .bg-white\/20 { background-color: rgba(255, 255, 255, 0.2); }
+    .bg-white\/70 { background-color: rgba(255, 255, 255, 0.7); }
+    .bg-black\/15 { background-color: rgba(0, 0, 0, 0.15); }
+    .bg-\[\#1D2A23\] { background-color: #1D2A23; }
+    .bg-\[\#1D2A23\]\/45 { background-color: rgba(29, 42, 35, 0.45); }
+    .bg-\[\#1D2A23\]\/85 { background-color: rgba(29, 42, 35, 0.85); }
+    .bg-\[\#2E6F5E\] { background-color: #2E6F5E; }
+    .bg-\[\#D97706\] { background-color: #D97706; }
+    .bg-\[\#DC2626\] { background-color: #DC2626; }
+    .bg-\[\#E2F0EB\] { background-color: #E2F0EB; }
+    .bg-\[\#E3DDD0\] { background-color: #E3DDD0; }
+    .bg-\[\#E5E7EB\] { background-color: #E5E7EB; }
+    .bg-\[\#E5E7EB\]\/60 { background-color: rgba(229, 231, 235, 0.6); }
+    .bg-\[\#E6E0D3\] { background-color: #E6E0D3; }
+    .bg-\[\#EBE5D8\] { background-color: #EBE5D8; }
+    .bg-\[\#F3C6B6\] { background-color: #F3C6B6; }
+    .bg-\[\#F3C6B6\]\/50 { background-color: rgba(243, 198, 182, 0.5); }
+    .bg-\[\#F4C95D\] { background-color: #F4C95D; }
+    .bg-\[\#F4C95D\]\/35 { background-color: rgba(244, 201, 93, 0.35); }
+    .bg-\[\#F6F3EB\] { background-color: #F6F3EB; }
+    .bg-\[\#F6F3EB\]\/70 { background-color: rgba(246, 243, 235, 0.7); }
+    .bg-\[\#FEF2F2\] { background-color: #FEF2F2; }
+    .bg-\[\#FEF3C7\] { background-color: #FEF3C7; }
+    .bg-\[\#FEF3C7\]\/70 { background-color: rgba(254, 243, 199, 0.7); }
+    .bg-\[\#FFFDF9\] { background-color: #FFFDF9; }
+    .text-white { color: #ffffff; }
+    .text-white\/80 { color: rgba(255, 255, 255, 0.8); }
+    .text-white\/85 { color: rgba(255, 255, 255, 0.85); }
+    .text-white\/90 { color: rgba(255, 255, 255, 0.9); }
+    .text-\[\#1D2A23\] { color: #1D2A23; }
+    .text-\[\#2E6F5E\] { color: #2E6F5E; }
+    .text-\[\#4B5563\] { color: #4B5563; }
+    .text-\[\#637067\] { color: #637067; }
+    .text-\[\#991B1B\] { color: #991B1B; }
+    .text-\[\#9A3F29\] { color: #9A3F29; }
+    .text-\[\#9A5004\] { color: #9A5004; }
+    .text-\[\#B85A41\] { color: #B85A41; }
+    .text-\[\#B91C1C\] { color: #B91C1C; }
+    .text-\[\#FFFDF9\] { color: #FFFDF9; }
+    .border-\[\#225447\] { border-color: #225447; }
+    .border-\[\#2E6F5E\]\/25 { border-color: rgba(46, 111, 94, 0.25); }
+    .border-\[\#2E6F5E\]\/30 { border-color: rgba(46, 111, 94, 0.3); }
+    .border-\[\#9CA3AF\] { border-color: #9CA3AF; }
+    .border-\[\#9CA3AF\]\/50 { border-color: rgba(156, 163, 175, 0.5); }
+    .border-\[\#CFC6B4\] { border-color: #CFC6B4; }
+    .border-\[\#D97706\] { border-color: #D97706; }
+    .border-\[\#D97706\]\/30 { border-color: rgba(217, 119, 6, 0.3); }
+    .border-\[\#D97706\]\/40 { border-color: rgba(217, 119, 6, 0.4); }
+    .border-\[\#DDD5C4\] { border-color: #DDD5C4; }
+    .border-\[\#E07A5F\] { border-color: #E07A5F; }
+    .border-\[\#E07A5F\]\/45 { border-color: rgba(224, 122, 95, 0.45); }
+    .border-\[\#E3DDD0\] { border-color: #E3DDD0; }
+    .border-\[\#F59E0B\]\/40 { border-color: rgba(245, 158, 11, 0.4); }
+    .border-\[\#FECACA\] { border-color: #FECACA; }
+    .hover\:bg-white:hover { background-color: #ffffff; }
+    .hover\:bg-\[\#EBE5D8\]:hover { background-color: #EBE5D8; }
+    .hover\:bg-\[\#F6F3EB\]:hover { background-color: #F6F3EB; }
+    .hover\:bg-\[\#FEE2E2\]:hover { background-color: #FEE2E2; }
+    .hover\:underline:hover { text-decoration-line: underline; }
+    .hover\:brightness-95:hover { filter: brightness(0.95); }
+    :root {
+      --bg-outer: #EAE4D5;
+      --bg-main: #F6F3EB;
+      --bg-card: #FFFDF9;
+      --border-warm: #E3DDD0;
+      --text-main: #1D2A23;
+      --text-muted: #637067;
+      --sage: #2E6F5E;
+      --sage-lip: #1D4D40;
+      --amber: #D97706;
+      --amber-lip: #A65604;
+      --terracotta: #E07A5F;
+      --terracotta-lip: #B65840;
+    }
+
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+      user-select: none;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      height: 100%;
+      font-family: 'Manrope', -apple-system, BlinkMacSystemFont, sans-serif;
+      background: var(--bg-outer);
+      color: var(--text-main);
+      overflow: hidden;
+      touch-action: manipulation;
+    }
+
+    button {
+      touch-action: manipulation;
+    }
+
+    .safe-bottom-nav {
+      padding-bottom: max(8px, env(safe-area-inset-bottom));
+    }
+
+    h1, h2, h3, .font-display {
+      font-family: 'Rubik', 'Manrope', sans-serif;
+    }
+
+    .tabular-nums {
+      font-variant-numeric: tabular-nums;
+    }
+
+    .app-shell {
+      width: 100%;
+      max-width: 390px;
+      height: 100dvh;
+      margin: 0 auto;
+      background: var(--bg-main);
+      display: flex;
+      flex-direction: column;
+      position: relative;
+      overflow: hidden;
+      box-shadow: 0 20px 50px rgba(29, 42, 35, 0.14);
+    }
+
+    @media (min-width: 440px) {
+      body {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        padding: 12px;
+      }
+      .app-shell {
+        height: min(94dvh, 780px);
+        border-radius: 28px;
+        border: 1px solid #DCD4C4;
+      }
+    }
+
+    .craft-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-warm);
+    }
+
+    /* Tactile physical buttons */
+    .btn-tactile {
+      position: relative;
+      transition: transform 0.08s ease, border-bottom-width 0.08s ease, filter 0.12s ease;
+    }
+    .btn-tactile-sage {
+      background: var(--sage);
+      color: #FFFDF9;
+      border: 1px solid #245A4C;
+      border-bottom: 4px solid var(--sage-lip);
+    }
+    .btn-tactile-sage:active:not(:disabled) {
+      transform: translateY(2px);
+      border-bottom-width: 2px;
+    }
+    .btn-tactile-amber {
+      background: linear-gradient(180deg, #E58722 0%, #D97706 100%);
+      color: #FFFDF9;
+      border: 1px solid #B86205;
+      border-bottom: 4px solid var(--amber-lip);
+    }
+    .btn-tactile-amber:active:not(:disabled) {
+      transform: translateY(2px);
+      border-bottom-width: 2px;
+    }
+    .btn-tactile-terra {
+      background: linear-gradient(180deg, #E8876D 0%, #D96B4F 100%);
+      color: #FFFDF9;
+      border: 1px solid #C25A40;
+      border-bottom: 4px solid var(--terracotta-lip);
+    }
+    .btn-tactile-terra:active:not(:disabled) {
+      transform: translateY(2px);
+      border-bottom-width: 2px;
+    }
+    .btn-tactile-soft {
+      background: #FFFDF9;
+      color: var(--text-main);
+      border: 1px solid var(--border-warm);
+      border-bottom: 3px solid #D5CCB9;
+    }
+    .btn-tactile-soft:active:not(:disabled) {
+      transform: translateY(1px);
+      border-bottom-width: 2px;
+    }
+    .btn-tactile:disabled {
+      opacity: 0.5;
+      cursor: not-allowed;
+    }
+
+    .grid-board {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 5px;
+      padding: 6px;
+      width: 100%;
+      max-width: min(100%, 40dvh);
+      margin: 0 auto;
+      background: #EBE5D8;
+      border-radius: 18px;
+      border: 1px solid #DDD5C4;
+      box-shadow: inset 0 2px 5px rgba(29, 42, 35, 0.06);
+      touch-action: pan-y;
+      position: relative;
+    }
+
+    .grid-cell {
+      aspect-ratio: 1 / 1;
+      border-radius: 12px;
+      background: rgba(255, 253, 249, 0.55);
+      border: 1.5px dashed #CFC6B4;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+      touch-action: pan-y;
+      transition: transform 0.14s ease, background-color 0.15s ease, border-color 0.15s ease;
+    }
+
+    .grid-cell.move-candidate {
+      border-color: rgba(46, 111, 94, 0.45);
+      background: rgba(226, 240, 235, 0.45);
+      cursor: pointer;
+    }
+
+    .grid-cell.move-candidate::after {
+      content: '';
+      width: 8px;
+      height: 8px;
+      border-radius: 99px;
+      background: rgba(46, 111, 94, 0.45);
+    }
+
+    .grid-cell.has-tile {
+      border-style: solid;
+      border-color: transparent;
+      background: transparent;
+    }
+
+    .grid-cell.highlight-merge {
+      border-color: #D97706 !important;
+      border-style: solid !important;
+      background: #FEF3C7 !important;
+      transform: scale(1.04);
+    }
+
+    .grid-cell.highlight-move {
+      border-color: #2E6F5E !important;
+      background: #E2F0EB !important;
+    }
+
+    .tile-card {
+      width: 100%;
+      height: 100%;
+      border-radius: 14px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: space-between;
+      position: relative;
+      cursor: grab;
+      background: var(--bg-card);
+      border: 1px solid #DFD8C8;
+      border-bottom: 3px solid #CCC3B0;
+      box-shadow: 0 2px 6px rgba(29, 42, 35, 0.06);
+      transition: transform 0.15s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.15s ease;
+      padding: 2px 2px 2px;
+      border-radius: 12px;
+      overflow: hidden;
+      touch-action: pan-y;
+    }
+
+    .tile-card:active {
+      cursor: grabbing;
+    }
+
+    .tile-card.selected {
+      transform: translateY(-2px) scale(1.04);
+      border-color: #D97706;
+      border-bottom-color: #B45309;
+      box-shadow: 0 0 0 2.5px rgba(217, 119, 6, 0.45), 0 8px 16px rgba(29, 42, 35, 0.12);
+      z-index: 5;
+    }
+
+    .tile-card.match-candidate {
+      border-color: #D97706;
+      border-bottom-color: #B45309;
+      background: #FFFBEB;
+      box-shadow: 0 0 0 2px rgba(217, 119, 6, 0.25);
+      animation: matchPulse 1.3s ease-in-out infinite;
+    }
+
+    @keyframes matchPulse {
+      0%, 100% { transform: scale(1); }
+      50% { transform: scale(1.03); }
+    }
+
+    .tile-card.dragging-source {
+      opacity: 0.28;
+      transform: scale(0.92);
+    }
+
+    .tile-card.just-merged {
+      animation: popMerge 0.38s cubic-bezier(0.34, 1.56, 0.64, 1);
+    }
+
+    .tile-card.just-spawned {
+      animation: popSpawn 0.26s cubic-bezier(0.34, 1.56, 0.64, 1);
+    }
+
+    @keyframes popMerge {
+      0% { transform: scale(0.62); }
+      55% { transform: scale(1.13); }
+      100% { transform: scale(1); }
+    }
+
+    @keyframes popSpawn {
+      0% { transform: scale(0.45); opacity: 0; }
+      100% { transform: scale(1); opacity: 1; }
+    }
+
+    .drag-ghost {
+      position: fixed;
+      pointer-events: none;
+      z-index: 100;
+      width: 74px;
+      height: 74px;
+      transform: translate(-50%, -50%) scale(1.1);
+      filter: drop-shadow(0 12px 18px rgba(29, 42, 35, 0.22));
+    }
+
+    .float-coin {
+      position: absolute;
+      pointer-events: none;
+      font-weight: 800;
+      font-size: 11px;
+      color: #9A5004;
+      background: rgba(255, 253, 249, 0.92);
+      border: 1px solid #E8D9BE;
+      padding: 1px 6px;
+      border-radius: 99px;
+      z-index: 30;
+      animation: floatUp 0.95s ease-out forwards;
+      white-space: nowrap;
+      box-shadow: 0 2px 6px rgba(29, 42, 35, 0.08);
+    }
+
+    .float-coin.boosted {
+      color: #B45309;
+      background: #FEF3C7;
+      border-color: #F59E0B;
+      font-size: 12px;
+    }
+
+    @keyframes floatUp {
+      0% { opacity: 0; transform: translate(-50%, 4px) scale(0.82); }
+      20% { opacity: 1; transform: translate(-50%, -6px) scale(1.04); }
+      100% { opacity: 0; transform: translate(-50%, -32px) scale(0.95); }
+    }
+
+    .merge-particle {
+      position: absolute;
+      width: 7px;
+      height: 7px;
+      border-radius: 99px;
+      pointer-events: none;
+      z-index: 28;
+      animation: particleBurst 0.55s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+    }
+
+    @keyframes particleBurst {
+      0% { opacity: 1; transform: translate(-50%, -50%) scale(1); }
+      100% { opacity: 0; transform: translate(calc(-50% + var(--tx)), calc(-50% + var(--ty))) scale(0.2); }
+    }
+
+    .scroll-area {
+      flex: 1 1 0%;
+      min-height: 0;
+      overflow-y: auto;
+      -webkit-overflow-scrolling: touch;
+      touch-action: pan-y;
+      scrollbar-width: none;
+    }
+    .scroll-area::-webkit-scrollbar {
+      display: none;
+    }
+
+    .x2-pulse {
+      animation: pulseGlow 1.6s infinite;
+    }
+    @keyframes pulseGlow {
+      0%, 100% { box-shadow: 0 0 0 0 rgba(217, 119, 6, 0.35); }
+      50% { box-shadow: 0 0 0 7px rgba(217, 119, 6, 0); }
+    }
+  </style>
+</head>
+<body>
+  <div class="app-shell" id="appShell">
+    <!-- Compact Top HUD -->
+    <header class="px-3 pt-2 pb-1.5 bg-[#FFFDF9] border-b border-[#E3DDD0] shrink-0 space-y-1.5">
+      <div class="flex items-center justify-between gap-2">
+        <div class="flex items-center gap-2.5">
+          <div class="w-9 h-9 rounded-xl bg-[#2E6F5E] border border-[#225447] flex items-center justify-center shadow-sm shrink-0" id="headerEmblem"></div>
+          <div>
+            <h1 class="text-[15px] font-extrabold leading-tight text-[#1D2A23] tracking-tight">Добрый остров</h1>
+            <a href="https://t.me/dobryostrov" target="_blank" rel="noopener" class="inline-block text-[11px] font-semibold text-[#2E6F5E] hover:underline leading-none">@dobryostrov</a>
+          </div>
+        </div>
+        <div class="flex items-center gap-1.5">
+          <button id="soundToggleBtn" type="button" title="Звук" class="btn-tactile btn-tactile-soft w-8 h-8 rounded-xl flex items-center justify-center"></button>
+          <button id="settingsBtn" type="button" title="Настройки и информация" class="btn-tactile btn-tactile-soft w-8 h-8 rounded-xl flex items-center justify-center"></button>
+        </div>
+      </div>
+
+      <!-- Charity Goal Progress -->
+      <div class="bg-[#F6F3EB] border border-[#E3DDD0] rounded-xl px-2.5 py-1">
+        <div class="flex items-center justify-between text-[11px] font-bold mb-1">
+          <span class="text-[#1D2A23] flex items-center gap-1.5">
+            <span id="fundHeartIcon" class="inline-flex"></span>
+            <span>Сезон 1 · Накопить первый общий банк</span>
+          </span>
+          <span id="fundProgressText" class="text-[#2E6F5E] tabular-nums">0 / 10 000 просм.</span>
+        </div>
+        <div class="w-full h-2 bg-[#E6E0D3] rounded-full overflow-hidden">
+          <div id="fundProgressBar" class="h-full bg-[#2E6F5E] rounded-full transition-all duration-500" style="width: 0%;"></div>
+        </div>
+      </div>
+
+      <!-- Crisp Stats Strip -->
+      <div class="grid grid-cols-3 gap-1.5">
+        <div class="bg-[#F6F3EB] border border-[#E3DDD0] rounded-xl px-2 py-1 flex items-center gap-1.5">
+          <span id="statCoinIcon" class="shrink-0"></span>
+          <div class="min-w-0">
+            <span class="block text-[9px] font-bold text-[#637067] uppercase tracking-wider leading-none">Монеты</span>
+            <span id="coinsDisplay" class="block text-[13px] font-extrabold text-[#1D2A23] tabular-nums truncate mt-0.5">30</span>
+          </div>
+        </div>
+        <div class="bg-[#F6F3EB] border border-[#E3DDD0] rounded-xl px-2 py-1 flex items-center gap-1.5">
+          <span id="statIncomeIcon" class="shrink-0"></span>
+          <div class="min-w-0">
+            <span class="text-[9px] font-bold text-[#637067] uppercase tracking-wider leading-none flex items-center gap-1">
+              <span>Доход/с</span>
+              <span id="x2Badge" class="hidden px-1 bg-[#D97706] text-white rounded text-[8px] font-extrabold">×2</span>
+            </span>
+            <span id="incomeDisplay" class="block text-[13px] font-extrabold text-[#2E6F5E] tabular-nums truncate mt-0.5">+2</span>
+          </div>
+        </div>
+        <div class="bg-[#F6F3EB] border border-[#E3DDD0] rounded-xl px-2 py-1 flex items-center gap-1.5">
+          <span id="statHeartIcon" class="shrink-0"></span>
+          <div class="min-w-0">
+            <span class="block text-[9px] font-bold text-[#637067] uppercase tracking-wider leading-none">Вклад</span>
+            <span id="contributionDisplay" class="block text-[13px] font-extrabold text-[#B85A41] tabular-nums truncate mt-0.5">0</span>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="scroll-area px-3 py-1.5">
+      <!-- TAB 1: ОСТРОВ -->
+      <section id="tabCity" class="space-y-1.5">
+        <!-- Dismissible 1-line Welcome Hint -->
+        <div id="welcomeHint" class="hidden flex items-center justify-between gap-2 bg-[#E2F0EB] border border-[#2E6F5E]/25 rounded-xl px-2.5 py-1 text-[10.5px] font-semibold text-[#1D2A23]">
+          <span class="truncate">Соединяй одинаковые постройки, открывай новые уровни и двигай Общий Фонд</span>
+          <button id="dismissWelcomeBtn" type="button" class="w-5 h-5 rounded-md bg-white/70 hover:bg-white text-[#2E6F5E] font-bold flex items-center justify-center shrink-0">✕</button>
+        </div>
+
+        <!-- Island Header & Perk -->
+        <div class="space-y-1">
+          <div class="flex items-center justify-between text-xs gap-1">
+            <div class="flex items-center gap-1 min-w-0">
+              <span id="islandBadge" class="inline-flex items-center gap-1 font-bold text-[#1D2A23] bg-[#FFFDF9] border border-[#E3DDD0] px-2 py-0.5 rounded-lg truncate">
+                <span id="islandBadgeIcon" class="inline-flex"></span>
+                <span id="islandBadgeText" class="truncate">Остров #1: Уютный остров</span>
+              </span>
+              <span id="cycleBadge" class="hidden text-[10px] font-extrabold px-1.5 py-0.5 rounded-md bg-[#FEF3C7] border border-[#F59E0B]/40 text-[#9A5004] shrink-0">Круг 2</span>
+              <span id="prestigeMultBadge" class="hidden text-[10px] font-extrabold px-1.5 py-0.5 rounded-md bg-[#E2F0EB] border border-[#2E6F5E]/30 text-[#2E6F5E] shrink-0">×1.5</span>
+            </div>
+            <div class="flex items-center gap-1.5 shrink-0">
+              <button id="missionsBtn" type="button" class="relative inline-flex items-center gap-1 px-2 py-0.5 rounded-lg bg-[#FEF3C7] border border-[#D97706]/30 text-[#9A5004] font-bold text-[11px] hover:brightness-95 transition">
+                <span id="missionsBtnLabel">Задания 0/3</span>
+                <span id="missionsDot" class="hidden w-1.5 h-1.5 rounded-full bg-[#D97706]"></span>
+              </button>
+              <button id="guideBtn" type="button" class="text-[#2E6F5E] font-bold hover:underline text-xs">Уровни →</button>
+            </div>
+          </div>
+          <div id="islandPerkBadge" class="flex items-center gap-1.5 text-[11px] font-semibold text-[#637067] bg-[#FFFDF9] border border-[#E3DDD0] rounded-lg px-2 py-0.5 truncate">
+            <span id="perkIcon" class="inline-flex shrink-0"></span>
+            <span id="perkText" class="truncate">Перк: Базовый уют (+0% доп. бонусов, чистый старт)</span>
+          </div>
+        </div>
+
+        <!-- 4x4 Merge Grid -->
+        <div id="gridBoard" class="grid-board"></div>
+
+        <!-- Tactile Action Buttons -->
+        <div class="space-y-1.5">
+          <button id="prestigeBtn" type="button" class="hidden btn-tactile btn-tactile-amber w-full py-2 px-3.5 rounded-2xl font-bold text-xs flex items-center justify-between">
+            <span class="flex items-center gap-2 text-left">
+              <span id="prestigeShipIcon" class="inline-flex"></span>
+              <span>Переехать на новый остров</span>
+            </span>
+            <span class="bg-black/15 px-2 py-0.5 rounded-lg text-[11px] font-extrabold whitespace-nowrap">+50% доход навсегда</span>
+          </button>
+
+          <div class="flex items-center gap-1.5">
+            <button id="buyTileBtn" type="button" class="btn-tactile btn-tactile-sage flex-1 min-w-0 py-1.5 px-3 rounded-xl font-bold text-[13px] flex items-center justify-between gap-2">
+              <span class="flex items-center gap-2 min-w-0">
+                <span id="buyTileSvg" class="w-6 h-6 rounded-lg bg-white/15 flex items-center justify-center shrink-0"></span>
+                <span id="buyTileLabel" class="truncate">Росток (Ур.1)</span>
+              </span>
+              <span id="buyCostLabel" class="bg-black/15 px-2 py-0.5 rounded-lg text-xs font-extrabold tabular-nums shrink-0">15</span>
+            </button>
+            <button id="sellTileBtn" type="button" class="hidden btn-tactile btn-tactile-soft shrink-0 py-1.5 px-2.5 rounded-xl font-bold text-[11px] text-[#B91C1C] flex items-center gap-1 whitespace-nowrap">
+              <span id="sellTileLabel">Убрать +5</span>
+            </button>
+          </div>
+
+          <button id="watchAdBtn" type="button" class="btn-tactile btn-tactile-terra w-full py-1.5 px-3 rounded-xl font-bold text-[13px] flex items-center justify-between">
+            <span class="flex items-center gap-2 text-left min-w-0">
+              <span id="adPlayIcon" class="w-6 h-6 rounded-lg bg-white/20 flex items-center justify-center shrink-0"></span>
+              <span class="min-w-0">
+                <span id="adTitleLabel" class="block leading-tight text-[13px]">Реклама ×2 (2/2 на сегодня)</span>
+                <span id="adSubLabel" class="block text-[10px] font-semibold text-white/90 leading-tight truncate">×2 доход на 30с + бонус +1 вклад</span>
+              </span>
+            </span>
+            <span id="adTimerLabel" class="bg-black/15 px-2.5 py-0.5 rounded-lg text-xs font-extrabold whitespace-nowrap shrink-0">+1 вклад</span>
+          </button>
+        </div>
+      </section>
+
+      <!-- TAB 2: ТОП-5 И РЕФЕРАЛЫ -->
+      <section id="tabLeaderboard" class="hidden space-y-2.5 pb-4">
+        <div class="grid grid-cols-2 gap-1.5 bg-[#EBE5D8] p-1 rounded-xl border border-[#DDD5C4]">
+          <button id="subTabSeasonBtn" type="button" class="py-1.5 px-2 rounded-lg bg-[#FFFDF9] text-[#1D2A23] shadow-sm font-bold text-xs transition">
+            Сезон (Призы)
+          </button>
+          <button id="subTabGameBtn" type="button" class="py-1.5 px-2 rounded-lg text-[#637067] font-semibold text-xs transition">
+            Топ игры
+          </button>
+        </div>
+
+        <div class="bg-[#2E6F5E] text-[#FFFDF9] border border-[#225447] rounded-2xl p-3.5 shadow-sm">
+          <div class="flex items-center justify-between mb-1.5">
+            <span id="userScoreTitle" class="text-[11px] font-bold uppercase tracking-wider text-white/80">Твой сезон</span>
+            <span id="userRankBadge" class="px-2.5 py-0.5 rounded-full bg-white/20 text-white text-xs font-extrabold">Место #6</span>
+          </div>
+          <div class="flex items-end justify-between gap-2">
+            <div>
+              <p id="userScoreDisplay" class="text-2xl font-extrabold leading-none tabular-nums">0 очк.</p>
+              <p id="userScoreHint" class="text-[11px] text-white/85 mt-1">10 очк. за рекламу · 25 очк. за реферала</p>
+            </div>
+            <div id="userScoreBreakdown" class="text-right text-[11px] font-semibold bg-black/15 rounded-xl px-2.5 py-1.5 tabular-nums">
+              <div>Реклама: <span id="scoreAdsCount">0</span> × 10</div>
+              <div>Друзья: <span id="scoreRefsCount">0</span> × 25</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="craft-card rounded-2xl p-3.5 space-y-2">
+          <div class="flex items-center justify-between">
+            <h2 id="leaderboardHeading" class="text-sm font-extrabold text-[#1D2A23] flex items-center gap-1.5">
+              <span id="lbTitleIcon" class="inline-flex"></span>
+              <span>Топ-5 игроков сезона</span>
+            </h2>
+            <span id="leaderboardBadge" class="text-[10px] font-bold px-2 py-0.5 rounded-full bg-[#E2F0EB] text-[#2E6F5E]">20% банка призов</span>
+          </div>
+          <p id="supabaseSyncStatus" class="text-[10.5px] font-semibold text-[#637067] leading-none">Онлайн-база: подключение...</p>
+          <div id="leaderboardList" class="space-y-1.5"></div>
+        </div>
+
+        <div class="craft-card rounded-2xl p-3.5 space-y-2.5">
+          <div class="flex items-center justify-between">
+            <h3 class="text-sm font-extrabold text-[#1D2A23] flex items-center gap-1.5">
+              <span id="refUsersIcon" class="inline-flex"></span>
+              <span>Пригласи друзей</span>
+            </h3>
+            <span id="referralCountBadge" class="text-xs font-extrabold px-2.5 py-0.5 rounded-full bg-[#E2F0EB] text-[#2E6F5E]">Друзей: 0</span>
+          </div>
+          <p class="text-xs text-[#637067] leading-relaxed">
+            Делись ссылкой на остров — за каждого активного друга ты получаешь <strong class="text-[#1D2A23]">+25 очков</strong> в рейтинг Топ-5.
+          </p>
+          <p class="text-[11px] text-[#2E6F5E] bg-[#E2F0EB]/60 border border-[#2E6F5E]/25 rounded-lg px-2.5 py-1.5 leading-snug font-semibold">
+            Друг засчитается в Топ-5 (+25 очк.), когда проведёт 2 минуты в игре и сделает 3 слияния или посмотрит рекламу.
+          </p>
+          <div class="flex items-center gap-1.5 bg-[#F6F3EB] border border-[#E3DDD0] rounded-xl p-1.5 pl-2.5">
+            <input id="referralLinkInput" type="text" readonly value="https://t.me/dobryostrov_bot?startapp=ref_user" class="bg-transparent text-xs font-semibold text-[#1D2A23] w-full outline-none truncate" />
+            <button id="copyRefBtn" type="button" class="btn-tactile btn-tactile-soft shrink-0 px-2.5 py-1 rounded-lg text-xs font-bold">
+              Копировать
+            </button>
+          </div>
+          <button id="shareRefBtn" type="button" class="btn-tactile btn-tactile-sage w-full py-2.5 px-3 rounded-xl font-bold text-xs flex items-center justify-center gap-1.5">
+            <span>Поделиться ссылкой</span>
+          </button>
+        </div>
+      </section>
+
+      <!-- TAB 3: ОТЧЁТЫ -->
+      <section id="tabReports" class="hidden space-y-2.5 pb-4">
+        <div class="bg-[#2E6F5E] text-[#FFFDF9] border border-[#225447] rounded-2xl p-4 shadow-sm">
+          <div class="flex items-center gap-2 mb-1.5">
+            <span id="reportShieldIcon" class="inline-flex"></span>
+            <h2 class="text-base font-extrabold">Прозрачность фонда</h2>
+          </div>
+          <p class="text-xs leading-relaxed text-white/90">
+            Просмотры рекламы помогают закрывать благотворительную цель сезона, а <strong>Топ-5 игроков сезона</strong> получают денежные призы. Вы не тратите реальные деньги — каждый просмотр приближает общую цель.
+          </p>
+        </div>
+
+        <div class="craft-card rounded-2xl p-3.5 space-y-2.5">
+          <div class="flex items-center justify-between">
+            <span class="text-xs font-extrabold text-[#637067] uppercase tracking-wide">Объявление Сезона 1</span>
+            <span class="px-2 py-0.5 rounded-full bg-[#E2F0EB] text-[#2E6F5E] text-[11px] font-bold">Сбор открыт</span>
+          </div>
+          <div>
+            <h3 class="text-sm font-bold text-[#1D2A23]">Сезон 1 · Накопить первый общий банк</h3>
+            <p class="text-xs text-[#637067] mt-1 leading-relaxed">
+              Сейчас мы накапливаем первый общий банк за счёт просмотров рекламы. Как только закроем цель в 10 000 просмотров и получим выплату, вместе в канале <a href="https://t.me/dobryostrov" target="_blank" rel="noopener" class="font-bold text-[#2E6F5E] underline">@dobryostrov</a> выберем, куда направить помощь, и опубликуем отчёт и чеки.
+            </p>
+          </div>
+          <div class="space-y-1">
+            <div class="flex justify-between text-xs font-bold text-[#1D2A23] tabular-nums">
+              <span id="reportFundCount">0 просм.</span>
+              <span id="reportFundPct">0.0%</span>
+            </div>
+            <div class="w-full h-2.5 bg-[#EBE5D8] rounded-full overflow-hidden">
+              <div id="reportFundBar" class="h-full bg-[#2E6F5E] rounded-full transition-all duration-500" style="width: 0%;"></div>
+            </div>
+          </div>
+          <div class="pt-1.5 border-t border-[#E3DDD0] flex items-center justify-between text-xs">
+            <span class="text-[#637067]">Твой личный вклад:</span>
+            <span id="reportUserContribution" class="font-extrabold text-[#B85A41] tabular-nums">0 просмотров</span>
+          </div>
+          <a href="https://t.me/dobryostrov" target="_blank" rel="noopener" class="btn-tactile btn-tactile-sage w-full py-2 px-3 rounded-xl font-bold text-xs flex items-center justify-center gap-1.5 no-underline">
+            <span>Открыть канал @dobryostrov</span>
+          </a>
+        </div>
+
+        <div class="space-y-2">
+          <h3 class="text-xs font-extrabold text-[#637067] uppercase tracking-wide px-1">Призы и отчётность</h3>
+
+          <div class="craft-card rounded-2xl p-3.5 flex items-start gap-3">
+            <div id="receiptIcon1" class="w-10 h-10 rounded-xl bg-[#F6F3EB] border border-[#E3DDD0] flex items-center justify-center shrink-0"></div>
+            <div class="flex-1 min-w-0">
+              <div class="flex items-center justify-between gap-2">
+                <p class="text-xs font-bold text-[#1D2A23]">Призы Топ-5 игрокам сезона</p>
+                <span class="text-[10px] font-bold px-2 py-0.5 rounded-full bg-[#FEF3C7] text-[#9A5004]">20% банка</span>
+              </div>
+              <div class="grid grid-cols-5 gap-1 mt-2 text-center tabular-nums">
+                <div class="rounded-lg py-1 px-0.5 bg-[#F4C95D]/35 border border-[#D97706]/40">
+                  <span class="block text-[9px] font-bold text-[#9A5004]">1</span>
+                  <span class="block text-[10.5px] font-extrabold text-[#1D2A23]">5%</span>
+                </div>
+                <div class="rounded-lg py-1 px-0.5 bg-[#E5E7EB]/60 border border-[#9CA3AF]/50">
+                  <span class="block text-[9px] font-bold text-[#4B5563]">2</span>
+                  <span class="block text-[10.5px] font-extrabold text-[#1D2A23]">4,5%</span>
+                </div>
+                <div class="rounded-lg py-1 px-0.5 bg-[#F3C6B6]/50 border border-[#E07A5F]/45">
+                  <span class="block text-[9px] font-bold text-[#9A3F29]">3</span>
+                  <span class="block text-[10.5px] font-extrabold text-[#1D2A23]">4%</span>
+                </div>
+                <div class="rounded-lg py-1 px-0.5 bg-[#F6F3EB] border border-[#E3DDD0]">
+                  <span class="block text-[9px] font-bold text-[#637067]">4</span>
+                  <span class="block text-[10.5px] font-extrabold text-[#1D2A23]">3,5%</span>
+                </div>
+                <div class="rounded-lg py-1 px-0.5 bg-[#F6F3EB] border border-[#E3DDD0]">
+                  <span class="block text-[9px] font-bold text-[#637067]">5</span>
+                  <span class="block text-[10.5px] font-extrabold text-[#1D2A23]">3%</span>
+                </div>
+              </div>
+              <p class="text-[10.5px] text-[#637067] mt-1.5 leading-snug">
+                Итоги подводятся по завершении Сезона 1.
+              </p>
+            </div>
+          </div>
+
+          <div class="craft-card border-dashed rounded-2xl p-3.5 flex items-start gap-3">
+            <div id="receiptIcon2" class="w-10 h-10 rounded-xl bg-[#F6F3EB] border border-[#E3DDD0] flex items-center justify-center shrink-0"></div>
+            <div class="flex-1 min-w-0">
+              <div class="flex items-center justify-between gap-2">
+                <p class="text-xs font-bold text-[#1D2A23]">Отчёт и чеки Сезона 1</p>
+                <span class="text-[10px] font-bold px-2 py-0.5 rounded-full bg-[#F6F3EB] text-[#637067]">После 10 000</span>
+              </div>
+              <p class="text-[11px] text-[#637067] mt-1">Платёжные документы и фотоотчёт будут опубликованы здесь и в канале <a href="https://t.me/dobryostrov" target="_blank" rel="noopener" class="font-bold text-[#2E6F5E] underline">@dobryostrov</a>.</p>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- Bottom Navigation -->
+    <nav class="safe-bottom-nav px-3 pt-2 bg-[#FFFDF9] border-t border-[#E3DDD0] grid grid-cols-3 gap-1.5 shrink-0">
+      <button id="navCityBtn" type="button" class="py-2 px-1 rounded-xl bg-[#E2F0EB] text-[#2E6F5E] font-bold text-[11px] flex items-center justify-center gap-1.5 transition whitespace-nowrap">
+        <span id="navCityIcon" class="inline-flex"></span>
+        <span>Остров</span>
+      </button>
+      <button id="navTopBtn" type="button" class="py-2 px-1 rounded-xl text-[#637067] hover:bg-[#F6F3EB] font-semibold text-[11px] flex items-center justify-center gap-1.5 transition whitespace-nowrap">
+        <span id="navTopIcon" class="inline-flex"></span>
+        <span>Топ-5 и Рефералы</span>
+      </button>
+      <button id="navReportsBtn" type="button" class="py-2 px-1 rounded-xl text-[#637067] hover:bg-[#F6F3EB] font-semibold text-[11px] flex items-center justify-center gap-1.5 transition whitespace-nowrap">
+        <span id="navReportsIcon" class="inline-flex"></span>
+        <span>Отчёты</span>
+      </button>
+    </nav>
+
+    <!-- Toast Notification -->
+    <div id="toast" class="pointer-events-none fixed left-1/2 -translate-x-1/2 bottom-20 z-50 px-4 py-2 rounded-full bg-[#1D2A23] text-[#FFFDF9] text-xs font-semibold shadow-lg opacity-0 transition-opacity duration-200 whitespace-nowrap"></div>
+
+    <!-- Simulated Ad Overlay -->
+    <div id="adOverlay" class="hidden fixed inset-0 z-50 bg-[#1D2A23]/85 backdrop-blur-sm flex items-center justify-center p-4">
+      <div class="w-full max-w-[340px] bg-[#FFFDF9] border border-[#E3DDD0] rounded-3xl p-5 text-center shadow-2xl space-y-4">
+        <div class="flex items-center justify-between text-xs text-[#637067] font-bold">
+          <span>РЕКЛАМНЫЙ БЛОК</span>
+          <span id="adCountdownBadge" class="px-2.5 py-0.5 rounded-full bg-[#FEF3C7] text-[#9A5004] font-extrabold tabular-nums">3 сек</span>
+        </div>
+        <div id="adOverlayIcon" class="w-20 h-20 mx-auto rounded-2xl bg-[#F6F3EB] border border-[#E3DDD0] flex items-center justify-center"></div>
+        <div>
+          <h3 class="text-base font-extrabold text-[#1D2A23]">Идёт поддержка Доброго острова</h3>
+          <p class="text-xs text-[#637067] mt-1">Ваш просмотр пополняет Общий Фонд и удваивает доход острова.</p>
+        </div>
+        <div class="w-full h-2 bg-[#EBE5D8] rounded-full overflow-hidden">
+          <div id="adProgressBar" class="h-full bg-[#2E6F5E] transition-all duration-1000" style="width: 0%;"></div>
+        </div>
+        <button id="claimAdBtn" type="button" disabled class="btn-tactile btn-tactile-sage w-full py-2.5 rounded-2xl font-bold text-sm">
+          Подождите 3...
+        </button>
+      </div>
+    </div>
+
+    <!-- Settings / Info Modal -->
+    <div id="settingsModal" class="hidden fixed inset-0 z-40 bg-[#1D2A23]/45 backdrop-blur-[2px] flex items-center justify-center p-4">
+      <div class="w-full max-w-[340px] bg-[#FFFDF9] border border-[#E3DDD0] rounded-3xl p-5 shadow-2xl space-y-4">
+        <div class="flex items-center justify-between">
+          <h3 class="text-base font-extrabold text-[#1D2A23]">О Добром острове</h3>
+          <button id="closeSettingsBtn" type="button" class="w-8 h-8 rounded-full bg-[#F6F3EB] hover:bg-[#EBE5D8] text-[#1D2A23] flex items-center justify-center text-sm font-bold">✕</button>
+        </div>
+        <p class="text-xs text-[#637067] leading-relaxed">
+          Развивайте уютный остров, объединяйте одинаковые постройки, открывайте новые уровни и участвуйте в сезонном рейтинге Топ-5.
+        </p>
+        <div class="bg-[#F6F3EB] border border-[#E3DDD0] rounded-2xl p-3 space-y-1.5 text-xs">
+          <div class="flex justify-between">
+            <span class="text-[#637067]">Платформа:</span>
+            <span id="tgStatusText" class="font-bold text-[#1D2A23]">Браузер (демо)</span>
+          </div>
+          <div class="flex justify-between">
+            <span class="text-[#637067]">Сохранение:</span>
+            <span class="font-bold text-[#2E6F5E]">Автоматическое</span>
+          </div>
+        </div>
+        <div id="resetConfirmBox" class="hidden bg-[#FEF2F2] border border-[#FECACA] rounded-2xl p-3 space-y-2">
+          <p class="text-xs font-bold text-[#991B1B]">Точно сбросить весь прогресс острова?</p>
+          <div class="grid grid-cols-2 gap-2">
+            <button id="confirmResetBtn" type="button" class="py-2 rounded-xl bg-[#DC2626] text-white text-xs font-bold">Да, сбросить</button>
+            <button id="cancelResetBtn" type="button" class="py-2 rounded-xl bg-white border border-[#E3DDD0] text-[#1D2A23] text-xs font-semibold">Отмена</button>
+          </div>
+        </div>
+        <div class="space-y-2">
+          <button id="askResetBtn" type="button" class="w-full py-2.5 rounded-xl bg-[#FEF2F2] hover:bg-[#FEE2E2] border border-[#FECACA] text-[#B91C1C] font-bold text-xs transition">
+            Сбросить прогресс
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Daily Missions Modal -->
+    <div id="missionsModal" class="hidden fixed inset-0 z-40 bg-[#1D2A23]/45 backdrop-blur-[2px] flex items-center justify-center p-4">
+      <div class="w-full max-w-[340px] bg-[#FFFDF9] border border-[#E3DDD0] rounded-3xl p-5 shadow-2xl space-y-3">
+        <div class="flex items-center justify-between">
+          <div>
+            <h3 class="text-base font-extrabold text-[#1D2A23]">Задания дня</h3>
+            <p class="text-[11px] text-[#637067]">Бонусные монеты и очки в рейтинг Топ-5</p>
+          </div>
+          <button id="closeMissionsBtn" type="button" class="w-8 h-8 rounded-full bg-[#F6F3EB] hover:bg-[#EBE5D8] text-[#1D2A23] flex items-center justify-center text-sm font-bold">✕</button>
+        </div>
+        <div id="missionsList" class="space-y-2"></div>
+      </div>
+    </div>
+
+    <!-- Tiers Guide Modal -->
+    <div id="guideModal" class="hidden fixed inset-0 z-40 bg-[#1D2A23]/45 backdrop-blur-[2px] flex items-center justify-center p-4">
+      <div class="w-full max-w-[340px] bg-[#FFFDF9] border border-[#E3DDD0] rounded-3xl p-5 shadow-2xl space-y-3 max-h-[82dvh] flex flex-col">
+        <div class="flex items-center justify-between shrink-0">
+          <h3 class="text-base font-extrabold text-[#1D2A23]">Уровни острова</h3>
+          <button id="closeGuideBtn" type="button" class="w-8 h-8 rounded-full bg-[#F6F3EB] hover:bg-[#EBE5D8] text-[#1D2A23] flex items-center justify-center text-sm font-bold">✕</button>
+        </div>
+        <div id="guideList" class="overflow-y-auto space-y-2 pr-1"></div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      function showFatalError(msg) {
+        try {
+          if (document.getElementById('fatalErrorBanner')) return;
+          var el = document.createElement('div');
+          el.id = 'fatalErrorBanner';
+          el.style.cssText = 'position:fixed;top:8px;left:8px;right:8px;z-index:99999;background:#FEF2F2;color:#991B1B;border:1px solid #FECACA;border-radius:12px;padding:10px 12px;font:600 12px/1.4 sans-serif;box-shadow:0 8px 24px rgba(0,0,0,0.15);';
+          el.textContent = 'Ошибка загрузки: ' + msg;
+          (document.body || document.documentElement).appendChild(el);
+        } catch (_) {}
+      }
+      window.addEventListener('error', function (ev) {
+        if (ev && ev.message) showFatalError(ev.message);
+      });
+      window.addEventListener('unhandledrejection', function (ev) {
+        if (ev && ev.reason) showFatalError(String(ev.reason.message || ev.reason));
+      });
+    })();
+
+    // =========================================================================
+    // КОНФИГУРАЦИЯ ADSGRAM: вставьте ваш Block ID из кабинета Adsgram.ai
+    // Пока указано "PASTE_YOUR_BLOCK_ID_HERE", работает 3-сек демо-реклама.
+    // =========================================================================
+    const ADSGRAM_BLOCK_ID = "PASTE_YOUR_BLOCK_ID_HERE";
+    const SUPABASE_URL = "https://lixtaytjyuldzleldfmo.supabase.co";
+    const SUPABASE_ANON_KEY = "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImxpeHRheXRqeXVsZHpsZWxkZm1vIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTc0NTYzNjMsImV4cCI6MjExMzAzMjM2M30.nsa3Y1kGWi5JTiHr7DbqTt3Brt_N1-uGpib7Ypc9wDw";
+
+    // Safe Telegram WebApp initialization (works even when telegram-web-app.js loads async)
+    let tg = window.Telegram?.WebApp;
+    function initTelegramWebApp() {
+      tg = window.Telegram?.WebApp;
+      if (tg) {
+        try {
+          tg.ready();
+          tg.expand();
+          tg.disableVerticalSwipes?.();
+        } catch (e) {}
+      }
+    }
+    initTelegramWebApp();
+    window.addEventListener('load', initTelegramWebApp);
+
+    const STORAGE_KEY = 'dobrograd_save_v1';
+    const FUND_GOAL = 10000;
+    const BASE_FUND = 0;
+    const DAILY_AD_LIMIT = 2;
+
+    function getTodayKey() {
+      const d = new Date();
+      return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
+    }
+
+    // Clean custom inline SVG icons (zero raw OS emojis)
+    const ICONS = {
+      emblem: '<svg width="20" height="20" viewBox="0 0 24 24" fill="none"><path d="M4 17C4 14.2 7.6 12 12 12C16.4 12 20 14.2 20 17V19H4V17Z" fill="#A7D7C5"/><path d="M12 4L7 9.5H10V13H14V9.5H17L12 4Z" fill="#FFFDF9"/><circle cx="17.5" cy="6.5" r="2" fill="#F4C95D"/></svg>',
+      coin: '<svg width="16" height="16" viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="9" fill="#F4C95D" stroke="#B45309" stroke-width="1.8"/><circle cx="12" cy="12" r="5" stroke="#B45309" stroke-width="1.4" stroke-dasharray="2 2"/></svg>',
+      income: '<svg width="16" height="16" viewBox="0 0 24 24" fill="none"><path d="M4 17L9.5 11.5L13.5 15L20 7.5" stroke="#2E6F5E" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/><path d="M15 7.5H20V12.5" stroke="#2E6F5E" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>',
+      heart: '<svg width="15" height="15" viewBox="0 0 24 24" fill="none"><path d="M12 20.5C12 20.5 4 15.2 4 9.5C4 6.8 6.1 4.8 8.7 4.8C10.3 4.8 11.6 5.6 12 6.7C12.4 5.6 13.7 4.8 15.3 4.8C17.9 4.8 20 6.8 20 9.5C20 15.2 12 20.5 12 20.5Z" fill="#E07A5F" stroke="#B85A41" stroke-width="1.6"/></svg>',
+      heartSmall: '<svg width="13" height="13" viewBox="0 0 24 24" fill="none"><path d="M12 20.5C12 20.5 4 15.2 4 9.5C4 6.8 6.1 4.8 8.7 4.8C10.3 4.8 11.6 5.6 12 6.7C12.4 5.6 13.7 4.8 15.3 4.8C17.9 4.8 20 6.8 20 9.5C20 15.2 12 20.5 12 20.5Z" fill="#2E6F5E"/></svg>',
+      soundOn: '<svg width="16" height="16" viewBox="0 0 24 24" fill="none"><path d="M11 5L6 9H3V15H6L11 19V5Z" fill="#2E6F5E"/><path d="M15.5 8.5C16.8 9.8 16.8 14.2 15.5 15.5M18.5 6C21 8.8 21 15.2 18.5 18" stroke="#2E6F5E" stroke-width="2" stroke-linecap="round"/></svg>',
+      soundOff: '<svg width="16" height="16" viewBox="0 0 24 24" fill="none"><path d="M11 5L6 9H3V15H6L11 19V5Z" fill="#637067"/><path d="M16 9L21 15M21 9L16 15" stroke="#637067" stroke-width="2" stroke-linecap="round"/></svg>',
+      settings: '<svg width="16" height="16" viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="3" stroke="#1D2A23" stroke-width="2"/><path d="M19.4 15A1.65 1.65 0 0 0 19.7 16.8L19.8 16.9A2 2 0 1 1 17 19.7L16.9 19.6A1.65 1.65 0 0 0 15 19.4A1.65 1.65 0 0 0 14 20.9V21A2 2 0 1 1 10 21V20.9A1.65 1.65 0 0 0 9 19.4A1.65 1.65 0 0 0 7.2 19.7L7.1 19.8A2 2 0 1 1 4.3 17L4.4 16.9A1.65 1.65 0 0 0 4.6 15A1.65 1.65 0 0 0 3.1 14H3A2 2 0 1 1 3 10H3.1A1.65 1.65 0 0 0 4.6 9A1.65 1.65 0 0 0 4.3 7.2L4.2 7.1A2 2 0 1 1 7 4.3L7.1 4.4A1.65 1.65 0 0 0 9 4.6H9.1A1.65 1.65 0 0 0 10 3.1V3A2 2 0 1 1 14 3V3.1A1.65 1.65 0 0 0 15 4.6A1.65 1.65 0 0 0 16.8 4.3L16.9 4.2A2 2 0 1 1 19.7 7L19.6 7.1A1.65 1.65 0 0 0 19.4 9V9.1A1.65 1.65 0 0 0 20.9 10H21A2 2 0 1 1 21 14H20.9A1.65 1.65 0 0 0 19.4 15Z" stroke="#1D2A23" stroke-width="1.6"/></svg>',
+      island: '<svg width="14" height="14" viewBox="0 0 24 24" fill="none"><path d="M3 18C6 15.5 18 15.5 21 18" stroke="#2E6F5E" stroke-width="2" stroke-linecap="round"/><path d="M12 16V8M12 8C10 6 7 6.5 6 8.5C8 8.5 10.5 8.5 12 8ZM12 8C14 5.5 17 6 18 8C16 8 13.5 8.5 12 8Z" stroke="#2E6F5E" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>',
+      sparkle: '<svg width="13" height="13" viewBox="0 0 24 24" fill="none"><path d="M12 3L14.2 9.8L21 12L14.2 14.2L12 21L9.8 14.2L3 12L9.8 9.8L12 3Z" fill="#D97706"/></svg>',
+      trophy: '<svg width="15" height="15" viewBox="0 0 24 24" fill="none"><path d="M7 4H17V10C17 12.8 14.8 15 12 15C9.2 15 7 12.8 7 10V4Z" stroke="currentColor" stroke-width="2"/><path d="M7 6H4V9C4 10.7 5.3 12 7 12M17 6H20V9C20 10.7 18.7 12 17 12M12 15V19M8 20H16" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>',
+      chart: '<svg width="15" height="15" viewBox="0 0 24 24" fill="none"><rect x="4" y="12" width="4" height="8" rx="1" fill="currentColor" opacity="0.5"/><rect x="10" y="7" width="4" height="13" rx="1" fill="currentColor" opacity="0.8"/><rect x="16" y="4" width="4" height="16" rx="1" fill="currentColor"/></svg>',
+      play: '<svg width="14" height="14" viewBox="0 0 24 24" fill="none"><path d="M7 5L19 12L7 19V5Z" fill="#FFFDF9"/></svg>',
+      ship: '<svg width="15" height="15" viewBox="0 0 24 24" fill="none"><path d="M4 17L7 20H17L20 17H4Z" fill="#FFFDF9"/><path d="M12 4V16M12 5L18 14H12V5Z" stroke="#FFFDF9" stroke-width="2" stroke-linejoin="round"/></svg>',
+      shield: '<svg width="18" height="18" viewBox="0 0 24 24" fill="none"><path d="M12 3L4 6.5V12C4 16.8 7.4 20.6 12 22C16.6 20.6 20 16.8 20 12V6.5L12 3Z" fill="#A7D7C5" stroke="#FFFDF9" stroke-width="1.6"/><path d="M9 12L11 14L15 10" stroke="#1D2A23" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>',
+      receipt: '<svg width="18" height="18" viewBox="0 0 24 24" fill="none"><path d="M6 3H18V21L15 19L12 21L9 19L6 21V3Z" stroke="#2E6F5E" stroke-width="1.8" stroke-linejoin="round"/><path d="M9 8H15M9 12H15M9 16H12" stroke="#2E6F5E" stroke-width="1.8" stroke-linecap="round"/></svg>',
+      users: '<svg width="16" height="16" viewBox="0 0 24 24" fill="none"><circle cx="9" cy="8" r="3.5" stroke="#2E6F5E" stroke-width="1.8"/><path d="M3 19C3 16 5.7 14 9 14C12.3 14 15 16 15 19" stroke="#2E6F5E" stroke-width="1.8" stroke-linecap="round"/><circle cx="17" cy="9" r="2.5" stroke="#637067" stroke-width="1.6"/><path d="M16 14.5C18.5 14.8 20.5 16.4 20.5 19" stroke="#637067" stroke-width="1.6" stroke-linecap="round"/></svg>',
+      lock: '<svg width="18" height="18" viewBox="0 0 24 24" fill="none"><rect x="5" y="11" width="14" height="9" rx="2" stroke="#637067" stroke-width="1.8"/><path d="M8 11V7.5C8 5.3 9.8 3.5 12 3.5C14.2 3.5 16 5.3 16 7.5V11" stroke="#637067" stroke-width="1.8"/></svg>',
+      adFilm: '<svg width="34" height="34" viewBox="0 0 24 24" fill="none"><rect x="3" y="5" width="18" height="14" rx="3" fill="#E2F0EB" stroke="#2E6F5E" stroke-width="1.8"/><path d="M10 9.5L15 12L10 14.5V9.5Z" fill="#2E6F5E"/></svg>'
+    };
+
+    const BIOMES = [{"id": "cozy", "name": "Уютный остров", "perk": "Базовый уют (+0% доп. бонусов, чистый старт)", "tiers": [null, {"tier": 1, "name": "Росток", "income": 1}, {"tier": 2, "name": "Травинка", "income": 2}, {"tier": 3, "name": "Клевер", "income": 2}, {"tier": 4, "name": "Ромашка", "income": 4}, {"tier": 5, "name": "Подсолнух", "income": 6}, {"tier": 6, "name": "Куст сирени", "income": 9}, {"tier": 7, "name": "Саженец", "income": 14}, {"tier": 8, "name": "Дерево", "income": 21}, {"tier": 9, "name": "Сосна", "income": 33}, {"tier": 10, "name": "Яблоня", "income": 52}, {"tier": 11, "name": "Скворечник", "income": 80}, {"tier": 12, "name": "Кормушка", "income": 124}, {"tier": 13, "name": "Будка", "income": 192}, {"tier": 14, "name": "Кошачий домик", "income": 298}, {"tier": 15, "name": "Кроличья норка", "income": 462}, {"tier": 16, "name": "Беседка", "income": 716}, {"tier": 17, "name": "Лавочка", "income": 1110}, {"tier": 18, "name": "Фонарь", "income": 1720}, {"tier": 19, "name": "Клумба", "income": 2667}, {"tier": 20, "name": "Теплица", "income": 4133}, {"tier": 21, "name": "Пчелиная пасека", "income": 6407}, {"tier": 22, "name": "Колодец", "income": 9930}, {"tier": 23, "name": "Мельница", "income": 15392}, {"tier": 24, "name": "Пекарня", "income": 23858}, {"tier": 25, "name": "Чайная", "income": 36979}, {"tier": 26, "name": "Книжная лавка", "income": 57318}, {"tier": 27, "name": "Мастерская", "income": 88843}, {"tier": 28, "name": "Школа добра", "income": 137707}, {"tier": 29, "name": "Ветклиника", "income": 213446}, {"tier": 30, "name": "Приют", "income": 330841}, {"tier": 31, "name": "Пруд с утками", "income": 512803}, {"tier": 32, "name": "Мостик", "income": 794845}, {"tier": 33, "name": "Тропа здоровья", "income": 1232010}, {"tier": 34, "name": "Фруктовый сад", "income": 1909616}, {"tier": 35, "name": "Оранжерея", "income": 2959905}, {"tier": 36, "name": "Парк", "income": 4587852}, {"tier": 37, "name": "Детская площадка", "income": 7111171}, {"tier": 38, "name": "Скейт-парк", "income": 11022315}, {"tier": 39, "name": "Музыкальная сцена", "income": 17084589}, {"tier": 40, "name": "Фестиваль", "income": 26481113}, {"tier": 41, "name": "Музей природы", "income": 41045725}, {"tier": 42, "name": "Община", "income": 63620873}, {"tier": 43, "name": "Эко-ферма", "income": 98612353}, {"tier": 44, "name": "Солнечная башня", "income": 152849148}, {"tier": 45, "name": "Заповедник", "income": 236916179}, {"tier": 46, "name": "Озеро надежды", "income": 367220077}, {"tier": 47, "name": "Сад мира", "income": 569191120}, {"tier": 48, "name": "Дворец уюта", "income": 882246236}, {"tier": 49, "name": "Центр добра", "income": 1367481665}, {"tier": 50, "name": "Фонтан добра", "income": 2119596581}]}, {"id": "beach", "name": "Пляжный остров", "perk": "Морской бриз (+25% монет за каждое объединение)", "tiers": [null, {"tier": 1, "name": "Ракушка", "income": 1}, {"tier": 2, "name": "Морская звезда", "income": 2}, {"tier": 3, "name": "Галька", "income": 2}, {"tier": 4, "name": "Краб", "income": 4}, {"tier": 5, "name": "Водоросль", "income": 6}, {"tier": 6, "name": "Пальма", "income": 9}, {"tier": 7, "name": "Кокос", "income": 14}, {"tier": 8, "name": "Ананас", "income": 21}, {"tier": 9, "name": "Зонтик", "income": 33}, {"tier": 10, "name": "Шезлонг", "income": 52}, {"tier": 11, "name": "Доска для сёрфа", "income": 80}, {"tier": 12, "name": "Спасательный круг", "income": 124}, {"tier": 13, "name": "Песочный замок", "income": 192}, {"tier": 14, "name": "Волейбольная сетка", "income": 298}, {"tier": 15, "name": "Бунгало", "income": 462}, {"tier": 16, "name": "Смузи-бар", "income": 716}, {"tier": 17, "name": "Фруктовая лавка", "income": 1110}, {"tier": 18, "name": "Гамак", "income": 1720}, {"tier": 19, "name": "Лодка", "income": 2667}, {"tier": 20, "name": "Каяк", "income": 4133}, {"tier": 21, "name": "Катамаран", "income": 6407}, {"tier": 22, "name": "Причал", "income": 9930}, {"tier": 23, "name": "Рыбацкая хижина", "income": 15392}, {"tier": 24, "name": "Коралловый риф", "income": 23858}, {"tier": 25, "name": "Черепаший берег", "income": 36979}, {"tier": 26, "name": "Лагуна", "income": 57318}, {"tier": 27, "name": "Маяк", "income": 88843}, {"tier": 28, "name": "Яхт-клуб", "income": 137707}, {"tier": 29, "name": "Аквапарк", "income": 213446}, {"tier": 30, "name": "Океанариум", "income": 330841}, {"tier": 31, "name": "Дельфинарий", "income": 512803}, {"tier": 32, "name": "Китовая бухта", "income": 794845}, {"tier": 33, "name": "Остров фламинго", "income": 1232010}, {"tier": 34, "name": "Водопад", "income": 1909616}, {"tier": 35, "name": "Тропический сад", "income": 2959905}, {"tier": 36, "name": "Пляжный кинотеатр", "income": 4587852}, {"tier": 37, "name": "Летняя сцена", "income": 7111171}, {"tier": 38, "name": "Отель у моря", "income": 11022315}, {"tier": 39, "name": "Термы", "income": 17084589}, {"tier": 40, "name": "Парусная регата", "income": 26481113}, {"tier": 41, "name": "Морской заповедник", "income": 41045725}, {"tier": 42, "name": "Королевский пляж", "income": 63620873}, {"tier": 43, "name": "Подводный грот", "income": 98612353}, {"tier": 44, "name": "Радужный риф", "income": 152849148}, {"tier": 45, "name": "Солнечный мыс", "income": 236916179}, {"tier": 46, "name": "Гавань мечты", "income": 367220077}, {"tier": 47, "name": "Перламутровая бухта", "income": 569191120}, {"tier": 48, "name": "Небесный прибой", "income": 882246236}, {"tier": 49, "name": "Оазис океана", "income": 1367481665}, {"tier": 50, "name": "Жемчужный замок", "income": 2119596581}]}, {"id": "winter", "name": "Зимний остров", "perk": "Зимнее чудо (буст от рекламы длится 45 сек вместо 30 сек)", "tiers": [null, {"tier": 1, "name": "Снежок", "income": 1}, {"tier": 2, "name": "Сосулька", "income": 2}, {"tier": 3, "name": "Иней", "income": 2}, {"tier": 4, "name": "Шишка", "income": 4}, {"tier": 5, "name": "Рябина", "income": 6}, {"tier": 6, "name": "Ёлка", "income": 9}, {"tier": 7, "name": "Венок", "income": 14}, {"tier": 8, "name": "Гирлянда", "income": 21}, {"tier": 9, "name": "Свеча", "income": 33}, {"tier": 10, "name": "Варежки", "income": 52}, {"tier": 11, "name": "Снеговик", "income": 80}, {"tier": 12, "name": "Снежная крепость", "income": 124}, {"tier": 13, "name": "Ледяная горка", "income": 192}, {"tier": 14, "name": "Санки", "income": 298}, {"tier": 15, "name": "Лыжня", "income": 462}, {"tier": 16, "name": "Какао-бар", "income": 716}, {"tier": 17, "name": "Пряничный дом", "income": 1110}, {"tier": 18, "name": "Пекарня пирогов", "income": 1720}, {"tier": 19, "name": "Тёплый очаг", "income": 2667}, {"tier": 20, "name": "Вязаный шатёр", "income": 4133}, {"tier": 21, "name": "Оленья упряжка", "income": 6407}, {"tier": 22, "name": "Почта Деда Мороза", "income": 9930}, {"tier": 23, "name": "Фабрика игрушек", "income": 15392}, {"tier": 24, "name": "Каток", "income": 23858}, {"tier": 25, "name": "Хоккейная арена", "income": 36979}, {"tier": 26, "name": "Фигурный павильон", "income": 57318}, {"tier": 27, "name": "Снежный лабиринт", "income": 88843}, {"tier": 28, "name": "Хрустальный мост", "income": 137707}, {"tier": 29, "name": "Морозный фонтан", "income": 213446}, {"tier": 30, "name": "Заснеженный парк", "income": 330841}, {"tier": 31, "name": "Избушка лесника", "income": 512803}, {"tier": 32, "name": "Горячий источник", "income": 794845}, {"tier": 33, "name": "Шале", "income": 1232010}, {"tier": 34, "name": "Канатная дорога", "income": 1909616}, {"tier": 35, "name": "Горнолыжный склон", "income": 2959905}, {"tier": 36, "name": "Зимний сад", "income": 4587852}, {"tier": 37, "name": "Ледяная галерея", "income": 7111171}, {"tier": 38, "name": "Театр сказок", "income": 11022315}, {"tier": 39, "name": "Колокольня", "income": 17084589}, {"tier": 40, "name": "Часовая башня", "income": 26481113}, {"tier": 41, "name": "Ледяной терем", "income": 41045725}, {"tier": 42, "name": "Снежный экспресс", "income": 63620873}, {"tier": 43, "name": "Полярная станция", "income": 98612353}, {"tier": 44, "name": "Заполярный маяк", "income": 152849148}, {"tier": 45, "name": "Хрустальный дворец", "income": 236916179}, {"tier": 46, "name": "Зимняя ярмарка", "income": 367220077}, {"tier": 47, "name": "Остров пингвинов", "income": 569191120}, {"tier": 48, "name": "Снежная звезда", "income": 882246236}, {"tier": 49, "name": "Купол тепла", "income": 1367481665}, {"tier": 50, "name": "Северное сияние", "income": 2119596581}]}, {"id": "cosmic", "name": "Звёздный остров", "perk": "Космический импульс (20% шанс ×2 монет при слиянии)", "tiers": [null, {"tier": 1, "name": "Метеорит", "income": 1}, {"tier": 2, "name": "Звёздная пыль", "income": 2}, {"tier": 3, "name": "Лунный камень", "income": 2}, {"tier": 4, "name": "Кристалл", "income": 4}, {"tier": 5, "name": "Искра", "income": 6}, {"tier": 6, "name": "Спутник", "income": 9}, {"tier": 7, "name": "Антенна", "income": 14}, {"tier": 8, "name": "Солнечная панель", "income": 21}, {"tier": 9, "name": "Ровер", "income": 33}, {"tier": 10, "name": "Дрон", "income": 52}, {"tier": 11, "name": "Капсула", "income": 80}, {"tier": 12, "name": "Шлюз", "income": 124}, {"tier": 13, "name": "Лунная база", "income": 192}, {"tier": 14, "name": "Марсианский сад", "income": 298}, {"tier": 15, "name": "Биокупол", "income": 462}, {"tier": 16, "name": "Гидропоника", "income": 716}, {"tier": 17, "name": "Лаборатория", "income": 1110}, {"tier": 18, "name": "Реактор света", "income": 1720}, {"tier": 19, "name": "Космопорт", "income": 2667}, {"tier": 20, "name": "Стартовая площадка", "income": 4133}, {"tier": 21, "name": "Орбитальный лифт", "income": 6407}, {"tier": 22, "name": "Космический док", "income": 9930}, {"tier": 23, "name": "Обсерватория", "income": 15392}, {"tier": 24, "name": "Планетарий", "income": 23858}, {"tier": 25, "name": "Радиотелескоп", "income": 36979}, {"tier": 26, "name": "Станция Мира", "income": 57318}, {"tier": 27, "name": "Эко-станция", "income": 88843}, {"tier": 28, "name": "Солнечный парус", "income": 137707}, {"tier": 29, "name": "Астероидный мост", "income": 213446}, {"tier": 30, "name": "Квантовый маяк", "income": 330841}, {"tier": 31, "name": "Туманность добра", "income": 512803}, {"tier": 32, "name": "Кольца Сатурна", "income": 794845}, {"tier": 33, "name": "Звёздный оазис", "income": 1232010}, {"tier": 34, "name": "Небесный парк", "income": 1909616}, {"tier": 35, "name": "Сферный город", "income": 2959905}, {"tier": 36, "name": "Звездолёт", "income": 4587852}, {"tier": 37, "name": "Ковчег природы", "income": 7111171}, {"tier": 38, "name": "Академия звёзд", "income": 11022315}, {"tier": 39, "name": "Хроно-башня", "income": 17084589}, {"tier": 40, "name": "Астро-дворец", "income": 26481113}, {"tier": 41, "name": "Грави-фонтан", "income": 41045725}, {"tier": 42, "name": "Пульсар надежды", "income": 63620873}, {"tier": 43, "name": "Сверхновая", "income": 98612353}, {"tier": 44, "name": "Млечный путь", "income": 152849148}, {"tier": 45, "name": "Созвездие уюта", "income": 236916179}, {"tier": 46, "name": "Портал света", "income": 367220077}, {"tier": 47, "name": "Космический сад", "income": 569191120}, {"tier": 48, "name": "Сердце Вселенной", "income": 882246236}, {"tier": 49, "name": "Вечная гармония", "income": 1367481665}, {"tier": 50, "name": "Галактика добра", "income": 2119596581}]}];
+
+    const BIOME_PALETTES = {
+      cozy:   { ground: '#C8DEC8', primary: '#3A7D66', secondary: '#B97A57', roof: '#D97757', wall: '#F5EFE2', accent: '#E9B949' },
+      beach:  { ground: '#F2DFB6', primary: '#2B9EB3', secondary: '#D4A373', roof: '#E07A5F', wall: '#FFF9EC', accent: '#F4C95D' },
+      winter: { ground: '#DCE9F5', primary: '#4D7EA8', secondary: '#355C7D', roof: '#6C9BCF', wall: '#F8FAFC', accent: '#E9A84C' },
+      cosmic: { ground: '#D7D5EC', primary: '#3B4268', secondary: '#5C6696', roof: '#48A9A6', wall: '#EEF1FA', accent: '#E6B34B' }
+    };
+
+    // Procedural / modular 50-tier SVG building renderer
+    function renderBuildingSVG(biomeId, tier, size = 40) {
+      const p = BIOME_PALETTES[biomeId] || BIOME_PALETTES.cozy;
+      const v = tier % 3;
+      let art = '';
+
+      // Ground island base
+      art += `<ellipse cx="24" cy="40" rx="17" ry="4.5" fill="${p.ground}" />`;
+
+      if (tier <= 6) {
+        // Stage 1: Organic sprout / crystal / mineral / snow-form
+        const scale = 0.78 + tier * 0.04;
+        art += `<g transform="translate(24,38) scale(${scale}) translate(-24,-38)">`;
+        if (biomeId === 'beach') {
+          art += `<path d="M16 37C16 29 20 22 24 22C28 22 32 29 32 37Z" fill="${p.roof}" stroke="#1D2A23" stroke-width="1.3"/>`;
+          art += `<path d="M24 22V37M20 25L24 37M28 25L24 37" stroke="${p.wall}" stroke-width="1.1"/>`;
+        } else if (biomeId === 'winter') {
+          art += `<circle cx="24" cy="31" r="7" fill="${p.wall}" stroke="${p.primary}" stroke-width="1.4"/>`;
+          art += `<circle cx="24" cy="22" r="4.5" fill="${p.wall}" stroke="${p.primary}" stroke-width="1.4"/>`;
+          art += `<circle cx="24" cy="21" r="1.2" fill="${p.accent}"/>`;
+        } else if (biomeId === 'cosmic') {
+          art += `<polygon points="24,15 32,27 28,37 20,37 16,27" fill="${p.primary}" stroke="${p.accent}" stroke-width="1.4"/>`;
+          art += `<polygon points="24,15 28,27 24,37 20,27" fill="${p.secondary}"/>`;
+        } else {
+          art += `<path d="M24 38V24" stroke="${p.secondary}" stroke-width="2.2" stroke-linecap="round"/>`;
+          art += `<path d="M24 28C18 27 16 21 20 19C23 18 24 24 24 28Z" fill="${p.primary}"/>`;
+          art += `<path d="M24 25C30 24 32 18 28 16C25 15 24 21 24 25Z" fill="${p.primary}"/>`;
+        }
+        if (tier >= 4) art += `<circle cx="31" cy="19" r="2.2" fill="${p.accent}"/>`;
+        art += `</g>`;
+      } else if (tier <= 15) {
+        // Stage 2: Cozy hut / sapling lodge / cabin
+        const h = 12 + (tier % 3) * 2;
+        const topY = 37 - h;
+        art += `<rect x="13" y="${topY}" width="22" height="${h}" rx="2" fill="${p.wall}" stroke="${p.secondary}" stroke-width="1.4"/>`;
+        if (v === 0) {
+          art += `<polygon points="10,${topY} 24,${topY - 10} 38,${topY}" fill="${p.roof}" stroke="${p.secondary}" stroke-width="1.3" stroke-linejoin="round"/>`;
+        } else {
+          art += `<path d="M11 ${topY}C11 ${topY - 10} 37 ${topY - 10} 37 ${topY}Z" fill="${p.primary}" stroke="${p.secondary}" stroke-width="1.3"/>`;
+        }
+        art += `<rect x="21" y="29" width="6" height="8" rx="1" fill="${p.secondary}"/>`;
+        art += `<rect x="16" y="${topY + 4}" width="4" height="4" rx="1" fill="${p.accent}"/>`;
+        if (tier >= 11) art += `<circle cx="33" cy="${topY - 6}" r="2.5" fill="${p.primary}"/>`;
+      } else if (tier <= 25) {
+        // Stage 3: Two-story shelter / lighthouse / chalet / biodome
+        art += `<rect x="11" y="22" width="26" height="16" rx="2" fill="${p.wall}" stroke="${p.secondary}" stroke-width="1.4"/>`;
+        art += `<rect x="15" y="13" width="18" height="10" rx="1.5" fill="${p.wall}" stroke="${p.secondary}" stroke-width="1.4"/>`;
+        art += `<polygon points="12,14 24,6 36,14" fill="${p.roof}" stroke="${p.secondary}" stroke-width="1.3" stroke-linejoin="round"/>`;
+        art += `<rect x="21" y="29" width="6" height="9" rx="1" fill="${p.secondary}"/>`;
+        art += `<rect x="14" y="25" width="4" height="4" rx="1" fill="${p.accent}"/>`;
+        art += `<rect x="30" y="25" width="4" height="4" rx="1" fill="${p.accent}"/>`;
+        art += `<rect x="22" y="15" width="4" height="4" rx="1" fill="${p.accent}"/>`;
+      } else if (tier <= 36) {
+        // Stage 4: Pavilion / marina / observatory complex
+        art += `<rect x="8" y="23" width="32" height="15" rx="2" fill="${p.wall}" stroke="${p.secondary}" stroke-width="1.4"/>`;
+        art += `<rect x="16" y="12" width="16" height="14" rx="2" fill="${p.wall}" stroke="${p.primary}" stroke-width="1.4"/>`;
+        art += `<path d="M15 13C15 6 33 6 33 13Z" fill="${p.roof}" stroke="${p.secondary}" stroke-width="1.3"/>`;
+        art += `<rect x="6" y="22" width="36" height="3" rx="1" fill="${p.primary}"/>`;
+        art += `<circle cx="24" cy="18" r="2.6" fill="${p.accent}"/>`;
+        art += `<rect x="11" y="28" width="4" height="6" rx="1" fill="${p.secondary}"/>`;
+        art += `<rect x="33" y="28" width="4" height="6" rx="1" fill="${p.secondary}"/>`;
+        art += `<rect x="21" y="29" width="6" height="9" rx="1" fill="${p.primary}"/>`;
+      } else if (tier <= 45) {
+        // Stage 5: Grand Sanctuary / Palace / Citadel / Starport
+        art += `<rect x="8" y="24" width="32" height="14" rx="2" fill="${p.wall}" stroke="${p.primary}" stroke-width="1.4"/>`;
+        art += `<rect x="14" y="15" width="20" height="12" rx="1.5" fill="${p.wall}" stroke="${p.primary}" stroke-width="1.4"/>`;
+        art += `<rect x="19" y="8" width="10" height="8" rx="1.5" fill="${p.primary}"/>`;
+        art += `<polygon points="18,9 24,3 30,9" fill="${p.accent}"/>`;
+        art += `<polygon points="7,24 11,17 15,24" fill="${p.roof}"/>`;
+        art += `<polygon points="33,24 37,17 41,24" fill="${p.roof}"/>`;
+        art += `<rect x="21" y="29" width="6" height="9" rx="2" fill="${p.accent}"/>`;
+        art += `<circle cx="24" cy="19" r="2" fill="${p.accent}"/>`;
+      } else {
+        // Stage 6 (46-50): Legendary Wonder with golden aura & finial
+        art += `<circle cx="24" cy="21" r="15" fill="${p.accent}" opacity="0.16"/>`;
+        if (tier === 50) {
+          art += `<circle cx="24" cy="21" r="18" stroke="${p.accent}" stroke-width="1" stroke-dasharray="3 2" opacity="0.7"/>`;
+        }
+        art += `<rect x="8" y="25" width="32" height="13" rx="2" fill="${p.wall}" stroke="${p.accent}" stroke-width="1.6"/>`;
+        art += `<rect x="13" y="16" width="22" height="11" rx="2" fill="${p.primary}" stroke="${p.accent}" stroke-width="1.4"/>`;
+        art += `<path d="M16 16C16 9 32 9 32 16Z" fill="${p.roof}" stroke="${p.accent}" stroke-width="1.4"/>`;
+        art += `<path d="M24 3L25.6 7.5L24 9L22.4 7.5L24 3Z" fill="${p.accent}"/>`;
+        art += `<rect x="21" y="29" width="6" height="9" rx="3" fill="${p.accent}"/>`;
+        art += `<circle cx="11" cy="13" r="1.5" fill="${p.accent}"/>`;
+        art += `<circle cx="37" cy="13" r="1.5" fill="${p.accent}"/>`;
+      }
+
+      return `<svg width="${size}" height="${size}" viewBox="0 0 48 48" fill="none">${art}</svg>`;
+    }
+
+    function createInitialState() {
+      const grid = Array(16).fill(null);
+      grid[5] = 1;
+      grid[6] = 1;
+      return {
+        coins: 30,
+        totalCoinsEarned: 30,
+        lastSeenAt: Date.now(),
+        spawnCount: 0,
+        spawnsAtCurrentTier: 0,
+        lastSpawnTier: 1,
+        adsWatched: 0,
+        referrals: 0,
+        missionPoints: 0,
+        adDayKey: getTodayKey(),
+        adsWatchedToday: 0,
+        dailyMerges: 0,
+        dailyDiscoveries: 0,
+        dailyRefs: 0,
+        dailyClaimed: {},
+        welcomeDismissed: false,
+        guestId: 'guest_' + Math.random().toString(36).slice(2, 10),
+        referredBy: null,
+        pendingReferrerId: null,
+        referralCredited: false,
+        activeSeconds: 0,
+        totalMerges: 0,
+        adsWatchedTotal: 0,
+        islandLevel: 1,
+        prestigeCount: 0,
+        islandMaxTier: 1,
+        maxTierEver: 1,
+        boostUntil: 0,
+        soundEnabled: true,
+        grid
+      };
+    }
+
+    let state = loadState();
+    let selectedIdx = null;
+    let activeTab = 'city';
+    let activeLeaderboardTab = 'season';
+    let adInterval = null;
+    let lastMergedIdx = null;
+    let lastSpawnedIdx = null;
+    let audioCtx = null;
+
+    function loadState() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (!raw) return createInitialState();
+        const parsed = JSON.parse(raw);
+        if (!Array.isArray(parsed.grid) || parsed.grid.length !== 16) return createInitialState();
+        const parsedCoins = Number(parsed.coins) || 0;
+        const cleanGrid = parsed.grid.map(v => (v >= 1 && v <= 50 ? v : null));
+        const gridHighest = cleanGrid.reduce((m, v) => (v && v > m ? v : m), 1);
+        const today = getTodayKey();
+        const sameDay = parsed.adDayKey === today;
+        return {
+          coins: parsedCoins,
+          totalCoinsEarned: Number(parsed.totalCoinsEarned) || parsedCoins,
+          lastSeenAt: Number(parsed.lastSeenAt) || Date.now(),
+          spawnCount: Number(parsed.spawnCount) || 0,
+          spawnsAtCurrentTier: Math.max(0, Number(parsed.spawnsAtCurrentTier) || 0),
+          lastSpawnTier: Math.max(1, Number(parsed.lastSpawnTier) || 1),
+          adsWatched: Number(parsed.adsWatched) || 0,
+          referrals: Number(parsed.referrals) || 0,
+          missionPoints: Number(parsed.missionPoints) || 0,
+          adDayKey: today,
+          adsWatchedToday: sameDay ? Math.min(DAILY_AD_LIMIT, Math.max(0, Number(parsed.adsWatchedToday) || 0)) : 0,
+          dailyMerges: sameDay ? (Number(parsed.dailyMerges) || 0) : 0,
+          dailyDiscoveries: sameDay ? (Number(parsed.dailyDiscoveries) || 0) : 0,
+          dailyRefs: sameDay ? (Number(parsed.dailyRefs) || 0) : 0,
+          dailyClaimed: sameDay && parsed.dailyClaimed && typeof parsed.dailyClaimed === 'object' ? parsed.dailyClaimed : {},
+          welcomeDismissed: Boolean(parsed.welcomeDismissed),
+          guestId: typeof parsed.guestId === 'string' && parsed.guestId ? parsed.guestId : ('guest_' + Math.random().toString(36).slice(2, 10)),
+          referredBy: typeof parsed.referredBy === 'string' ? parsed.referredBy : null,
+          pendingReferrerId: typeof parsed.pendingReferrerId === 'string' && parsed.pendingReferrerId ? parsed.pendingReferrerId : null,
+          referralCredited: Boolean(parsed.referralCredited),
+          activeSeconds: Math.max(0, Math.floor(Number(parsed.activeSeconds) || 0)),
+          totalMerges: Math.max(0, Math.floor(Number(parsed.totalMerges) || 0)),
+          adsWatchedTotal: Math.max(0, Math.floor(Number(parsed.adsWatchedTotal ?? parsed.adsWatched) || 0)),
+          islandLevel: Math.max(1, Number(parsed.islandLevel) || 1),
+          prestigeCount: Math.max(0, Number(parsed.prestigeCount) || 0),
+          islandMaxTier: Math.max(gridHighest, Number(parsed.islandMaxTier) || 1),
+          maxTierEver: Math.max(gridHighest, Number(parsed.maxTierEver) || 1),
+          boostUntil: Number(parsed.boostUntil) || 0,
+          soundEnabled: parsed.soundEnabled !== false,
+          grid: cleanGrid
+        };
+      } catch (e) {
+        return createInitialState();
+      }
+    }
+
+    let stateDirty = false;
+    function saveState() {
+      stateDirty = true;
+      try {
+        state.lastSeenAt = Date.now();
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+      } catch (e) {}
+    }
+
+    function playTone(freq, duration = 0.08, type = 'sine', vol = 0.07) {
+      if (!state.soundEnabled) return;
+      try {
+        if (!audioCtx) {
+          const Ctx = window.AudioContext || window.webkitAudioContext;
+          if (!Ctx) return;
+          audioCtx = new Ctx();
+        }
+        if (audioCtx.state === 'suspended') audioCtx.resume();
+        const osc = audioCtx.createOscillator();
+        const gain = audioCtx.createGain();
+        osc.type = type;
+        osc.frequency.setValueAtTime(freq, audioCtx.currentTime);
+        gain.gain.setValueAtTime(vol, audioCtx.currentTime);
+        gain.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + duration);
+        osc.connect(gain);
+        gain.connect(audioCtx.destination);
+        osc.start();
+        osc.stop(audioCtx.currentTime + duration);
+      } catch (e) {}
+    }
+
+    function playSpawnClick() {
+      playTone(280, 0.045, 'triangle', 0.06);
+    }
+
+    function playMergeChime(tier) {
+      const base = 392 + Math.min(tier, 20) * 14;
+      playTone(base, 0.08, 'sine', 0.065);
+      setTimeout(() => playTone(base * 1.25, 0.11, 'sine', 0.06), 55);
+    }
+
+    function playDiscoveryFanfare() {
+      playTone(523.25, 0.09, 'triangle', 0.07);
+      setTimeout(() => playTone(659.25, 0.1, 'triangle', 0.07), 70);
+      setTimeout(() => playTone(783.99, 0.16, 'triangle', 0.075), 140);
+    }
+
+    function getIslandInfo(level = state.islandLevel) {
+      const idx = (level - 1) % BIOMES.length;
+      const cycle = Math.floor((level - 1) / BIOMES.length) + 1;
+      const biome = BIOMES[idx];
+      return { level, cycle, biome, id: biome.id, name: biome.name, perk: biome.perk };
+    }
+
+    function getActiveTiers() {
+      return getIslandInfo().biome.tiers;
+    }
+
+    function getSpawnTier() {
+      return Math.max(1, state.islandMaxTier - 6);
+    }
+
+    function getSpawnCost() {
+      const spawnTier = getSpawnTier();
+      if (state.lastSpawnTier !== spawnTier) {
+        state.lastSpawnTier = spawnTier;
+        state.spawnsAtCurrentTier = 0;
+      }
+      const islandScale = 1 + (state.islandLevel - 1) * 0.35;
+      const tierBase = 15 * Math.pow(1.42, spawnTier - 1);
+      const stepScale = 1 + 0.08 * Math.min(state.spawnsAtCurrentTier, 40);
+      return Math.max(15, Math.floor(tierBase * stepScale * islandScale));
+    }
+
+    function getTileSellValue(tier) {
+      if (!tier) return 0;
+      return Math.max(5, Math.round(getActiveTiers()[tier].income * 5 * getPrestigeMultiplier()));
+    }
+
+    function getAdBoostDurationSec() {
+      return getIslandInfo().id === 'winter' ? 45 : 30;
+    }
+
+    function isBoostActive() {
+      return Date.now() < state.boostUntil;
+    }
+
+    function getPrestigeMultiplier() {
+      return 1 + state.prestigeCount * 0.5;
+    }
+
+    function getBaseIncomePerSec() {
+      const tiers = getActiveTiers();
+      const raw = state.grid.reduce((sum, tier) => sum + (tier ? tiers[tier].income : 0), 0);
+      return Math.round(raw * getPrestigeMultiplier());
+    }
+
+    function getTotalIncomePerSec() {
+      const base = getBaseIncomePerSec();
+      return isBoostActive() ? base * 2 : base;
+    }
+
+    function formatNum(num) {
+      const n = Math.floor(Number(num) || 0);
+      if (n >= 1e12) return (n / 1e12).toFixed(1).replace(/\.0$/, '') + 'T';
+      if (n >= 1e9) return (n / 1e9).toFixed(1).replace(/\.0$/, '') + 'B';
+      if (n >= 1e6) return (n / 1e6).toFixed(1).replace(/\.0$/, '') + 'M';
+      if (n >= 1e4) return (n / 1e3).toFixed(1).replace(/\.0$/, '') + 'K';
+      return n.toLocaleString('ru-RU');
+    }
+
+    function showToast(msg) {
+      const el = document.getElementById('toast');
+      el.textContent = msg;
+      el.classList.remove('opacity-0');
+      clearTimeout(el._timer);
+      el._timer = setTimeout(() => {
+        el.classList.add('opacity-0');
+      }, 2200);
+    }
+
+    function spawnFloatingText(cellIdx, text, boosted = false) {
+      const board = document.getElementById('gridBoard');
+      const cell = board.children[cellIdx];
+      if (!cell) return;
+      const floater = document.createElement('div');
+      floater.className = 'float-coin' + (boosted ? ' boosted' : '');
+      floater.textContent = text;
+      floater.style.left = (cell.offsetLeft + cell.offsetWidth / 2) + 'px';
+      floater.style.top = (cell.offsetTop + 8) + 'px';
+      board.appendChild(floater);
+      setTimeout(() => floater.remove(), 950);
+    }
+
+    function spawnMergeParticles(cellIdx) {
+      const board = document.getElementById('gridBoard');
+      const cell = board.children[cellIdx];
+      if (!cell) return;
+      const cx = cell.offsetLeft + cell.offsetWidth / 2;
+      const cy = cell.offsetTop + cell.offsetHeight / 2;
+      const colors = ['#2E6F5E', '#D97706', '#E07A5F', '#F4C95D'];
+
+      for (let i = 0; i < 8; i++) {
+        const dot = document.createElement('div');
+        dot.className = 'merge-particle';
+        const angle = (Math.PI * 2 * i) / 8 + (Math.random() * 0.3 - 0.15);
+        const dist = 22 + Math.random() * 14;
+        dot.style.left = cx + 'px';
+        dot.style.top = cy + 'px';
+        dot.style.background = colors[i % colors.length];
+        dot.style.setProperty('--tx', Math.round(Math.cos(angle) * dist) + 'px');
+        dot.style.setProperty('--ty', Math.round(Math.sin(angle) * dist) + 'px');
+        board.appendChild(dot);
+        setTimeout(() => dot.remove(), 560);
+      }
+    }
+
+    const DAILY_MISSIONS = [
+      { id: 'merges', title: 'Сделай 10 слияний', target: 10, getVal: () => state.dailyMerges, coins: 120, points: 5 },
+      { id: 'discover', title: 'Открой новый уровень', target: 1, getVal: () => state.dailyDiscoveries, coins: 200, points: 10 },
+      { id: 'refs', title: 'Пригласи 1 друга', target: 1, getVal: () => state.dailyRefs, coins: 350, points: 25 }
+    ];
+
+    function syncDailyReset() {
+      const today = getTodayKey();
+      if (state.adDayKey !== today) {
+        state.adDayKey = today;
+        state.adsWatchedToday = 0;
+        state.dailyMerges = 0;
+        state.dailyDiscoveries = 0;
+        state.dailyRefs = 0;
+        state.dailyClaimed = {};
+        saveState();
+      }
+    }
+
+    function getCompletedMissionStats() {
+      let done = 0;
+      let claimable = 0;
+      DAILY_MISSIONS.forEach(m => {
+        const val = Math.min(m.target, m.getVal());
+        if (state.dailyClaimed[m.id]) done += 1;
+        else if (val >= m.target) claimable += 1;
+      });
+      return { done, claimable };
+    }
+
+    function claimMission(id) {
+      const m = DAILY_MISSIONS.find(x => x.id === id);
+      if (!m || state.dailyClaimed[id]) return;
+      if (m.getVal() < m.target) return;
+      state.dailyClaimed[id] = true;
+      state.coins += m.coins;
+      state.totalCoinsEarned += m.coins;
+      state.missionPoints += m.points;
+      playDiscoveryFanfare();
+      saveState();
+      renderMissions();
+      renderHUD();
+      showToast(`Задание выполнено! +${m.coins} монет и +${m.points} очк.`);
+      syncToSupabase(true);
+    }
+
+    function renderMissions() {
+      const list = document.getElementById('missionsList');
+      list.innerHTML = DAILY_MISSIONS.map(m => {
+        const cur = Math.min(m.target, m.getVal());
+        const pct = Math.round((cur / m.target) * 100);
+        const claimed = Boolean(state.dailyClaimed[m.id]);
+        const ready = !claimed && cur >= m.target;
+        return `
+          <div class="p-3 rounded-2xl bg-[#F6F3EB] border border-[#E3DDD0] space-y-2">
+            <div class="flex items-center justify-between gap-2">
+              <span class="text-xs font-extrabold text-[#1D2A23]">${m.title}</span>
+              <span class="text-[11px] font-bold text-[#637067] tabular-nums">${cur}/${m.target}</span>
+            </div>
+            <div class="w-full h-1.5 bg-[#E3DDD0] rounded-full overflow-hidden">
+              <div class="h-full bg-[#2E6F5E] rounded-full transition-all" style="width: ${pct}%;"></div>
+            </div>
+            <div class="flex items-center justify-between gap-2 pt-0.5">
+              <span class="text-[11px] font-bold text-[#9A5004]">+${m.coins} монет · +${m.points} очк.</span>
+              ${claimed
+                ? '<span class="text-[11px] font-bold text-[#2E6F5E]">Получено</span>'
+                : ready
+                  ? `<button type="button" data-claim-mission="${m.id}" class="btn-tactile btn-tactile-sage px-3 py-1 rounded-lg text-[11px] font-bold">Забрать</button>`
+                  : '<span class="text-[11px] font-semibold text-[#637067]">В процессе</span>'
+              }
+            </div>
+          </div>
+        `;
+      }).join('');
+
+      list.querySelectorAll('[data-claim-mission]').forEach(btn => {
+        btn.addEventListener('click', () => claimMission(btn.dataset.claimMission));
+      });
+    }
+
+    function renderHUD() {
+      syncDailyReset();
+      const totalFund = sharedFundTotal !== null ? Math.max(sharedFundTotal, state.adsWatched) : (BASE_FUND + state.adsWatched);
+      const pct = Math.min(100, (totalFund / FUND_GOAL) * 100);
+      const boost = isBoostActive();
+      const income = getTotalIncomePerSec();
+      const cost = getSpawnCost();
+
+      document.getElementById('fundProgressText').textContent = `${formatNum(totalFund)} / ${formatNum(FUND_GOAL)} просм.`;
+      document.getElementById('fundProgressBar').style.width = `${pct.toFixed(2)}%`;
+      document.getElementById('coinsDisplay').textContent = formatNum(state.coins);
+      document.getElementById('incomeDisplay').textContent = `+${formatNum(income)}`;
+      document.getElementById('contributionDisplay').textContent = formatNum(state.adsWatched);
+
+      const x2Badge = document.getElementById('x2Badge');
+      const adBtn = document.getElementById('watchAdBtn');
+      const adTitleLabel = document.getElementById('adTitleLabel');
+      const adSubLabel = document.getElementById('adSubLabel');
+      const adTimerLabel = document.getElementById('adTimerLabel');
+      const adsLeft = Math.max(0, DAILY_AD_LIMIT - state.adsWatchedToday);
+
+      adBtn.disabled = adsLeft === 0;
+      if (adsLeft === 0) {
+        adTitleLabel.textContent = 'Лимит на сегодня исчерпан';
+        adSubLabel.textContent = 'Обновление завтра · выполняй задания дня';
+      } else {
+        adTitleLabel.textContent = `Реклама ×2 (${adsLeft}/${DAILY_AD_LIMIT} на сегодня)`;
+        adSubLabel.textContent = `×2 доход на ${getAdBoostDurationSec()}с + бонус +1 вклад`;
+      }
+
+      if (boost) {
+        const secs = Math.ceil((state.boostUntil - Date.now()) / 1000);
+        x2Badge.classList.remove('hidden');
+        adBtn.classList.add('x2-pulse');
+        adTimerLabel.textContent = `×2 · ${secs}с`;
+      } else {
+        x2Badge.classList.add('hidden');
+        adBtn.classList.remove('x2-pulse');
+        adTimerLabel.textContent = adsLeft === 0 ? '0/2' : '+1 вклад';
+      }
+
+      const welcomeEl = document.getElementById('welcomeHint');
+      if (state.welcomeDismissed) {
+        welcomeEl.classList.add('hidden');
+      } else {
+        welcomeEl.classList.remove('hidden');
+      }
+
+      const mStats = getCompletedMissionStats();
+      document.getElementById('missionsBtnLabel').textContent = `Задания ${mStats.done}/${DAILY_MISSIONS.length}`;
+      const mDot = document.getElementById('missionsDot');
+      if (mStats.claimable > 0) mDot.classList.remove('hidden');
+      else mDot.classList.add('hidden');
+
+      const island = getIslandInfo();
+      document.getElementById('islandBadgeText').textContent = `Остров #${island.level}: ${island.name}`;
+
+      const cycleBadge = document.getElementById('cycleBadge');
+      if (island.cycle > 1) {
+        cycleBadge.textContent = `Круг ${island.cycle}`;
+        cycleBadge.classList.remove('hidden');
+      } else {
+        cycleBadge.classList.add('hidden');
+      }
+
+      const multBadge = document.getElementById('prestigeMultBadge');
+      if (state.prestigeCount > 0) {
+        multBadge.textContent = `×${getPrestigeMultiplier().toFixed(1).replace('.0', '')}`;
+        multBadge.classList.remove('hidden');
+      } else {
+        multBadge.classList.add('hidden');
+      }
+
+      document.getElementById('perkText').textContent = `Перк: ${island.perk}`;
+
+      const prestigeBtn = document.getElementById('prestigeBtn');
+      if (state.grid.includes(50)) {
+        prestigeBtn.classList.remove('hidden');
+      } else {
+        prestigeBtn.classList.add('hidden');
+      }
+
+      const activeTiers = getActiveTiers();
+      const spawnTier = getSpawnTier();
+      const spawnInfo = activeTiers[spawnTier];
+      document.getElementById('buyTileSvg').innerHTML = renderBuildingSVG(island.id, spawnTier, 20);
+      document.getElementById('buyTileLabel').textContent = `${spawnInfo.name} (Ур.${spawnTier})`;
+
+      const buyBtn = document.getElementById('buyTileBtn');
+      document.getElementById('buyCostLabel').textContent = formatNum(cost);
+      const hasEmpty = state.grid.some(v => v === null);
+      buyBtn.disabled = state.coins < cost || !hasEmpty;
+
+      const sellBtn = document.getElementById('sellTileBtn');
+      if (selectedIdx !== null && state.grid[selectedIdx]) {
+        const sellVal = getTileSellValue(state.grid[selectedIdx]);
+        document.getElementById('sellTileLabel').textContent = `Убрать +${formatNum(sellVal)}`;
+        sellBtn.classList.remove('hidden');
+      } else {
+        sellBtn.classList.add('hidden');
+      }
+
+      document.getElementById('soundToggleBtn').innerHTML = state.soundEnabled ? ICONS.soundOn : ICONS.soundOff;
+
+      // Reports tab sync
+      document.getElementById('reportFundCount').textContent = `${formatNum(totalFund)} просм.`;
+      document.getElementById('reportFundPct').textContent = `${pct.toFixed(1)}%`;
+      document.getElementById('reportFundBar').style.width = `${pct.toFixed(2)}%`;
+      document.getElementById('reportUserContribution').textContent = `${formatNum(state.adsWatched)} просмотров`;
+
+      renderLeaderboard();
+    }
+
+    const DEMO_LEADERS = [
+      { name: '@anna_eco', score: 420 },
+      { name: '@max_dobro', score: 315 },
+      { name: '@elena_cat', score: 240 },
+      { name: '@ivan_tree', score: 165 },
+      { name: '@sofa_sun', score: 95 }
+    ];
+    const DEMO_GAME_LEADERS = [
+      { name: '@builder_pro', score: 4850, tag: 'Остров #4' },
+      { name: '@olga_merge', score: 3420, tag: 'Остров #3' },
+      { name: '@denis_park', score: 2180, tag: 'Остров #2' },
+      { name: '@katya_sun', score: 1240, tag: 'Остров #2' },
+      { name: '@artem_eco', score: 690, tag: 'Остров #1' }
+    ];
+    const PRIZE_SHARES = ['5% банка', '4.5% банка', '4% банка', '3.5% банка', '3% банка'];
+
+    function getUserScore() {
+      return state.adsWatched * 10 + state.referrals * 25 + state.missionPoints;
+    }
+
+    function getCurrentMaxTier() {
+      return state.grid.reduce((max, t) => (t && t > max ? t : max), 1);
+    }
+
+    function getUserGameScore() {
+      const maxTier = Math.max(state.maxTierEver, getCurrentMaxTier());
+      return state.prestigeCount * 1000 + maxTier * 100 + Math.floor(state.totalCoinsEarned / 10);
+    }
+
+    function renderLeaderboard() {
+      document.getElementById('referralCountBadge').textContent = `Друзей: ${formatNum(state.referrals)}`;
+
+      const isSeason = activeLeaderboardTab === 'season';
+      const userScore = isSeason ? getUserScore() : getUserGameScore();
+
+      document.getElementById('userScoreTitle').textContent = isSeason ? 'Твой сезон' : 'Твой игровой рейтинг';
+      document.getElementById('userScoreDisplay').textContent = `${formatNum(userScore)} очк.`;
+      document.getElementById('userScoreHint').textContent = isSeason
+        ? '10 очк. за рекламу · 25 очк. за реферала'
+        : 'Престиж (×1000) + макс. ур. (×100) + монеты';
+
+      const breakdownEl = document.getElementById('userScoreBreakdown');
+      if (isSeason) {
+        breakdownEl.innerHTML = `
+          <div>Реклама: <span>${formatNum(state.adsWatched)}</span> × 10</div>
+          <div>Друзья: <span>${formatNum(state.referrals)}</span> × 25${state.missionPoints > 0 ? ` · +${formatNum(state.missionPoints)} зад.` : ''}</div>
+        `;
+      } else {
+        const maxTier = Math.max(state.maxTierEver, getCurrentMaxTier());
+        breakdownEl.innerHTML = `
+          <div>Остров #${state.islandLevel}</div>
+          <div>Макс. ур. ${maxTier}</div>
+        `;
+      }
+
+      document.getElementById('leaderboardHeading').innerHTML = isSeason
+        ? `${ICONS.trophy}<span>Топ-5 игроков сезона</span>`
+        : `${ICONS.island}<span>Топ-5 строителей острова</span>`;
+      document.getElementById('leaderboardBadge').textContent = isSeason ? '20% банка призов' : 'Игровой рейтинг';
+
+      const statusEl = document.getElementById('supabaseSyncStatus');
+      if (statusEl) {
+        statusEl.textContent = supabaseSyncStatusText;
+        statusEl.className = supabaseSyncStatusText.startsWith('Ошибка')
+          ? 'text-[10.5px] font-semibold text-[#B91C1C] leading-none'
+          : supabaseSyncStatusText.includes('подключена')
+            ? 'text-[10.5px] font-semibold text-[#2E6F5E] leading-none'
+            : 'text-[10.5px] font-semibold text-[#637067] leading-none';
+      }
+
+      const player = getPlayerIdentity();
+      const configured = isSupabaseConfigured();
+      let sourceList;
+
+      if (configured) {
+        sourceList = (livePlayers || []).map(p => ({
+          id: String(p.id),
+          name: p.name || 'Игрок',
+          score: isSeason ? Math.floor(Number(p.season_points) || 0) : Math.floor(Number(p.game_score) || 0),
+          tag: `Остров #${Math.max(1, Math.floor(Number(p.island_level) || 1))}`,
+          isUser: String(p.id) === String(player.id)
+        }));
+      } else {
+        sourceList = isSeason
+          ? DEMO_LEADERS.map(p => ({ ...p, isUser: false }))
+          : DEMO_GAME_LEADERS.map(p => ({ ...p, isUser: false }));
+      }
+
+      const hasUserInList = sourceList.some(p => p.isUser);
+      const combined = (hasUserInList
+        ? sourceList
+        : [
+            ...sourceList,
+            { id: player.id, name: configured ? player.name : 'Вы (@dobryostrov)', score: userScore, tag: `Остров #${state.islandLevel}`, isUser: true }
+          ]
+      ).sort((a, b) => b.score - a.score || (a.isUser ? 1 : -1));
+
+      const userRank = combined.findIndex(p => p.isUser) + 1;
+      document.getElementById('userRankBadge').textContent = `Место #${userRank}`;
+
+      const top5 = combined.slice(0, 5);
+      const listEl = document.getElementById('leaderboardList');
+      listEl.innerHTML = top5.map((p, idx) => {
+        const rowBg = p.isUser
+          ? 'bg-[#FEF3C7]/70 border-[#D97706]'
+          : 'bg-[#F6F3EB] border-[#E3DDD0]';
+        const rankBg = idx === 0
+          ? 'bg-[#F4C95D] text-[#1D2A23] border-[#D97706]'
+          : idx === 1
+            ? 'bg-[#E5E7EB] text-[#1D2A23] border-[#9CA3AF]'
+            : idx === 2
+              ? 'bg-[#F3C6B6] text-[#1D2A23] border-[#E07A5F]'
+              : 'bg-[#FFFDF9] text-[#637067] border-[#E3DDD0]';
+        const rightBadge = isSeason ? PRIZE_SHARES[idx] : (p.tag || 'Остров #1');
+        return `
+          <div class="flex items-center justify-between gap-2 p-2 rounded-xl border ${rowBg}">
+            <div class="flex items-center gap-2 min-w-0">
+              <span class="w-6 h-6 rounded-lg border flex items-center justify-center text-xs font-extrabold shrink-0 ${rankBg}">${idx + 1}</span>
+              <div class="min-w-0">
+                <p class="text-xs font-bold text-[#1D2A23] truncate">${escapeHtml(p.name)}</p>
+                <p class="text-[11px] text-[#637067] font-semibold tabular-nums">${formatNum(p.score)} очк.</p>
+              </div>
+            </div>
+            <span class="text-[10px] font-extrabold px-2 py-0.5 rounded-full bg-[#FFFDF9] border border-[#E3DDD0] text-[#2E6F5E] shrink-0">${rightBadge}</span>
+          </div>
+        `;
+      }).join('');
+    }
+
+    function renderGrid() {
+      const board = document.getElementById('gridBoard');
+      board.innerHTML = '';
+      const island = getIslandInfo();
+      const tiers = island.biome.tiers;
+
+      const selectedTier = selectedIdx !== null ? state.grid[selectedIdx] : null;
+      const canMergeSelected = selectedTier !== null && selectedTier < tiers.length - 1;
+
+      state.grid.forEach((tier, idx) => {
+        const cell = document.createElement('div');
+        let cellCls = 'grid-cell' + (tier ? ' has-tile' : '');
+        if (!tier && selectedIdx !== null) cellCls += ' move-candidate';
+        cell.className = cellCls;
+        cell.dataset.idx = idx;
+
+        if (tier) {
+          const info = tiers[tier];
+          const card = document.createElement('div');
+          card.className = 'tile-card';
+          if (selectedIdx === idx) card.classList.add('selected');
+          else if (canMergeSelected && tier === selectedTier) card.classList.add('match-candidate');
+          if (lastMergedIdx === idx) card.classList.add('just-merged');
+          if (lastSpawnedIdx === idx) card.classList.add('just-spawned');
+
+          card.innerHTML = `
+            <span class="self-start text-[9px] font-extrabold text-[#637067] bg-[#F6F3EB] px-1.5 py-0.2 rounded-md leading-tight">${tier}</span>
+            <div class="flex-1 flex items-center justify-center">${renderBuildingSVG(island.id, tier, 30)}</div>
+            <span class="text-[9.5px] font-bold text-[#1D2A23] leading-tight truncate max-w-full px-0.5">${info.name}</span>
+          `;
+
+          card.addEventListener('pointerdown', (e) => handleTilePointerDown(e, idx));
+          cell.appendChild(card);
+        } else {
+          cell.addEventListener('click', () => handleEmptyCellClick(idx));
+        }
+
+        board.appendChild(cell);
+      });
+
+      lastMergedIdx = null;
+      lastSpawnedIdx = null;
+    }
+
+    function handleEmptyCellClick(targetIdx) {
+      if (selectedIdx === null) return;
+      moveTile(selectedIdx, targetIdx);
+    }
+
+    function moveTile(fromIdx, toIdx) {
+      if (fromIdx === toIdx) return;
+      state.grid[toIdx] = state.grid[fromIdx];
+      state.grid[fromIdx] = null;
+      selectedIdx = null;
+      playSpawnClick();
+      saveState();
+      renderGrid();
+      renderHUD();
+    }
+
+    function mergeOrSwap(fromIdx, toIdx) {
+      if (fromIdx === toIdx) {
+        selectedIdx = selectedIdx === fromIdx ? null : fromIdx;
+        renderGrid();
+        renderHUD();
+        return;
+      }
+
+      const fromTier = state.grid[fromIdx];
+      const toTier = state.grid[toIdx];
+
+      if (toTier === null) {
+        moveTile(fromIdx, toIdx);
+        return;
+      }
+
+      const tiers = getActiveTiers();
+      if (fromTier === toTier && fromTier < tiers.length - 1) {
+        const nextTier = fromTier + 1;
+        state.grid[toIdx] = nextTier;
+        state.grid[fromIdx] = null;
+        selectedIdx = null;
+        lastMergedIdx = toIdx;
+
+        const biomeId = getIslandInfo().id;
+        let mergeBonus = Math.round(tiers[nextTier].income * 2 * getPrestigeMultiplier());
+        if (biomeId === 'beach') {
+          mergeBonus = Math.round(mergeBonus * 1.25);
+        }
+        let cosmicDouble = false;
+        if (biomeId === 'cosmic' && Math.random() < 0.2) {
+          mergeBonus *= 2;
+          cosmicDouble = true;
+        }
+        state.coins += mergeBonus;
+        state.totalCoinsEarned += mergeBonus;
+        state.dailyMerges += 1;
+        state.totalMerges += 1;
+        tryCreditPendingReferral();
+        const isNewDiscovery = nextTier > state.islandMaxTier;
+        if (isNewDiscovery) {
+          state.islandMaxTier = nextTier;
+          state.dailyDiscoveries += 1;
+        }
+        if (nextTier > state.maxTierEver) state.maxTierEver = nextTier;
+
+        if (isNewDiscovery) {
+          playDiscoveryFanfare();
+          syncToSupabase(false);
+        } else {
+          playMergeChime(nextTier);
+        }
+
+        saveState();
+        renderGrid();
+        renderHUD();
+        spawnMergeParticles(toIdx);
+        spawnFloatingText(toIdx, cosmicDouble ? `+${formatNum(mergeBonus)} ×2` : `+${formatNum(mergeBonus)}`, true);
+
+        if (nextTier === 50) {
+          showToast(`Финал острова! Открыт ур. 50/50: ${tiers[50].name}`);
+        } else if (isNewDiscovery) {
+          showToast(`Открыт новый уровень ${nextTier}/50: ${tiers[nextTier].name}!`);
+        }
+      } else if (fromTier === toTier && fromTier === tiers.length - 1) {
+        const maxInfo = tiers[50];
+        selectedIdx = null;
+        renderGrid();
+        showToast(`Макс. уровень: ${maxInfo.name}`);
+      } else {
+        state.grid[toIdx] = fromTier;
+        state.grid[fromIdx] = toTier;
+        selectedIdx = null;
+        playSpawnClick();
+        saveState();
+        renderGrid();
+      }
+    }
+
+    function handleTilePointerDown(e, idx) {
+      if (e.pointerType === 'mouse') e.preventDefault();
+      const startX = e.clientX;
+      const startY = e.clientY;
+      let isDragging = false;
+      let ghost = null;
+
+      const island = getIslandInfo();
+      const tier = state.grid[idx];
+      const info = island.biome.tiers[tier];
+
+      function onMove(ev) {
+        const dx = ev.clientX - startX;
+        const dy = ev.clientY - startY;
+        if (!isDragging && Math.hypot(dx, dy) > 8) {
+          isDragging = true;
+          const board = document.getElementById('gridBoard');
+          const sourceCard = board.children[idx]?.querySelector('.tile-card');
+          if (sourceCard) sourceCard.classList.add('dragging-source');
+
+          ghost = document.createElement('div');
+          ghost.className = 'drag-ghost tile-card';
+          ghost.innerHTML = `<div class="flex-1 flex items-center justify-center">${renderBuildingSVG(island.id, tier, 42)}</div><span class="text-[9.5px] font-bold text-[#1D2A23] truncate max-w-full px-1">${info.name}</span>`;
+          document.body.appendChild(ghost);
+        }
+
+        if (isDragging && ghost) {
+          ghost.style.left = ev.clientX + 'px';
+          ghost.style.top = ev.clientY + 'px';
+          highlightDropTarget(ev.clientX, ev.clientY, idx);
+        }
+      }
+
+      function onUp(ev) {
+        window.removeEventListener('pointermove', onMove);
+        window.removeEventListener('pointerup', onUp);
+        window.removeEventListener('pointercancel', onUp);
+
+
+        clearDropHighlights();
+        if (ghost) ghost.remove();
+
+        if (!isDragging) {
+          if (selectedIdx === null) {
+            selectedIdx = idx;
+            playSpawnClick();
+            renderGrid();
+            renderHUD();
+          } else {
+            mergeOrSwap(selectedIdx, idx);
+          }
+          return;
+        }
+
+        const targetIdx = getCellIndexAtPoint(ev.clientX, ev.clientY);
+        if (targetIdx !== null && targetIdx !== idx) {
+          mergeOrSwap(idx, targetIdx);
+        } else {
+          renderGrid();
+        }
+      }
+
+      window.addEventListener('pointermove', onMove);
+      window.addEventListener('pointerup', onUp);
+      window.addEventListener('pointercancel', onUp);
+    }
+
+    function getCellIndexAtPoint(x, y) {
+      const board = document.getElementById('gridBoard');
+      const cells = board.children;
+      for (let i = 0; i < cells.length; i++) {
+        const rect = cells[i].getBoundingClientRect();
+        if (x >= rect.left && x <= rect.right && y >= rect.top && y <= rect.bottom) {
+          return i;
+        }
+      }
+      return null;
+    }
+
+    function clearDropHighlights() {
+      const board = document.getElementById('gridBoard');
+      Array.from(board.children).forEach(c => {
+        c.classList.remove('highlight-merge', 'highlight-move');
+      });
+    }
+
+    function highlightDropTarget(x, y, fromIdx) {
+      clearDropHighlights();
+      const targetIdx = getCellIndexAtPoint(x, y);
+      if (targetIdx === null || targetIdx === fromIdx) return;
+      const cell = document.getElementById('gridBoard').children[targetIdx];
+      if (!cell) return;
+
+      const fromTier = state.grid[fromIdx];
+      const toTier = state.grid[targetIdx];
+      if (toTier === null) {
+        cell.classList.add('highlight-move');
+      } else if (fromTier === toTier && fromTier < getActiveTiers().length - 1) {
+        cell.classList.add('highlight-merge');
+      }
+    }
+
+    function buyTile() {
+      const cost = getSpawnCost();
+      const emptyIndices = [];
+      state.grid.forEach((v, i) => { if (v === null) emptyIndices.push(i); });
+
+      if (emptyIndices.length === 0) {
+        showToast('Поле заполнено! Объединяйте клетки');
+        return;
+      }
+      if (state.coins < cost) {
+        showToast('Недостаточно монет');
+        return;
+      }
+
+      const pick = emptyIndices[Math.floor(Math.random() * emptyIndices.length)];
+      state.coins -= cost;
+      state.spawnCount += 1;
+      state.spawnsAtCurrentTier += 1;
+      state.grid[pick] = getSpawnTier();
+      lastSpawnedIdx = pick;
+      selectedIdx = null;
+
+      playSpawnClick();
+      saveState();
+      renderGrid();
+      renderHUD();
+    }
+
+    function startAdFlow() {
+      syncDailyReset();
+      if (state.adsWatchedToday >= DAILY_AD_LIMIT) {
+        showToast('Лимит на сегодня исчерпан');
+        return;
+      }
+
+      if (ADSGRAM_BLOCK_ID !== "PASTE_YOUR_BLOCK_ID_HERE" && window.Adsgram) {
+        try {
+          window.Adsgram.init({ blockId: ADSGRAM_BLOCK_ID })
+            .show()
+            .then(() => {
+              grantAdReward();
+            })
+            .catch(() => {
+              showToast('Просмотр рекламы отменён');
+            });
+          return;
+        } catch (err) {
+          // Graceful fallback to simulated ad overlay if SDK fails
+        }
+      }
+      const overlay = document.getElementById('adOverlay');
+      const badge = document.getElementById('adCountdownBadge');
+      const bar = document.getElementById('adProgressBar');
+      const claimBtn = document.getElementById('claimAdBtn');
+
+      let left = 3;
+      overlay.classList.remove('hidden');
+      badge.textContent = `${left} сек`;
+      bar.style.width = '0%';
+      claimBtn.disabled = true;
+      claimBtn.textContent = `Подождите ${left}...`;
+
+      requestAnimationFrame(() => {
+        bar.style.width = '100%';
+      });
+
+      clearInterval(adInterval);
+      adInterval = setInterval(() => {
+        left -= 1;
+        if (left > 0) {
+          badge.textContent = `${left} сек`;
+          claimBtn.textContent = `Подождите ${left}...`;
+        } else {
+          clearInterval(adInterval);
+          badge.textContent = 'Готово!';
+          claimBtn.disabled = false;
+          claimBtn.textContent = 'Забрать награду (×2 и +1 вклад)';
+        }
+      }, 1000);
+    }
+
+    function grantAdReward() {
+      const overlay = document.getElementById('adOverlay');
+      overlay.classList.add('hidden');
+
+      const bonusCoins = Math.max(50, getBaseIncomePerSec() * 15);
+      const boostSec = getAdBoostDurationSec();
+      state.coins += bonusCoins;
+      state.totalCoinsEarned += bonusCoins;
+      state.adsWatched += 1;
+      state.adsWatchedTotal = toInt(state.adsWatchedTotal) + 1;
+      state.adsWatchedToday = Math.min(DAILY_AD_LIMIT, state.adsWatchedToday + 1);
+      tryCreditPendingReferral();
+      state.boostUntil = Date.now() + boostSec * 1000;
+
+      playDiscoveryFanfare();
+      saveState();
+      renderHUD();
+      showToast(`+${formatNum(bonusCoins)} монет и ×2 доход на ${boostSec} сек!`);
+      syncToSupabase(true);
+    }
+
+    function switchTab(tab) {
+      activeTab = tab;
+      const sections = {
+        city: document.getElementById('tabCity'),
+        top: document.getElementById('tabLeaderboard'),
+        reports: document.getElementById('tabReports')
+      };
+      const navs = {
+        city: document.getElementById('navCityBtn'),
+        top: document.getElementById('navTopBtn'),
+        reports: document.getElementById('navReportsBtn')
+      };
+
+      const activeClass = 'py-2 px-1 rounded-xl bg-[#E2F0EB] text-[#2E6F5E] font-bold text-[11px] flex items-center justify-center gap-1.5 transition whitespace-nowrap';
+      const idleClass = 'py-2 px-1 rounded-xl text-[#637067] hover:bg-[#F6F3EB] font-semibold text-[11px] flex items-center justify-center gap-1.5 transition whitespace-nowrap';
+
+      Object.keys(sections).forEach(key => {
+        if (key === tab) {
+          sections[key].classList.remove('hidden');
+          navs[key].className = activeClass;
+        } else {
+          sections[key].classList.add('hidden');
+          navs[key].className = idleClass;
+        }
+      });
+    }
+
+    function renderGuideList() {
+      const list = document.getElementById('guideList');
+      const island = getIslandInfo();
+      const discoveredMax = Math.min(50, state.islandMaxTier);
+      const discoveredTiers = island.biome.tiers.slice(1, discoveredMax + 1);
+
+      const perkHeader = `
+        <div class="p-2.5 rounded-xl bg-[#E2F0EB] border border-[#2E6F5E]/25 text-xs text-[#1D2A23] space-y-1">
+          <div class="flex items-center justify-between font-bold">
+            <span>${island.name}</span>
+            <span class="text-[11px] px-2 py-0.5 rounded-full bg-[#FFFDF9] text-[#2E6F5E] tabular-nums">Открыто ${discoveredMax} / 50</span>
+          </div>
+          <p class="text-[11px] text-[#2E6F5E] font-semibold">${island.perk}</p>
+        </div>
+      `;
+
+      const discoveredCards = discoveredTiers.map(t => `
+        <div class="flex items-center justify-between p-2 rounded-2xl bg-[#F6F3EB] border border-[#E3DDD0]">
+          <div class="flex items-center gap-2.5">
+            <div class="w-10 h-10 rounded-xl bg-[#FFFDF9] border border-[#E3DDD0] flex items-center justify-center shrink-0">${renderBuildingSVG(island.id, t.tier, 32)}</div>
+            <div>
+              <p class="text-xs font-extrabold text-[#1D2A23]">Ур.${t.tier} · ${t.name}</p>
+              <p class="text-[11px] text-[#637067] font-semibold tabular-nums">+${formatNum(t.income)}/сек</p>
+            </div>
+          </div>
+          <span class="text-[10px] font-bold px-2 py-0.5 rounded-full bg-[#FFFDF9] border border-[#E3DDD0] text-[#637067] tabular-nums">${t.tier}/50</span>
+        </div>
+      `).join('');
+
+      const mysteryCard = discoveredMax < 50 ? `
+        <div class="flex items-center justify-between p-2 rounded-2xl bg-[#F6F3EB]/70 border border-dashed border-[#CFC6B4]">
+          <div class="flex items-center gap-2.5">
+            <div class="w-10 h-10 rounded-xl bg-[#FFFDF9] border border-[#E3DDD0] flex items-center justify-center shrink-0">${ICONS.lock}</div>
+            <div>
+              <p class="text-xs font-extrabold text-[#1D2A23]">Ур.${discoveredMax + 1} · ???</p>
+              <p class="text-[11px] text-[#637067]">Секретный уровень · Объедини, чтобы открыть</p>
+            </div>
+          </div>
+          <span class="text-[10px] font-bold px-2 py-0.5 rounded-full bg-[#FFFDF9] border border-[#E3DDD0] text-[#637067]">Секрет</span>
+        </div>
+      ` : '';
+
+      list.innerHTML = perkHeader + discoveredCards + mysteryCard;
+    }
+
+    function prestigeIsland() {
+      if (!state.grid.includes(50)) return;
+      state.islandLevel += 1;
+      state.prestigeCount += 1;
+      state.islandMaxTier = 1;
+      state.spawnCount = 0;
+      state.spawnsAtCurrentTier = 0;
+      state.lastSpawnTier = 1;
+      const freshGrid = Array(16).fill(null);
+      freshGrid[5] = 1;
+      freshGrid[6] = 1;
+      state.grid = freshGrid;
+      selectedIdx = null;
+
+      playDiscoveryFanfare();
+      const island = getIslandInfo();
+      saveState();
+      renderGrid();
+      renderHUD();
+      showToast(`Остров #${island.level}: ${island.name}! Доход ×${getPrestigeMultiplier().toFixed(1).replace('.0', '')}`);
+      syncToSupabase(true);
+    }
+
+    function switchLeaderboardTab(mode) {
+      activeLeaderboardTab = mode;
+      const sBtn = document.getElementById('subTabSeasonBtn');
+      const gBtn = document.getElementById('subTabGameBtn');
+      const activeCls = 'py-1.5 px-2 rounded-lg bg-[#FFFDF9] text-[#1D2A23] shadow-sm font-bold text-xs transition';
+      const idleCls = 'py-1.5 px-2 rounded-lg text-[#637067] font-semibold text-xs transition';
+      if (mode === 'season') {
+        sBtn.className = activeCls;
+        gBtn.className = idleCls;
+      } else {
+        gBtn.className = activeCls;
+        sBtn.className = idleCls;
+      }
+      renderLeaderboard();
+    }
+
+    // Mount static custom SVG icons
+    function mountStaticIcons() {
+      document.getElementById('headerEmblem').innerHTML = ICONS.emblem;
+      document.getElementById('settingsBtn').innerHTML = ICONS.settings;
+      document.getElementById('fundHeartIcon').innerHTML = ICONS.heartSmall;
+      document.getElementById('statCoinIcon').innerHTML = ICONS.coin;
+      document.getElementById('statIncomeIcon').innerHTML = ICONS.income;
+      document.getElementById('statHeartIcon').innerHTML = ICONS.heart;
+      document.getElementById('islandBadgeIcon').innerHTML = ICONS.island;
+      document.getElementById('perkIcon').innerHTML = ICONS.sparkle;
+      document.getElementById('prestigeShipIcon').innerHTML = ICONS.ship;
+      document.getElementById('adPlayIcon').innerHTML = ICONS.play;
+      document.getElementById('refUsersIcon').innerHTML = ICONS.users;
+      document.getElementById('reportShieldIcon').innerHTML = ICONS.shield;
+      document.getElementById('receiptIcon1').innerHTML = ICONS.receipt;
+      document.getElementById('receiptIcon2').innerHTML = ICONS.island;
+      document.getElementById('navCityIcon').innerHTML = ICONS.island;
+      document.getElementById('navTopIcon').innerHTML = ICONS.trophy;
+      document.getElementById('navReportsIcon').innerHTML = ICONS.chart;
+      document.getElementById('adOverlayIcon').innerHTML = ICONS.adFilm;
+    }
+
+    // Passive income loop
+    let tickCount = 0;
+    setInterval(() => {
+      if (!document.hidden) {
+        state.activeSeconds = toInt(state.activeSeconds) + 1;
+        if (state.pendingReferrerId && !state.referralCredited && state.activeSeconds >= 120) {
+          tryCreditPendingReferral();
+        }
+      }
+      const income = getTotalIncomePerSec();
+      if (income > 0) {
+        state.coins += income;
+        state.totalCoinsEarned += income;
+        tickCount += 1;
+
+        if (tickCount % 2 === 0) {
+          const occupied = [];
+          state.grid.forEach((t, idx) => { if (t) occupied.push({ t, idx }); });
+          if (occupied.length > 0) {
+            const pick = occupied[Math.floor(Math.random() * occupied.length)];
+            const mult = isBoostActive() ? 2 : 1;
+            const tileGain = Math.round(getActiveTiers()[pick.t].income * getPrestigeMultiplier() * mult);
+            spawnFloatingText(pick.idx, `+${formatNum(tileGain)}`, isBoostActive());
+          }
+        }
+        if (tickCount % 5 === 0) saveState();
+      }
+      renderHUD();
+    }, 1000);
+
+    // Event bindings
+    document.getElementById('prestigeBtn')?.addEventListener('click', prestigeIsland);
+    document.getElementById('subTabSeasonBtn')?.addEventListener('click', () => switchLeaderboardTab('season'));
+    document.getElementById('subTabGameBtn')?.addEventListener('click', () => switchLeaderboardTab('game'));
+    function sellSelectedTile() {
+      if (selectedIdx === null || !state.grid[selectedIdx]) return;
+      const idx = selectedIdx;
+      const sellVal = getTileSellValue(state.grid[idx]);
+      state.grid[idx] = null;
+      state.coins += sellVal;
+      state.totalCoinsEarned += sellVal;
+      selectedIdx = null;
+      playSpawnClick();
+      saveState();
+      renderGrid();
+      renderHUD();
+      spawnFloatingText(idx, `+${formatNum(sellVal)}`);
+    }
+
+    document.getElementById('sellTileBtn')?.addEventListener('click', sellSelectedTile);
+    document.getElementById('buyTileBtn')?.addEventListener('click', buyTile);
+    document.getElementById('watchAdBtn')?.addEventListener('click', startAdFlow);
+    document.getElementById('claimAdBtn')?.addEventListener('click', grantAdReward);
+    document.getElementById('navCityBtn')?.addEventListener('click', () => switchTab('city'));
+    document.getElementById('navTopBtn')?.addEventListener('click', () => switchTab('top'));
+    document.getElementById('navReportsBtn')?.addEventListener('click', () => switchTab('reports'));
+
+    function getReferralUrl() {
+      const player = getPlayerIdentity();
+      return `https://t.me/dobryostrov_bot?startapp=ref_${player.id}`;
+    }
+
+    function copyReferralLink(successMsg = 'Ссылка скопирована!') {
+      const input = document.getElementById('referralLinkInput');
+      const link = getReferralUrl();
+      input.value = link;
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(link).then(() => {
+          showToast(successMsg);
+        }).catch(() => {
+          try {
+            input.select();
+            document.execCommand('copy');
+          } catch (e) {}
+          showToast(successMsg);
+        });
+      } else {
+        try {
+          input.select();
+          document.execCommand('copy');
+        } catch (e) {}
+        showToast(successMsg);
+      }
+    }
+
+    document.getElementById('copyRefBtn')?.addEventListener('click', () => {
+      copyReferralLink('Ссылка скопирована!');
+    });
+
+    document.getElementById('shareRefBtn')?.addEventListener('click', () => {
+      const fullUrl = getReferralUrl();
+      const shareText = 'Присоединяйся к Доброму острову (@dobryostrov) — развивай остров, помогай общему фонду и соревнуйся в Топ-5!';
+      const tgShareUrl = 'https://t.me/share/url?url=' + encodeURIComponent(fullUrl) + '&text=' + encodeURIComponent(shareText);
+
+      if (window.Telegram?.WebApp?.openTelegramLink) {
+        try {
+          window.Telegram.WebApp.openTelegramLink(tgShareUrl);
+          return;
+        } catch (e) {}
+      }
+      copyReferralLink('Ссылка скопирована — отправьте её друзьям!');
+    });
+
+    document.getElementById('soundToggleBtn')?.addEventListener('click', () => {
+      state.soundEnabled = !state.soundEnabled;
+      if (state.soundEnabled) playSpawnClick();
+      saveState();
+      renderHUD();
+    });
+
+    document.getElementById('settingsBtn')?.addEventListener('click', () => {
+      document.getElementById('tgStatusText').textContent = tg ? 'Telegram Mini App' : 'Браузер (демо)';
+      document.getElementById('resetConfirmBox').classList.add('hidden');
+      document.getElementById('settingsModal').classList.remove('hidden');
+    });
+
+    document.getElementById('closeSettingsBtn')?.addEventListener('click', () => {
+      document.getElementById('settingsModal').classList.add('hidden');
+    });
+
+    document.getElementById('askResetBtn')?.addEventListener('click', () => {
+      document.getElementById('resetConfirmBox').classList.remove('hidden');
+    });
+
+    document.getElementById('cancelResetBtn')?.addEventListener('click', () => {
+      document.getElementById('resetConfirmBox').classList.add('hidden');
+    });
+
+    document.getElementById('confirmResetBtn')?.addEventListener('click', () => {
+      state = createInitialState();
+      selectedIdx = null;
+      saveState();
+      renderGrid();
+      renderHUD();
+      document.getElementById('settingsModal').classList.add('hidden');
+      showToast('Прогресс сброшен');
+    });
+
+    document.getElementById('dismissWelcomeBtn')?.addEventListener('click', () => {
+      state.welcomeDismissed = true;
+      saveState();
+      renderHUD();
+    });
+
+    document.getElementById('missionsBtn')?.addEventListener('click', () => {
+      renderMissions();
+      document.getElementById('missionsModal').classList.remove('hidden');
+    });
+
+    document.getElementById('closeMissionsBtn')?.addEventListener('click', () => {
+      document.getElementById('missionsModal').classList.add('hidden');
+    });
+
+    document.getElementById('guideBtn')?.addEventListener('click', () => {
+      renderGuideList();
+      document.getElementById('guideModal').classList.remove('hidden');
+    });
+
+    document.getElementById('closeGuideBtn')?.addEventListener('click', () => {
+      document.getElementById('guideModal').classList.add('hidden');
+    });
+
+
+    function applyOfflineEarnings() {
+      const now = Date.now();
+      const elapsedSec = Math.floor((now - (state.lastSeenAt || now)) / 1000);
+      if (elapsedSec > 120) {
+        const cappedSec = Math.min(elapsedSec, 2 * 3600);
+        const offlineCoins = Math.floor(cappedSec * getBaseIncomePerSec() * 0.10);
+        if (offlineCoins > 0) {
+          state.coins += offlineCoins;
+          state.totalCoinsEarned += offlineCoins;
+          saveState();
+          setTimeout(() => {
+            showToast(`Пока тебя не было, остров принёс +${formatNum(offlineCoins)} монет`);
+          }, 450);
+        }
+      }
+      state.lastSeenAt = now;
+    }
+
+    document.addEventListener('visibilitychange', () => {
+      if (document.visibilityState === 'hidden') saveState();
+    });
+    window.addEventListener('pagehide', saveState);
+
+    // =========================================================================
+    // SUPABASE REST API SYNC (Native fetch, zero external SDK dependencies)
+    // =========================================================================
+    let sharedFundTotal = null;
+    let livePlayers = null;
+    let syncTimer = null;
+    let supabaseSyncStatusText = isSupabaseConfigured()
+      ? 'Онлайн-база: подключение...'
+      : 'Локальный режим (демо)';
+
+    function isSupabaseConfigured() {
+      return (
+        SUPABASE_URL !== "PASTE_SUPABASE_URL_HERE" &&
+        SUPABASE_ANON_KEY !== "PASTE_SUPABASE_ANON_KEY_HERE" &&
+        SUPABASE_URL.startsWith('https://')
+      );
+    }
+
+    function toInt(val, min = 0) {
+      const n = Math.floor(Number(val) || 0);
+      return Number.isFinite(n) ? Math.max(min, n) : min;
+    }
+
+    function escapeHtml(str) {
+      return String(str ?? '').replace(/[&<>"']/g, ch => ({
+        '&': '&amp;',
+        '<': '&lt;',
+        '>': '&gt;',
+        '"': '&quot;',
+        "'": '&#39;'
+      }[ch]));
+    }
+
+    function getSupabaseHeaders(extra = {}) {
+      return {
+        apikey: SUPABASE_ANON_KEY,
+        Authorization: `Bearer ${SUPABASE_ANON_KEY}`,
+        'Content-Type': 'application/json',
+        ...extra
+      };
+    }
+
+    function getPlayerIdentity() {
+      const tgUser = tg?.initDataUnsafe?.user;
+      const playerId = String(tgUser?.id || state.guestId);
+      const name = tgUser?.username
+        ? `@${tgUser.username}`
+        : (tgUser?.first_name || `Игрок ${playerId.slice(-4)}`);
+      return { id: playerId, name };
+    }
+
+    function getStartParam() {
+      const tgParam = tg?.initDataUnsafe?.start_param;
+      if (tgParam) return String(tgParam);
+      try {
+        const params = new URLSearchParams(window.location.search);
+        return params.get('startapp') || params.get('ref') || '';
+      } catch (e) {
+        return '';
+      }
+    }
+
+    let referralCreditInFlight = false;
+
+    function capturePendingReferral() {
+      if (state.referralCredited || state.pendingReferrerId) return;
+      const startParam = getStartParam();
+      if (!startParam.startsWith('ref_')) return;
+      const referrerId = String(startParam.slice(4)).trim();
+      const player = getPlayerIdentity();
+      if (!referrerId || referrerId === String(player.id)) return;
+
+      state.pendingReferrerId = referrerId;
+      saveState();
+    }
+
+    function isReferralQualified() {
+      return (
+        toInt(state.activeSeconds) >= 120 &&
+        (toInt(state.totalMerges) >= 3 || toInt(state.adsWatchedTotal) >= 1)
+      );
+    }
+
+    async function tryCreditPendingReferral() {
+      if (!state.pendingReferrerId || state.referralCredited || referralCreditInFlight) return;
+      if (!isReferralQualified() || !isSupabaseConfigured()) return;
+
+      const referrerId = String(state.pendingReferrerId);
+      const player = getPlayerIdentity();
+      if (!referrerId || referrerId === String(player.id)) return;
+
+      referralCreditInFlight = true;
+      try {
+        const getRes = await fetch(
+          `${SUPABASE_URL}/rest/v1/players?id=eq.${encodeURIComponent(referrerId)}&select=referrals,season_points`,
+          { headers: getSupabaseHeaders() }
+        );
+        if (!getRes.ok) return;
+
+        const rows = await getRes.json();
+        if (!Array.isArray(rows) || rows.length === 0 || !rows[0]) return;
+
+        const patchRes = await fetch(
+          `${SUPABASE_URL}/rest/v1/players?id=eq.${encodeURIComponent(referrerId)}`,
+          {
+            method: 'PATCH',
+            headers: getSupabaseHeaders({ Prefer: 'return=minimal' }),
+            body: JSON.stringify({
+              referrals: toInt(rows[0].referrals) + 1,
+              season_points: toInt(rows[0].season_points) + 25,
+              updated_at: new Date().toISOString()
+            })
+          }
+        );
+
+        if (patchRes.ok) {
+          state.referralCredited = true;
+          state.referredBy = referrerId;
+          saveState();
+        }
+      } catch (e) {
+        // Keep referralCredited = false so it retries cleanly on the next sync
+      } finally {
+        referralCreditInFlight = false;
+      }
+    }
+
+    async function syncToSupabase(immediate = false) {
+      if (!isSupabaseConfigured()) return;
+      clearTimeout(syncTimer);
+      const runSync = async () => {
+        try {
+          const player = getPlayerIdentity();
+          stateDirty = false;
+          const res = await fetch(`${SUPABASE_URL}/rest/v1/players?on_conflict=id`, {
+            method: 'POST',
+            headers: getSupabaseHeaders({ Prefer: 'resolution=merge-duplicates,return=minimal' }),
+            body: JSON.stringify({
+              id: String(player.id),
+              name: String(player.name || 'Игрок'),
+              season_points: toInt(getUserScore()),
+              game_score: toInt(getUserGameScore()),
+              ads_watched: toInt(state.adsWatched),
+              referrals: toInt(state.referrals),
+              island_level: toInt(state.islandLevel, 1),
+              max_tier: toInt(Math.max(state.maxTierEver, getCurrentMaxTier()), 1),
+              updated_at: new Date().toISOString()
+            })
+          });
+          if (!res.ok) {
+            const errText = await res.text().catch(() => '');
+            supabaseSyncStatusText = `Ошибка базы: HTTP ${res.status} ${errText.replace(/\s+/g, ' ').slice(0, 60)}`;
+            renderLeaderboard();
+            return;
+          }
+          await fetchSharedLeaderboardAndFund();
+        } catch (e) {
+          const reason = (e && e.message) ? String(e.message).slice(0, 40) : 'нет сети';
+          supabaseSyncStatusText = `Ошибка базы: ${reason}`;
+          renderLeaderboard();
+        }
+      };
+
+      if (immediate) {
+        await runSync();
+      } else {
+        syncTimer = setTimeout(runSync, 2500);
+      }
+    }
+
+    async function fetchSharedLeaderboardAndFund() {
+      if (!isSupabaseConfigured()) return;
+      try {
+        const player = getPlayerIdentity();
+        const res = await fetch(
+          `${SUPABASE_URL}/rest/v1/players?select=id,name,season_points,game_score,ads_watched,referrals,island_level,max_tier`,
+          { headers: getSupabaseHeaders() }
+        );
+        if (!res.ok) {
+          const errText = await res.text().catch(() => '');
+          supabaseSyncStatusText = `Ошибка базы: HTTP ${res.status} ${errText.replace(/\s+/g, ' ').slice(0, 60)}`;
+          renderLeaderboard();
+          return;
+        }
+        const rows = await res.json();
+        if (!Array.isArray(rows)) return;
+
+        livePlayers = rows;
+        sharedFundTotal = rows.reduce((acc, row) => acc + toInt(row.ads_watched), 0);
+
+        const me = rows.find(r => String(r.id) === String(player.id));
+        if (me && toInt(me.referrals) > toInt(state.referrals)) {
+          state.referrals = toInt(me.referrals);
+          saveState();
+        }
+
+        supabaseSyncStatusText = `Онлайн-база: подключена · игроков: ${rows.length}`;
+        renderHUD();
+      } catch (e) {
+        const reason = (e && e.message) ? String(e.message).slice(0, 40) : 'нет сети';
+        supabaseSyncStatusText = `Ошибка базы: ${reason}`;
+        renderLeaderboard();
+      }
+    }
+
+    // Periodic sync every 15s if state changed or pending referral is qualified
+    setInterval(() => {
+      if (state.pendingReferrerId && !state.referralCredited && isReferralQualified()) {
+        tryCreditPendingReferral();
+      }
+      if (stateDirty) syncToSupabase(true);
+    }, 15000);
+
+    // Init
+    mountStaticIcons();
+    applyOfflineEarnings();
+    capturePendingReferral();
+    document.getElementById('referralLinkInput').value = getReferralUrl();
+    renderGrid();
+    renderHUD();
+    syncToSupabase(true);
+    tryCreditPendingReferral();
+  </script>
+</body>
+</html>
