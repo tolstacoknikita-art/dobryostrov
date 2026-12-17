@@ -660,6 +660,118 @@
     @media (prefers-reduced-motion: reduce) {
       .splash-island, .boss-idle, .node-current, .ult-ready, .bomb-badge, .chest-shake, .card-flip-in { animation: none !important; }
     }
+
+    /* === v5 60 FPS GPU-Only Juice & Combat Animations === */
+    @keyframes bossFloatV5 {
+      0%, 100% { transform: translateY(0) scale(1); }
+      50% { transform: translateY(-4px) scale(1.03); }
+    }
+    .boss-idle { animation: bossFloatV5 2.8s ease-in-out infinite; will-change: transform; }
+
+    @keyframes bossHitFlashV5 {
+      0% { transform: translateX(0) scale(1); filter: brightness(1); }
+      20% { transform: translateX(-5px) scale(1.08); filter: brightness(1.45); }
+      45% { transform: translateX(5px) scale(0.96); filter: brightness(1.25); }
+      70% { transform: translateX(-2px) scale(1.02); filter: brightness(1.1); }
+      100% { transform: translateX(0) scale(1); filter: brightness(1); }
+    }
+    .boss-hit-flash { animation: bossHitFlashV5 0.34s cubic-bezier(0.22, 1, 0.36, 1) !important; }
+
+    @keyframes bossEnragedV5 {
+      0%, 100% { box-shadow: 0 0 0 0 rgba(220, 38, 38, 0.35), 0 4px 14px rgba(220, 38, 38, 0.16); }
+      50% { box-shadow: 0 0 0 6px rgba(239, 68, 68, 0.18), 0 4px 18px rgba(220, 38, 38, 0.35); }
+    }
+    .boss-strip.boss-enraged { animation: bossEnragedV5 1.3s ease-in-out infinite; border-color: #F87171; }
+
+    @keyframes shockwaveRingV5 {
+      0% { transform: translate(-50%, -50%) scale(0.25); opacity: 0.92; }
+      100% { transform: translate(-50%, -50%) scale(2.6); opacity: 0; }
+    }
+    .shockwave-ring {
+      position: fixed;
+      width: 44px; height: 44px;
+      border-radius: 50%;
+      border: 3px solid #F59E0B;
+      pointer-events: none;
+      z-index: 95;
+      will-change: transform, opacity;
+      animation: shockwaveRingV5 0.48s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+    }
+
+    .energy-orb {
+      position: fixed;
+      width: 12px; height: 12px;
+      border-radius: 50%;
+      pointer-events: none;
+      z-index: 96;
+      will-change: transform, opacity;
+      box-shadow: 0 0 10px currentColor, 0 0 4px #FFFFFF;
+    }
+
+    @keyframes heroBobV5 {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-2.5px); }
+    }
+    .hero-battle-card:not(.ko) .hero-ring-wrap { animation: heroBobV5 3.1s ease-in-out infinite; will-change: transform; }
+
+    @keyframes heroPulseHitV5 {
+      0% { transform: scale(1); }
+      40% { transform: scale(1.13); }
+      100% { transform: scale(1); }
+    }
+    .hero-pulse-hit { animation: heroPulseHitV5 0.32s cubic-bezier(0.22, 1, 0.36, 1); }
+
+    @keyframes heroReadyGlowV5 {
+      0%, 100% { box-shadow: 0 0 0 0 rgba(245, 158, 11, 0.45); }
+      50% { box-shadow: 0 0 0 5px rgba(245, 158, 11, 0.16), 0 0 12px rgba(245, 158, 11, 0.35); }
+    }
+    .hero-battle-card.ready { animation: heroReadyGlowV5 1.4s ease-in-out infinite; }
+
+    @keyframes skillBurstWaveV5 {
+      0% { transform: translate(-50%, -50%) scale(0.3); opacity: 0.9; }
+      100% { transform: translate(-50%, -50%) scale(3.2); opacity: 0; }
+    }
+    .skill-burst-wave {
+      position: fixed;
+      width: 48px; height: 48px;
+      border-radius: 50%;
+      pointer-events: none;
+      z-index: 94;
+      will-change: transform, opacity;
+      animation: skillBurstWaveV5 0.55s ease-out forwards;
+    }
+
+    @keyframes ambientSparkV5 {
+      0% { transform: translate(0, 8px) scale(0.6); opacity: 0; }
+      30% { opacity: 0.72; }
+      75% { opacity: 0.45; }
+      100% { transform: translate(14px, -28px) scale(1.1); opacity: 0; }
+    }
+    .ambient-spark {
+      position: absolute;
+      width: 5px; height: 5px;
+      border-radius: 50%;
+      background: radial-gradient(circle, #FEF08A 0%, rgba(251, 191, 36, 0.25) 70%, transparent 100%);
+      pointer-events: none;
+      z-index: 1;
+      will-change: transform, opacity;
+      animation: ambientSparkV5 4.2s ease-in-out infinite;
+    }
+
+    @keyframes tilePopRingV5 {
+      0% { transform: translate(-50%, -50%) scale(0.5); opacity: 0.85; }
+      100% { transform: translate(-50%, -50%) scale(1.75); opacity: 0; }
+    }
+    .tile-pop-ring {
+      position: fixed;
+      width: 34px; height: 34px;
+      border-radius: 50%;
+      border: 2.5px solid currentColor;
+      pointer-events: none;
+      z-index: 90;
+      will-change: transform, opacity;
+      animation: tilePopRingV5 0.36s ease-out forwards;
+    }
   </style>
 </head>
 <body>
@@ -799,6 +911,11 @@
 
           <div id="bossStrip" class="boss-strip">
             <div id="bossArenaBg" class="boss-arena-bg"></div>
+            <span class="ambient-spark" style="left:14%;bottom:18%;animation-delay:0s;animation-duration:4.6s;"></span>
+            <span class="ambient-spark" style="left:38%;bottom:10%;animation-delay:1.1s;animation-duration:5.2s;"></span>
+            <span class="ambient-spark" style="left:62%;bottom:20%;animation-delay:2.2s;animation-duration:4.1s;"></span>
+            <span class="ambient-spark" style="left:82%;bottom:12%;animation-delay:0.6s;animation-duration:4.9s;"></span>
+            <span class="ambient-spark" style="left:90%;bottom:26%;animation-delay:2.9s;animation-duration:5.4s;"></span>
             <div id="bossAvatar" class="boss-avatar"><span class="boss-idle" id="bossSvgMount" style="display:inline-flex;"></span></div>
             <div style="flex:1;min-width:0;">
               <div style="display:flex;align-items:center;justify-content:space-between;gap:6px;font-size:11.5px;font-weight:800;">
@@ -1153,6 +1270,7 @@
         atkLvl: 0,
         movesLvl: 0,
         critLvl: 0,
+        hpLvl: 0,
         chestLvl: 0,
         ultCharge: 0,
         heroCharge: {},
@@ -1200,6 +1318,7 @@
           heroCharge: p.heroCharge && typeof p.heroCharge === 'object' ? p.heroCharge : {},
           lives: Math.min(5, Math.max(0, toInt(p.lives, 5))),
           livesUpdatedAt: toInt(p.livesUpdatedAt, Date.now()),
+          hpLvl: Math.max(0, toInt(p.hpLvl)),
           pityCount: Math.max(0, toInt(p.pityCount)),
           soundEnabled: p.soundEnabled !== false
         };
@@ -1578,7 +1697,8 @@
       eq.forEach(id => {
         const h = HEROES.find(x => x.id === id);
         if (!h) return;
-        const m = getHeroHp(h) + toInt(state.atkLvl) * 4;
+        const hpMult = 1 + toInt(state.hpLvl) * 0.10;
+        const m = Math.round((getHeroHp(h) + toInt(state.atkLvl) * 4) * hpMult);
         heroMaxHpMap[id] = m; heroHpMap[id] = m; heroShieldMap[id] = 0;
       });
       squadMaxHp = Object.values(heroMaxHpMap).reduce((a, b) => a + b, 0) || 45;
@@ -1639,8 +1759,8 @@
       const cfg = getLevelConfig(n);
       const isHard = cfg.isBoss || cfg.isMega || (cfg.mod && cfg.mod.type === 'blitz');
       const every = isHard ? 2 : 3;
-      const baseDmg = n === 1 ? 18 : (n === 2 ? 22 : (26 + 1.15 * n + 3 * Math.sqrt(n)));
-      const mult = cfg.isMega ? 1.40 : (cfg.isBoss ? 1.22 : 1.0);
+      const baseDmg = n === 1 ? 22 : (n === 2 ? 26 : (28 + 1.15 * n + 4 * Math.sqrt(n)));
+      const mult = cfg.isMega ? 1.32 : (cfg.isBoss ? 1.18 : 1.0);
       const dmg = Math.max(16, Math.floor(baseDmg * mult));
       return { every, dmg };
     }
@@ -1681,7 +1801,7 @@
       const isMega = n % 10 === 0;
       const isBoss = n % 5 === 0;
       const biome = getBiome(n);
-      const baseHp = n === 1 ? 115 : (n === 2 ? 145 : Math.floor(175 + 16 * n + 0.048 * n * n));
+      const baseHp = n === 1 ? 240 : (n === 2 ? 300 : Math.floor(260 + 14 * n + 18 * Math.pow(n, 0.72)));
       let mod = null;
       if (isMega) {
         mod = { type: 'mega', label: 'МЕГА-БОСС', bg: '#EEF2FF', color: '#4338CA' };
@@ -1697,9 +1817,9 @@
         const tok = TOKENS[elemIdx];
         mod = { type: 'element', elemIdx, label: `${tok.name} ×1.5`, bg: '#F6F3EB', color: tok.color };
       }
-      const hpMult = isMega ? 1.65 : (isBoss ? 1.35 : (mod.type === 'blitz' ? 0.82 : 1.0));
+      const hpMult = isMega ? 1.48 : (isBoss ? 1.28 : (mod.type === 'blitz' ? 0.84 : 1.0));
       const maxHp = Math.floor(baseHp * hpMult);
-      const maxShield = isBoss ? Math.floor(maxHp * (isMega ? 0.25 : 0.20)) : 0;
+      const maxShield = isBoss ? Math.floor(maxHp * (isMega ? 0.20 : 0.15)) : 0;
       const baseMoves = Math.min(20, 12 + Math.floor(n / 14) + (isBoss ? 2 : 0)) - (mod.type === 'blitz' ? 3 : 0);
       const moves = Math.max(8, baseMoves) + toInt(state.movesLvl) + getSquadBonuses().extraMoves;
       const bName = isMega ? `Хранитель · ${biome.name.split(' ')[0]}` : biome.bosses[(n - 1) % biome.bosses.length];
@@ -1710,8 +1830,36 @@
       return { color: Math.floor(Math.random() * TOKENS.length), bomb: false, ice: false, fresh };
     }
 
+    function wouldMakeImmediate3(idx, color) {
+      const r = Math.floor(idx / BOARD_SIZE), c = idx % BOARD_SIZE;
+      const colAt = (rr, cc) => {
+        if (rr < 0 || rr >= BOARD_SIZE || cc < 0 || cc >= BOARD_SIZE) return -1;
+        const cell = board[rr * BOARD_SIZE + cc];
+        return cell ? cell.color : -1;
+      };
+      if (c >= 2 && colAt(r, c - 1) === color && colAt(r, c - 2) === color) return true;
+      if (c >= 1 && c + 1 < BOARD_SIZE && colAt(r, c - 1) === color && colAt(r, c + 1) === color) return true;
+      if (c + 2 < BOARD_SIZE && colAt(r, c + 1) === color && colAt(r, c + 2) === color) return true;
+      if (r >= 2 && colAt(r - 1, c) === color && colAt(r - 2, c) === color) return true;
+      if (r >= 1 && r + 1 < BOARD_SIZE && colAt(r - 1, c) === color && colAt(r + 1, c) === color) return true;
+      if (r + 2 < BOARD_SIZE && colAt(r + 1, c) === color && colAt(r + 2, c) === color) return true;
+      return false;
+    }
+
+    function pickDampenedColor(idx) {
+      let color = Math.floor(Math.random() * TOKENS.length);
+      for (let attempt = 0; attempt < 4; attempt++) {
+        if (!wouldMakeImmediate3(idx, color)) return color;
+        color = Math.floor(Math.random() * TOKENS.length);
+      }
+      return color;
+    }
+
     function fillFreshBoard() {
-      board = Array.from({ length: BOARD_SIZE * BOARD_SIZE }, () => randomCell(false));
+      board = new Array(BOARD_SIZE * BOARD_SIZE).fill(null);
+      for (let i = 0; i < BOARD_SIZE * BOARD_SIZE; i++) {
+        board[i] = { color: pickDampenedColor(i), bomb: false, ice: false, fresh: false };
+      }
       if (!hasAnyValidMove()) shuffleBoard();
     }
 
@@ -1768,9 +1916,9 @@
 
     function calcChainDamage(chainLen) {
       const hb = getSquadBonuses();
-      const atkMult = (1 + toInt(state.atkLvl) * 0.22) * (1 + hb.dmgPct);
-      const chainScale = chainLen >= 6 ? 2.4 : (chainLen >= 5 ? 1.8 : (chainLen >= 4 ? 1.35 : 1.0));
-      const base = Math.max(4, chainLen * 9 * chainScale);
+      const atkMult = (1 + toInt(state.atkLvl) * 0.18) * (1 + hb.dmgPct);
+      const chainScale = chainLen >= 6 ? 1.75 : (chainLen >= 5 ? 1.45 : (chainLen >= 4 ? 1.20 : 1.0));
+      const base = Math.max(4, chainLen * 7.5 * chainScale);
       return Math.round(base * atkMult * (isLastStandActive() ? 1.35 : 1));
     }
 
@@ -1973,6 +2121,8 @@
           movesPill.innerHTML = `Ходов: <span id="movesLeftText">${movesLeft}</span>`;
           if (movesLeft <= 3) movesPill.classList.add('low-moves');
           else movesPill.classList.remove('low-moves');
+          const bStrip = document.getElementById('bossStrip');
+          if (bStrip) bStrip.classList.toggle('boss-enraged', bossMaxHp > 0 && bossHp > 0 && (bossHp / bossMaxHp) <= 0.30);
         }
       }
 
@@ -2077,9 +2227,11 @@
       const tok = TOKENS[hero.elem ?? 0];
       const hLvl = getHeroLvl(hero.id);
       const hb = getSquadBonuses();
-      const power = Math.round((75 + hLvl * 28) * (1 + toInt(state.atkLvl) * 0.22) * (1 + hb.dmgPct) * (isLastStandActive() ? 1.35 : 1));
+      const power = Math.round((68 + hLvl * 24) * (1 + toInt(state.atkLvl) * 0.18) * (1 + hb.dmgPct) * (isLastStandActive() ? 1.35 : 1));
       const bEl = document.getElementById('matchBoard');
       if (bEl) { bEl.classList.remove('board-shake'); void bEl.offsetWidth; bEl.classList.add('board-shake'); }
+      const hCardEl = document.querySelector(`.hero-battle-card[data-hero-id="${hero.id}"]`) || document.getElementById('squadHpWrap');
+      spawnShockwave(hCardEl, hero.role === 'heal' ? '#10B981' : (hero.role === 'tank' ? '#3B82F6' : (tok?.line || '#F59E0B')), 'skill-burst-wave');
       haptic('heavy');
       playTone(580, 0.18, 'triangle', 0.09);
 
@@ -2266,6 +2418,84 @@
       }
     }
 
+    // === v5 60 FPS GPU-Only Particle & Juice Helpers (zero DOM leaks) ===
+    function spawnShockwave(targetEl, color = '#F59E0B', cls = 'shockwave-ring') {
+      if (!targetEl) return;
+      const r = targetEl.getBoundingClientRect();
+      if (r.width <= 0 || r.height <= 0) return;
+      const ring = document.createElement('span');
+      ring.className = cls;
+      ring.style.left = `${r.left + r.width / 2}px`;
+      ring.style.top = `${r.top + r.height / 2}px`;
+      if (cls === 'skill-burst-wave') {
+        ring.style.background = `radial-gradient(circle, ${color}88 0%, ${color}22 55%, transparent 75%)`;
+      } else {
+        ring.style.borderColor = color;
+      }
+      document.body.appendChild(ring);
+      setTimeout(() => ring.remove(), 600);
+    }
+
+    function spawnElementalOrbs(originEl, color, heroEl, count = 4) {
+      const bossEl = document.getElementById('bossAvatar');
+      if (!originEl || !bossEl) return;
+      const oRect = originEl.getBoundingClientRect();
+      const bRect = bossEl.getBoundingClientRect();
+      const hRect = heroEl ? heroEl.getBoundingClientRect() : null;
+      const sx = oRect.left + oRect.width / 2;
+      const sy = oRect.top + oRect.height / 2;
+      const bx = bRect.left + bRect.width / 2;
+      const by = bRect.top + bRect.height / 2;
+      const hx = hRect ? hRect.left + hRect.width / 2 : (sx + bx) / 2;
+      const hy = hRect ? hRect.top + hRect.height / 2 : (sy + by) / 2 - 20;
+
+      for (let i = 0; i < count; i++) {
+        const orb = document.createElement('span');
+        orb.className = 'energy-orb';
+        orb.style.left = `${sx}px`;
+        orb.style.top = `${sy}px`;
+        orb.style.color = color;
+        orb.style.background = color;
+        const spreadX = (Math.random() - 0.5) * 34;
+        const spreadY = (Math.random() - 0.5) * 20;
+        document.body.appendChild(orb);
+        const anim = orb.animate([
+          { transform: `translate(-50%, -50%) scale(0.6)`, opacity: 0.9 },
+          { transform: `translate(${hx - sx + spreadX}px, ${hy - sy + spreadY}px) scale(1.15)`, opacity: 1, offset: 0.48 },
+          { transform: `translate(${bx - sx}px, ${by - sy}px) scale(0.55)`, opacity: 0 }
+        ], {
+          duration: 460 + i * 55,
+          delay: i * 40,
+          easing: 'cubic-bezier(0.22, 1, 0.36, 1)',
+          fill: 'forwards'
+        });
+        anim.onfinish = () => orb.remove();
+        setTimeout(() => orb.remove(), 950);
+      }
+      if (heroEl) {
+        heroEl.classList.remove('hero-pulse-hit');
+        void heroEl.offsetWidth;
+        heroEl.classList.add('hero-pulse-hit');
+        setTimeout(() => heroEl.classList.remove('hero-pulse-hit'), 360);
+      }
+    }
+
+    function triggerBossHitJuice(isCrit, color) {
+      const av = document.getElementById('bossAvatar');
+      if (av) {
+        av.classList.remove('boss-hit-flash');
+        void av.offsetWidth;
+        av.classList.add('boss-hit-flash');
+      }
+      spawnShockwave(av || document.getElementById('bossStrip'), isCrit ? '#F59E0B' : color, 'shockwave-ring');
+    }
+
+    function spawnTilePopRing(idx, color) {
+      const cell = document.querySelector(`.match-cell[data-idx="${idx}"]`);
+      if (!cell) return;
+      spawnShockwave(cell, color, 'tile-pop-ring');
+    }
+
     function applyDamageToBoss(rawDmg, isCrit, boltColor, tickBossTurn = false) {
       fireEnergyBolts(isCrit ? 3 : 2, boltColor);
       let rem = rawDmg;
@@ -2277,6 +2507,7 @@
         if (bossShield === 0) showToast('Щит пробит!');
       }
       bossHp = Math.max(0, bossHp - rem);
+      triggerBossHitJuice(isCrit, boltColor);
       showBossDamageFloat(isCrit ? `КРИТ! −${formatNum(rawDmg)}` : `−${formatNum(rawDmg)}`, isCrit);
 
       if (bossHp <= 0) {
@@ -2419,7 +2650,7 @@
       playTone(587, 0.12, 'triangle', 0.07);
 
       if (battleMode === 'farm') {
-        const coins = Math.round((45 + activeWave * 14) * coinMult);
+        const coins = Math.round((24 + activeWave * 7) * coinMult);
         state.coins += coins;
         state.gems += 1;
         farmRunCoins += coins; farmRunGems += 1; farmRunShards += 2; farmRunWaves += 1;
@@ -2457,7 +2688,7 @@
         state.maxUnlockedLevel = activeLevel + 1;
         state.campaignLevel = state.maxUnlockedLevel;
       }
-      const rewardCoins = Math.round((60 + activeLevel * 18 + (cfg.isBoss ? 120 : 0)) * coinMult);
+      const rewardCoins = Math.round((30 + activeLevel * 9 + (cfg.isBoss ? 65 : 0)) * coinMult);
       const rewardGems = cfg.isMega ? 25 : (cfg.isBoss ? 12 : 2);
       const rewardPts = cfg.isMega ? 10 : (cfg.isBoss ? 5 : 1);
       state.coins += rewardCoins;
@@ -2553,11 +2784,15 @@
 
       const firstColor = board[chain[0]]?.color || 0;
       const boltColor = isBombMove ? '#F59E0B' : TOKENS[firstColor].line;
+      const originCellEl = document.querySelector(`.match-cell[data-idx="${chain[Math.floor(chain.length / 2)]}"]`) || document.getElementById('matchBoard');
+      const heroMatchEl = document.querySelector('.hero-battle-card') || null;
+      spawnElementalOrbs(originCellEl, boltColor, heroMatchEl, Math.min(6, Math.max(3, chain.length)));
+      chain.slice(0, 4).forEach(ti => spawnTilePopRing(ti, boltColor));
       const spawnBombAt = (!isBombMove && chain.length >= 6) ? chain[chain.length - 1] : -1;
 
       const clearCount = toClear.size;
       const hb = getSquadBonuses();
-      const critChance = 0.08 + toInt(state.critLvl) * 0.05 + hb.critPct;
+      const critChance = 0.06 + toInt(state.critLvl) * 0.03 + hb.critPct;
       const isCrit = isBombMove || Math.random() < critChance;
       const lvlCfg = battleMode === 'campaign' ? getLevelConfig(activeLevel) : null;
       const elemBonus = (lvlCfg && lvlCfg.mod && lvlCfg.mod.type === 'element' && firstColor === lvlCfg.mod.elemIdx) ? 1.5 : 1.0;
@@ -2580,7 +2815,7 @@
       if (iceCracked > 0) showToast(`Лёд расколот! +${iceCracked * 12} урона`);
       const blitzCoinMult = (lvlCfg && lvlCfg.mod && lvlCfg.mod.type === 'blitz') ? 1.5 : 1.0;
       const dmg = Math.round(calcChainDamage(clearCount) * elemBonus * (isCrit ? 1.8 : 1)) + iceCracked * 12;
-      const coinBonus = Math.round((clearCount * 3 + iceCracked * 10) * blitzCoinMult * (1 + hb.coinPct) * (Date.now() < toInt(state.boostUntil) ? 2 : 1));
+      const coinBonus = Math.max(2, Math.round((clearCount * 1.5 + iceCracked * 5) * blitzCoinMult * (1 + hb.coinPct) * (Date.now() < toInt(state.boostUntil) ? 2 : 1)));
       lastMatchActionAt = Date.now();
 
       // Collapse gravity & refill
@@ -2595,9 +2830,13 @@
             survivors.push({ color: spawnBombColor, bomb: true, fresh: true });
           }
         }
-        while (survivors.length < BOARD_SIZE) survivors.push(randomCell(true));
         for (let r = 0; r < BOARD_SIZE; r++) {
-          board[(BOARD_SIZE - 1 - r) * BOARD_SIZE + c] = survivors[r];
+          const targetIdx = (BOARD_SIZE - 1 - r) * BOARD_SIZE + c;
+          if (r < survivors.length) {
+            board[targetIdx] = survivors[r];
+          } else {
+            board[targetIdx] = { color: pickDampenedColor(targetIdx), bomb: false, ice: false, fresh: true };
+          }
         }
       }
       if (!hasAnyValidMove()) shuffleBoard();
@@ -2952,9 +3191,10 @@
 
     // --- Upgrades, Missions & Stars ---
     const UPGRADES = [
-      { id: 'atkLvl',   title: 'Сила удара',  desc: '+22% к урону матчей', base: 100, max: 15 },
-      { id: 'movesLvl', title: 'Запас ходов', desc: '+1 ход на каждом уровне', base: 250, max: 5 },
-      { id: 'critLvl',  title: 'Шанс крита',  desc: '+5% шанс крита', base: 150, max: 8 }
+      { id: 'atkLvl',   title: 'Сила удара',       desc: '+18% к урону матчей',              base: 150, exp: 1.56, max: 30 },
+      { id: 'hpLvl',    title: 'Здоровье отряда',  desc: '+10% к макс. HP всех 3 героев',    base: 180, exp: 1.56, max: 25 },
+      { id: 'critLvl',  title: 'Шанс крита',       desc: '+3% шанс крита',                   base: 220, exp: 1.56, max: 15 },
+      { id: 'movesLvl', title: 'Запас ходов',      desc: '+1 ход на каждом уровне',          base: 350, exp: 1.62, max: 10 }
     ];
 
     function renderUpgradesModal() {
@@ -2962,10 +3202,10 @@
       if (!b) return;
       b.innerHTML = UPGRADES.map(u => {
         const l = toInt(state[u.id]);
-        const cost = Math.floor(u.base * Math.pow(1.48, l));
+        const cost = Math.floor(u.base * Math.pow(u.exp || 1.56, l));
         const maxed = l >= u.max;
         return `<div class="lb-row">
-          <div><div style="font-size:12.5px;font-weight:800;">${u.title} (Ур. ${l})</div><div style="font-size:10.5px;color:#637067;">${u.desc}</div></div>
+          <div><div style="font-size:12.5px;font-weight:800;">${u.title} (Ур. ${l}/${u.max})</div><div style="font-size:10.5px;color:#637067;">${u.desc}</div></div>
           <button type="button" class="btn btn-sage" style="padding:6px 10px;font-size:11px;" ${maxed ? 'disabled' : ''} onclick="buyUpgrade('${u.id}', ${cost})">${maxed ? 'МАКС' : `${formatNum(cost)} мон.`}</button>
         </div>`;
       }).join('');
@@ -2980,8 +3220,8 @@
     }
 
     const DAILY_MISSIONS = [
-      { id: 'm1', title: 'Собери 5 цепочек', target: 5, get: () => state.dailyMatches, coins: 90, pts: 2 },
-      { id: 'm2', title: 'Пройди 2 волны фарма', target: 2, get: () => state.dailyWaves, coins: 120, pts: 3 }
+      { id: 'm1', title: 'Собери 5 цепочек', target: 5, get: () => state.dailyMatches, coins: 50, pts: 2 },
+      { id: 'm2', title: 'Пройди 2 волны фарма', target: 2, get: () => state.dailyWaves, coins: 70, pts: 3 }
     ];
 
     function renderMissionsModal() {
