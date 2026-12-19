@@ -2043,6 +2043,451 @@
       animation: storyGoPulse 1.9s ease-in-out infinite;
       will-change: transform;
     }
+    /* === GOOGLE PLAY v2: NATIVE 5-TAB MOBILE RPG + FLOATING DOCK + CANVAS FX === */
+    #fxCanvas {
+      position: fixed; inset: 0; width: 100vw; height: 100dvh;
+      pointer-events: none; z-index: 60;
+    }
+    .bottom-nav { display: none !important; } /* replaced by glossy floating 5-tab dock */
+    .gp2-view {
+      position: absolute; inset: 0; bottom: 72px;
+      overflow-y: auto; overflow-x: hidden;
+      padding: calc(10px + env(safe-area-inset-top, 0px)) 14px 18px;
+      display: flex; flex-direction: column; gap: 11px;
+      z-index: 25;
+      background: radial-gradient(circle at 50% 0%, var(--gp2-bg-top, #E9F5EC) 0%, #F4EFE4 68%);
+      -webkit-overflow-scrolling: touch;
+      animation: gp2TabIn 0.22s cubic-bezier(0.22, 1, 0.36, 1) both;
+      will-change: transform, opacity;
+    }
+    .gp2-view.hidden { display: none !important; }
+    @keyframes gp2TabIn {
+      0% { opacity: 0; transform: translate3d(0, 10px, 0); }
+      100% { opacity: 1; transform: translate3d(0, 0, 0); }
+    }
+    /* Airy Home Top Bar */
+    .gp2-topbar {
+      display: flex; align-items: center; justify-content: space-between; gap: 6px;
+    }
+    .gp2-rank-pill {
+      display: inline-flex; align-items: center; gap: 5px;
+      padding: 5px 10px; border-radius: 99px;
+      background: linear-gradient(180deg, #FEF9E7 0%, #FDE68A 100%);
+      border: 1.5px solid #D4A943; color: #78350F;
+      font-size: 11px; font-weight: 900;
+      box-shadow: 0 2px 0 #B45309;
+      flex-shrink: 0;
+    }
+    .gp2-res-row {
+      display: flex; align-items: center; gap: 5px; flex-wrap: nowrap;
+    }
+    .gp2-res-pill {
+      padding: 4px 8px; border-radius: 99px;
+      background: rgba(255,253,249,0.92); border: 1.5px solid #DDD2BC;
+      font-size: 10.5px; font-weight: 800; color: #1D2A23;
+      white-space: nowrap; font-variant-numeric: tabular-nums;
+      box-shadow: inset 0 1px 0 #FFFFFF;
+    }
+    /* Spacious Hero Trio Podium */
+    .gp2-podium {
+      position: relative;
+      border-radius: 24px;
+      padding: 18px 10px 16px;
+      background: var(--gp2-podium-bg, linear-gradient(180deg, #D9F0DE 0%, #A9D8B5 62%, #7EB88D 100%));
+      border: 2.5px solid #D4A943;
+      box-shadow: inset 0 2px 0 rgba(255,255,255,0.65), 0 8px 22px rgba(29,42,35,0.14);
+      overflow: hidden;
+    }
+    .gp2-podium-label {
+      text-align: center; font-size: 11px; font-weight: 900; letter-spacing: 0.4px;
+      color: var(--gp2-podium-txt, #1D4A36); margin-bottom: 10px;
+      text-transform: uppercase;
+    }
+    .gp2-trio-row {
+      display: grid; grid-template-columns: 1fr 1.16fr 1fr; gap: 8px; align-items: end;
+      position: relative; z-index: 2;
+    }
+    @keyframes gp2HeroBob {
+      0%, 100% { transform: translate3d(0, 0, 0); }
+      50% { transform: translate3d(0, -5px, 0); }
+    }
+    .gp2-hero-pedestal {
+      display: flex; flex-direction: column; align-items: center; gap: 4px;
+      padding: 10px 6px 8px; border-radius: 18px;
+      background: linear-gradient(180deg, rgba(255,253,249,0.92), rgba(247,241,226,0.95));
+      border: 2px solid #D4A943;
+      box-shadow: inset 0 1.5px 0 #FFFFFF, 0 5px 0 rgba(120,53,15,0.22);
+      animation: gp2HeroBob 3s ease-in-out infinite;
+    }
+    .gp2-hero-pedestal.center {
+      padding: 14px 8px 10px;
+      box-shadow: inset 0 2px 0 #FFFFFF, 0 0 18px rgba(251,191,36,0.45), 0 6px 0 rgba(120,53,15,0.28);
+      animation-delay: 0.5s;
+    }
+    .gp2-hero-pedestal:nth-child(3) { animation-delay: 1s; }
+    .gp2-hero-nm { font-size: 9.5px; font-weight: 900; color: #1D2A23; text-align: center; line-height: 1.15; }
+    .gp2-hero-lv { font-size: 8.5px; font-weight: 800; color: #2E6F5E; }
+    /* Sleek Sleep Chest Bar */
+    .gp2-sleep-card {
+      display: flex; align-items: center; justify-content: space-between; gap: 8px;
+      padding: 10px 12px; border-radius: 16px;
+      background: linear-gradient(180deg, #FFFDF9 0%, #F7EFE0 100%);
+      border: 1.5px solid #D9C9AA;
+      box-shadow: inset 0 1px 0 #FFFFFF, 0 3px 0 #CBB996;
+    }
+    /* Big Primary Battle CTA with Shimmer */
+    @keyframes gp2Shimmer {
+      0% { transform: translateX(-120%) skewX(-18deg); }
+      60%, 100% { transform: translateX(220%) skewX(-18deg); }
+    }
+    .gp2-play-cta {
+      position: relative; overflow: hidden; width: 100%;
+      padding: 15px 18px; border-radius: 18px;
+      background: linear-gradient(180deg, #22C55E 0%, #15803D 100%);
+      border: 2.5px solid #FDE68A;
+      color: #FFFDF9; font-size: 16.5px; font-weight: 900; letter-spacing: 0.3px;
+      text-shadow: 0 2px 0 rgba(0,0,0,0.22);
+      box-shadow: inset 0 2px 0 rgba(255,255,255,0.45), 0 6px 0 #14532D, 0 12px 24px rgba(21,128,61,0.34);
+      transition: transform 0.08s ease;
+    }
+    .gp2-play-cta::after {
+      content: ''; position: absolute; top: 0; bottom: 0; width: 42%;
+      background: linear-gradient(90deg, transparent, rgba(255,255,255,0.36), transparent);
+      animation: gp2Shimmer 3.2s ease-in-out infinite;
+    }
+    .gp2-play-cta:active { transform: translateY(3px); box-shadow: inset 0 2px 0 rgba(255,255,255,0.35), 0 3px 0 #14532D; }
+    .gp2-quick-row { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+    .gp2-quick-pill {
+      padding: 10px 12px; border-radius: 14px; text-align: center;
+      background: linear-gradient(180deg, #FFFDF9, #F1E9D9);
+      border: 1.5px solid #D6C7AA;
+      box-shadow: 0 3px 0 #C4B392;
+      font-size: 12px; font-weight: 900; color: #1D2A23;
+    }
+    .gp2-quick-pill span { display: block; font-size: 9.5px; font-weight: 700; color: #2E6F5E; margin-top: 1px; }
+    /* Segmented Sub-Tabs (Power & Hero Role Filter) */
+    .gp2-seg-row { display: flex; gap: 6px; background: rgba(29,42,35,0.06); padding: 4px; border-radius: 13px; }
+    .gp2-seg-btn {
+      flex: 1; padding: 7px 6px; border-radius: 10px; font-size: 11px; font-weight: 800; color: #5B6860;
+    }
+    .gp2-seg-btn.active {
+      background: linear-gradient(180deg, #2E6F5E, #1F5144); color: #FFFDF9;
+      box-shadow: 0 2px 6px rgba(31,81,68,0.28);
+    }
+    /* Spacious 2-Col Roster Cards */
+    .gp2-hero-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+    .gp2-hcard {
+      display: flex; flex-direction: column; align-items: center; gap: 4px;
+      padding: 10px 8px; border-radius: 16px;
+      background: linear-gradient(180deg, #FFFDF9 0%, #F7F1E4 100%);
+      border: 2px solid #DDD2BC;
+      box-shadow: 0 3px 8px rgba(29,42,35,0.08);
+    }
+    .gp2-hcard.equipped { border-color: #10B981; background: linear-gradient(180deg, #ECFDF5 0%, #FFFDF9 100%); }
+    .gp2-hcard.r-rare { border-color: #3B82F6; }
+    .gp2-hcard.r-epic { border-color: #8B5CF6; }
+    .gp2-hcard.r-legendary { border-color: #F59E0B; box-shadow: 0 3px 12px rgba(245,158,11,0.26); }
+    .gp2-hcard.locked { opacity: 0.56; filter: grayscale(0.45); }
+    /* Full-Screen Card Rows (Power / More) */
+    .gp2-section-title { font-size: 14px; font-weight: 900; color: #1D2A23; display: flex; align-items: center; justify-content: space-between; }
+    .gp2-list-card {
+      display: flex; align-items: center; justify-content: space-between; gap: 8px;
+      padding: 10px 12px; border-radius: 15px;
+      background: #FFFDF9; border: 1.5px solid #DFD4BE;
+      box-shadow: 0 2px 6px rgba(29,42,35,0.06);
+    }
+    /* Floating Glossy 5-Tab Bottom Dock */
+    #gpDock {
+      position: fixed; left: 50%; transform: translateX(-50%);
+      bottom: 0; width: 100%; max-width: 460px;
+      padding: 7px 8px max(9px, env(safe-area-inset-bottom, 0px));
+      background: rgba(255, 253, 249, 0.94);
+      backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px);
+      border-top: 2px solid #D9C9AA;
+      box-shadow: 0 -6px 22px rgba(29,42,35,0.12);
+      display: grid; grid-template-columns: repeat(5, 1fr); gap: 4px;
+      z-index: 45;
+    }
+    #gpDock.hidden { display: none !important; }
+    .gp-dock-btn {
+      position: relative; display: flex; flex-direction: column; align-items: center; justify-content: center;
+      gap: 2px; padding: 6px 2px; border-radius: 13px;
+      font-size: 9.5px; font-weight: 800; color: #637067;
+      transition: background 0.16s ease, color 0.16s ease, transform 0.1s ease;
+    }
+    .gp-dock-btn.active {
+      background: linear-gradient(180deg, #2E6F5E 0%, #1F5144 100%);
+      color: #FFFDF9;
+      box-shadow: inset 0 1px 0 rgba(255,255,255,0.28), 0 3px 8px rgba(31,81,68,0.3);
+      transform: translateY(-2px);
+    }
+    .gp-dock-dot {
+      position: absolute; top: 3px; right: 11px;
+      width: 9px; height: 9px; border-radius: 50%;
+      background: #EF4444; border: 1.5px solid #FFFDF9;
+    }
+    .gp-dock-dot.hidden { display: none !important; }
+
+    /* === GOOGLE PLAY v3 FLAGSHIP: DARK-EMERALD / GOLD FANTASY RPG === */
+    html, body, .app-shell {
+      background: #0A1D18 !important;
+      color: #F8F4E8;
+    }
+    .gp2-view {
+      background: linear-gradient(180deg, var(--gp3-sky-top, #0F352B) 0%, #0D2620 48%, #091A16 100%) !important;
+      color: #F8F4E8;
+      padding-bottom: 84px !important;
+    }
+    .gp2-topbar { gap: 6px; position: relative; z-index: 3; }
+    .gp2-rank-pill {
+      background: linear-gradient(180deg, #3B2D0F 0%, #241A08 100%) !important;
+      border: 1.5px solid #D4A943 !important;
+      color: #FDE68A !important;
+      box-shadow: inset 0 1px 0 rgba(253,230,138,0.4), 0 3px 10px rgba(0,0,0,0.45) !important;
+    }
+    .gp2-res-pill {
+      background: linear-gradient(180deg, rgba(16,46,38,0.94), rgba(9,27,22,0.96)) !important;
+      border: 1.5px solid rgba(212,169,67,0.55) !important;
+      color: #F8F4E8 !important;
+      box-shadow: inset 0 1px 0 rgba(255,255,255,0.12), 0 2px 6px rgba(0,0,0,0.35) !important;
+      font-weight: 900 !important;
+    }
+    /* Combat Power (БМ) & Synergy Badges */
+    @keyframes bmPopGold {
+      0% { transform: scale3d(1,1,1); box-shadow: 0 0 0 0 rgba(251,191,36,0.75); }
+      45% { transform: scale3d(1.12,1.12,1); box-shadow: 0 0 18px 6px rgba(251,191,36,0.45); }
+      100% { transform: scale3d(1,1,1); box-shadow: 0 0 0 0 rgba(251,191,36,0); }
+    }
+    .gp3-bm-bar {
+      display: flex; align-items: center; justify-content: space-between; gap: 8px;
+      padding: 7px 12px; border-radius: 14px;
+      background: linear-gradient(90deg, rgba(20,56,46,0.92), rgba(45,35,12,0.92));
+      border: 1.5px solid #D4A943;
+      box-shadow: inset 0 1px 0 rgba(253,230,138,0.38), 0 4px 14px rgba(0,0,0,0.38);
+      position: relative; z-index: 3;
+    }
+    .gp3-bm-val {
+      font-size: 16px; font-weight: 900; color: #FDE047;
+      text-shadow: 0 1px 0 #78350F, 0 0 10px rgba(251,191,36,0.45);
+      font-variant-numeric: tabular-nums;
+    }
+    .gp3-bm-pop { animation: bmPopGold 0.55s ease-out; }
+    .gp3-syn-pill {
+      padding: 3px 8px; border-radius: 99px; font-size: 9.5px; font-weight: 900;
+      background: linear-gradient(180deg, #10B981, #047857);
+      border: 1px solid #A7F3D0; color: #FFFDF9;
+      box-shadow: 0 0 10px rgba(16,185,129,0.55);
+      white-space: nowrap;
+    }
+    .gp3-syn-pill.off {
+      background: rgba(255,255,255,0.08); border-color: rgba(255,255,255,0.2);
+      color: #9CA3AF; box-shadow: none;
+    }
+    /* Living Diorama Hero Trio Podium */
+    .gp2-podium {
+      position: relative; min-height: 228px;
+      display: flex; flex-direction: column; justify-content: flex-end;
+      border-radius: 26px !important;
+      border: 2px solid #D4A943 !important;
+      box-shadow: inset 0 1px 0 rgba(253,230,138,0.55), 0 12px 30px rgba(0,0,0,0.52) !important;
+      padding: 16px 10px 18px !important;
+    }
+    .gp3-parallax-mount {
+      position: absolute; inset: 0; pointer-events: none; z-index: 0; overflow: hidden; border-radius: 24px;
+    }
+    .gp2-podium-label {
+      color: #FEF3C7 !important; text-shadow: 0 2px 6px rgba(0,0,0,0.75);
+      position: relative; z-index: 2; font-size: 12px !important;
+      margin-bottom: auto !important;
+    }
+    .gp2-hero-pedestal {
+      background: linear-gradient(180deg, rgba(19,52,43,0.88), rgba(10,29,24,0.96)) !important;
+      border: 2px solid #D4A943 !important;
+      box-shadow: inset 0 1px 0 rgba(253,230,138,0.45), 0 8px 18px rgba(0,0,0,0.45) !important;
+    }
+    .gp2-hero-pedestal.center {
+      box-shadow: inset 0 2px 0 rgba(253,230,138,0.65), 0 0 24px rgba(251,191,36,0.42), 0 10px 22px rgba(0,0,0,0.52) !important;
+    }
+    .gp2-hero-nm { color: #FEF9E7 !important; }
+    .gp2-hero-lv { color: #6EE7B7 !important; }
+    /* Glass RPG Cards */
+    .gp2-sleep-card, .gp2-list-card {
+      background: linear-gradient(165deg, rgba(19,52,43,0.92) 0%, rgba(10,29,24,0.96) 100%) !important;
+      border: 1.5px solid rgba(212,169,67,0.55) !important;
+      color: #F8F4E8 !important;
+      box-shadow: inset 0 1px 0 rgba(253,230,138,0.25), 0 6px 16px rgba(0,0,0,0.38) !important;
+    }
+    .gp2-sleep-card div, .gp2-list-card div { color: #F8F4E8; }
+    .gp2-quick-pill {
+      background: linear-gradient(180deg, #163E33 0%, #0D2720 100%) !important;
+      border: 1.5px solid rgba(212,169,67,0.65) !important;
+      color: #FEF3C7 !important;
+      box-shadow: inset 0 1px 0 rgba(253,230,138,0.3), 0 4px 0 #071713 !important;
+    }
+    .gp2-quick-pill span { color: #6EE7B7 !important; }
+    .gp2-section-title { color: #FEF3C7 !important; text-shadow: 0 1px 4px rgba(0,0,0,0.55); }
+    .gp2-seg-row {
+      background: rgba(0,0,0,0.35) !important;
+      border: 1px solid rgba(212,169,67,0.35);
+    }
+    .gp2-seg-btn { color: #A7C4BA !important; }
+    .gp2-seg-btn.active {
+      background: linear-gradient(180deg, #D99B26 0%, #A36B0E 100%) !important;
+      color: #FFFDF9 !important;
+      box-shadow: inset 0 1px 0 rgba(255,255,255,0.4), 0 2px 10px rgba(217,155,38,0.45) !important;
+    }
+    /* Rarity Shimmer Hero Cards */
+    @keyframes legendHolo {
+      0%, 100% { box-shadow: 0 0 14px rgba(251,191,36,0.35), inset 0 1px 0 rgba(254,240,138,0.6); }
+      50% { box-shadow: 0 0 24px rgba(251,191,36,0.72), inset 0 1px 0 rgba(254,240,138,0.9); }
+    }
+    @keyframes epicAmethyst {
+      0%, 100% { box-shadow: 0 0 10px rgba(139,92,246,0.32); }
+      50% { box-shadow: 0 0 18px rgba(167,139,250,0.65); }
+    }
+    .gp2-hcard {
+      background: linear-gradient(175deg, #163C32 0%, #0C231D 100%) !important;
+      border: 2px solid rgba(212,169,67,0.42) !important;
+      color: #F8F4E8 !important;
+    }
+    .gp2-hcard.equipped { border-color: #10B981 !important; box-shadow: 0 0 14px rgba(16,185,129,0.45) !important; }
+    .gp2-hcard.r-rare { border-color: #38BDF8 !important; }
+    .gp2-hcard.r-epic { border-color: #A78BFA !important; animation: epicAmethyst 2.6s ease-in-out infinite; }
+    .gp2-hcard.r-legendary { border-color: #FBBF24 !important; animation: legendHolo 2.2s ease-in-out infinite; }
+    /* Dark-Emerald / Gold Bottom Dock */
+    #gpDock {
+      background: linear-gradient(180deg, rgba(13,38,31,0.96), rgba(7,22,18,0.98)) !important;
+      border-top: 2px solid #D4A943 !important;
+      box-shadow: 0 -8px 28px rgba(0,0,0,0.58) !important;
+    }
+    .gp-dock-btn { color: #94B5A9 !important; }
+    .gp-dock-btn.active {
+      background: linear-gradient(180deg, #D99B26 0%, #9E680D 100%) !important;
+      color: #FFFDF9 !important;
+      box-shadow: inset 0 1px 0 rgba(255,255,255,0.45), 0 4px 14px rgba(217,155,38,0.45) !important;
+    }
+    /* Winding S-Curve Fantasy Map Trail */
+    .gp3-trail-wrap { position: relative; padding: 10px 6px 24px; min-height: 440px; }
+    .gp3-map-node {
+      position: absolute; width: 46px; height: 46px; border-radius: 50%;
+      display: flex; flex-direction: column; align-items: center; justify-content: center;
+      font-size: 11px; font-weight: 900; color: #FFFDF9;
+      background: linear-gradient(180deg, #1E4F42, #102B24);
+      border: 2.5px solid #D4A943;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.45);
+      transform: translate(-50%, -50%);
+      z-index: 2;
+    }
+    .gp3-map-node.boss { width: 54px; height: 54px; border-color: #FBBF24; background: linear-gradient(180deg, #7C2D12, #451A03); }
+    @keyframes nodePulseHalo {
+      0%, 100% { box-shadow: 0 0 0 0 rgba(251,191,36,0.72), 0 4px 12px rgba(0,0,0,0.5); }
+      50% { box-shadow: 0 0 0 10px rgba(251,191,36,0), 0 4px 16px rgba(251,191,36,0.65); }
+    }
+    .gp3-map-node.current {
+      background: linear-gradient(180deg, #22C55E, #15803D);
+      border-color: #FEF08A;
+      animation: nodePulseHalo 1.8s ease-in-out infinite;
+    }
+    .gp3-map-node.locked { opacity: 0.45; filter: grayscale(0.5); }
+    /* Forging Anvil (Relics) */
+    .gp3-anvil-stage {
+      text-align: center; padding: 14px 12px; border-radius: 22px;
+      background: radial-gradient(circle at 50% 35%, rgba(251,191,36,0.22), rgba(19,52,43,0.94) 68%, #0B1F1A 100%);
+      border: 2px solid #D4A943;
+      box-shadow: inset 0 1px 0 rgba(253,230,138,0.5), 0 10px 26px rgba(0,0,0,0.5);
+    }
+    .gp3-relic-orb {
+      width: 78px; height: 78px; margin: 4px auto 8px; border-radius: 50%;
+      background: radial-gradient(circle at 35% 30%, #FEF9C3, var(--orb-col, #F59E0B));
+      border: 3px solid #FDE68A;
+      display: flex; align-items: center; justify-content: center;
+      box-shadow: 0 0 26px var(--orb-col, rgba(245,158,11,0.6));
+      animation: gp2HeroBob 2.6s ease-in-out infinite;
+    }
+    .gp3-pity-track {
+      height: 8px; border-radius: 99px; background: rgba(0,0,0,0.45);
+      border: 1px solid rgba(253,230,138,0.4); overflow: hidden; margin: 6px 0;
+    }
+    .gp3-pity-fill { height: 100%; background: linear-gradient(90deg, #F59E0B, #FEF08A); border-radius: 99px; transition: width 0.35s ease; }
+    /* Runic Monolith (Totem) */
+    .gp3-monolith-wrap {
+      display: flex; flex-direction: column; align-items: center; gap: 6px;
+      padding: 10px; border-radius: 22px;
+      background: radial-gradient(circle at 50% 45%, rgba(16,185,129,0.20), #0D2620 75%);
+      border: 2px solid #D4A943;
+      box-shadow: inset 0 1px 0 rgba(253,230,138,0.4);
+    }
+    /* Gear 3-Slot Pedestal */
+    .gp3-gear-pedestals { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
+    .gp3-gear-slot {
+      display: flex; flex-direction: column; align-items: center; gap: 5px;
+      padding: 12px 6px; border-radius: 18px; text-align: center;
+      background: radial-gradient(circle at 50% 25%, var(--slot-glow, rgba(212,169,67,0.28)), #0C231D 78%);
+      border: 2px solid var(--slot-col, #D4A943);
+      box-shadow: 0 6px 16px rgba(0,0,0,0.45);
+    }
+    /* Dual-Layer Boss HP Bar & Hit Flash & Slash Arc */
+    .hp-track { position: relative !important; overflow: hidden !important; background: rgba(0,0,0,0.5) !important; }
+    #bossHpTrail {
+      position: absolute; left: 0; top: 0; bottom: 0;
+      background: rgba(255,255,255,0.88);
+      border-radius: 99px;
+      transition: width 0.55s ease-out;
+      z-index: 1;
+    }
+    #bossHpBar { position: relative; z-index: 2; }
+    .gp3-boss-hitflash { filter: brightness(2.6) drop-shadow(0 0 18px #FFFFFF) !important; transition: filter 0.06s linear; }
+    @keyframes gp3SlashPop {
+      0% { opacity: 0; transform: scale3d(0.6, 0.6, 1) rotate(-22deg); }
+      35% { opacity: 1; transform: scale3d(1.15, 1.15, 1) rotate(-8deg); }
+      100% { opacity: 0; transform: scale3d(1.35, 1.35, 1) rotate(8deg); }
+    }
+    #bossSlashSvg {
+      position: absolute; left: 50%; top: 50%; width: 78px; height: 78px;
+      margin: -39px 0 0 -39px; pointer-events: none; opacity: 0; z-index: 9;
+    }
+    #bossSlashSvg.show { animation: gp3SlashPop 0.28s ease-out forwards; }
+    @keyframes gp3HeroLunge {
+      0% { transform: translate3d(0,0,0) scale3d(1,1,1); }
+      40% { transform: translate3d(0,-14px,0) scale3d(1.09,1.09,1); }
+      100% { transform: translate3d(0,0,0) scale3d(1,1,1); }
+    }
+    .gp3-hero-lunge { animation: gp3HeroLunge 0.28s cubic-bezier(0.22,1,0.36,1); }
+    .gp3-shield-aura { box-shadow: 0 0 14px 3px rgba(56,189,248,0.68) !important; border-color: #38BDF8 !important; }
+    .gp3-fever-vignette {
+      box-shadow: inset 0 0 58px 10px rgba(245,158,11,0.52) !important;
+    }
+    #gp3ChainPill {
+      position: fixed; top: 44%; left: 50%; transform: translateX(-50%);
+      padding: 4px 12px; border-radius: 99px;
+      background: linear-gradient(180deg, #FBBF24, #D97706);
+      border: 1.5px solid #FFFBEB; color: #451A03;
+      font-size: 13px; font-weight: 900; pointer-events: none; z-index: 65;
+      box-shadow: 0 4px 14px rgba(0,0,0,0.45);
+    }
+    #gp3ChainPill.hidden { display: none !important; }
+
+    .app-shell { padding-top: env(safe-area-inset-top, 0px); }
+    .gp-toggle {
+      padding: 5px 12px; border-radius: 99px; font-size: 11px; font-weight: 800;
+      background: #374151; color: #F9FAFB; border: 1px solid #4B5563;
+    }
+    .gp-toggle.on {
+      background: linear-gradient(180deg, #10B981, #059669); color: #FFFDF9; border-color: #047857;
+    }
+    .tg20-race-bar {
+      display: flex; align-items: center; justify-content: space-between; gap: 8px;
+      padding: 8px 12px; border-radius: 14px;
+      background: linear-gradient(90deg, rgba(16,52,43,0.95), rgba(45,35,12,0.95));
+      border: 1.5px solid #D4A943;
+      color: #FEF3C7; font-size: 11px; font-weight: 800;
+      box-shadow: inset 0 1px 0 rgba(253,230,138,0.35), 0 4px 12px rgba(0,0,0,0.35);
+    }
+    .tg20-race-track {
+      height: 6px; border-radius: 99px; background: rgba(0,0,0,0.45);
+      overflow: hidden; margin-top: 4px; border: 1px solid rgba(212,169,67,0.35);
+    }
+    .tg20-race-fill { height: 100%; background: linear-gradient(90deg, #F59E0B, #FDE047); border-radius: 99px; }
   </style>
 </head>
 <body>
@@ -2266,13 +2711,13 @@
             <span class="ambient-spark" style="left:62%;bottom:20%;animation-delay:2.2s;animation-duration:4.1s;"></span>
             <span class="ambient-spark" style="left:82%;bottom:12%;animation-delay:0.6s;animation-duration:4.9s;"></span>
             <span class="ambient-spark" style="left:90%;bottom:26%;animation-delay:2.9s;animation-duration:5.4s;"></span>
-            <div id="bossAvatar" class="boss-avatar"><span class="boss-idle" id="bossSvgMount" style="display:inline-flex;"></span></div>
+            <div id="bossAvatar" class="boss-avatar"><span class="boss-idle" id="bossSvgMount" style="display:inline-flex;"></span><svg id="bossSlashSvg" viewBox="0 0 80 80" fill="none"><path d="M12 68 Q40 36 68 12" stroke="#FEF08A" stroke-width="6" stroke-linecap="round"/><path d="M16 62 Q40 36 64 16" stroke="#FFFFFF" stroke-width="2.5" stroke-linecap="round"/></svg></div>
             <div style="flex:1;min-width:0;">
               <div style="display:flex;align-items:center;justify-content:space-between;gap:6px;font-size:11.5px;font-weight:800;">
                 <span id="bossNameText" style="white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">Туманное облачко</span>
                 <span id="bossHpText" style="color:#B85A41;font-variant-numeric:tabular-nums;flex-shrink:0;">120 / 120</span>
               </div>
-              <div class="hp-track" style="margin-top:3px;"><div id="bossHpBar" class="hp-fill" style="width:100%;"></div></div>
+              <div class="hp-track" style="margin-top:3px;"><div id="bossHpTrail" style="width:100%;"></div><div id="bossHpBar" class="hp-fill" style="width:100%;"></div></div>
               <div style="display:flex;align-items:center;justify-content:flex-end;margin-top:4px;">
                 <span id="bossAtkPill" class="atk-pill">Удар: 3 х.</span>
               </div>
@@ -2296,6 +2741,7 @@
 
       <!-- TAB 2: ФОНД И ТОП (Unified Hub) -->
       <section id="tabHub" class="hidden hub-section">
+        <button type="button" class="btn btn-soft" style="margin-bottom:8px;padding:6px 12px;font-size:11px;font-weight:800;" onclick="tg20CloseRaceHub()">← Назад в меню</button>
         <div class="season-card">
           <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;">
             <span style="display:inline-flex;align-items:center;gap:6px;font-size:14.5px;font-weight:800;">
@@ -3313,9 +3759,10 @@
       const tb = getBossTrophyBonusPct() / 100;
       const tot = getTotemBonuses();
       const gear = getGearBonuses();
+      const synMult = (typeof hasTrioSynergy === 'function' && hasTrioSynergy()) ? 1.15 : 1.0;
       return {
-        atk: 1 + rk.atkPct / 100 + rb.atkPct + tb + tot.atkPct + gear.atkPct,
-        hp: 1 + rk.hpPct / 100 + rb.hpPct + tb + tot.hpPct + gear.hpPct,
+        atk: (1 + rk.atkPct / 100 + rb.atkPct + tb + tot.atkPct + gear.atkPct) * synMult,
+        hp: (1 + rk.hpPct / 100 + rb.hpPct + tb + tot.hpPct + gear.hpPct) * synMult,
         gold: 1 + rk.goldPct / 100 + rb.goldPct + tb + tot.goldPct + gear.goldPct,
         crit: rb.critPct + gear.critPct,
         critDmg: rb.critDmgPct,
@@ -5470,7 +5917,7 @@
         if (bossShield === 0) showToast('Щит пробит!');
       }
       bossHp = Math.max(0, bossHp - rem);
-      triggerBossHitJuice(isCrit, boltColor);
+      triggerBossHitJuice(isCrit, boltColor); if (typeof playSfx === 'function') playSfx(isCrit ? 'crit' : 'match', 4); if (typeof vibratePulse === 'function') vibratePulse(isCrit ? [22, 30, 28] : 16); if (typeof spawnBoardParticles === 'function') spawnBoardParticles(isCrit ? 14 : 7, boltColor || '#FDE047'); if (window.FxCanvas) { const _r = document.getElementById('matchBoard')?.getBoundingClientRect(); if (_r) { window.FxCanvas.burst(_r.left + _r.width/2, _r.top + _r.height*0.45, boltColor || '#FDE047', isCrit ? 22 : 10); if (isCrit) window.FxCanvas.shockwave(_r.left + _r.width/2, _r.top + _r.height*0.45, '#F59E0B'); } }
       { const bEl = document.getElementById('bossVisual') || document.querySelector('.boss-stage'); if (bEl) { bEl.classList.remove('v17-boss-shake'); void bEl.offsetWidth; bEl.classList.add('v17-boss-shake'); } }
       showBossDamageFloat(isCrit ? `КРИТ! −${formatNum(rawDmg)}` : `−${formatNum(rawDmg)}`, isCrit);
 
@@ -6904,6 +7351,806 @@
         });
       }
     })();
+  
+    // === SYNTHESIZED WEB AUDIO SFX & SAFE HAPTICS ===
+    let _gpAudioCtx = null;
+    function getGpAudioCtx() {
+      if (state.soundEnabled === false) return null;
+      try {
+        if (!_gpAudioCtx) _gpAudioCtx = new (window.AudioContext || window.webkitAudioContext)();
+        if (_gpAudioCtx.state === 'suspended') _gpAudioCtx.resume();
+        return _gpAudioCtx;
+      } catch (e) { return null; }
+    }
+    function playSfx(type, chainLen = 3) {
+      const ctx = getGpAudioCtx();
+      if (!ctx) return;
+      try {
+        const now = ctx.currentTime;
+        const osc = ctx.createOscillator();
+        const gain = ctx.createGain();
+        osc.connect(gain); gain.connect(ctx.destination);
+        if (type === 'select') {
+          osc.type = 'sine'; osc.frequency.setValueAtTime(520, now);
+          osc.frequency.exponentialRampToValueAtTime(680, now + 0.05);
+          gain.gain.setValueAtTime(0.05, now); gain.gain.exponentialRampToValueAtTime(0.001, now + 0.06);
+          osc.start(now); osc.stop(now + 0.07);
+        } else if (type === 'match') {
+          const base = 420 + Math.min(8, Math.max(0, chainLen - 3)) * 55;
+          osc.type = 'triangle'; osc.frequency.setValueAtTime(base, now);
+          osc.frequency.exponentialRampToValueAtTime(base * 1.45, now + 0.14);
+          gain.gain.setValueAtTime(0.08, now); gain.gain.exponentialRampToValueAtTime(0.001, now + 0.16);
+          osc.start(now); osc.stop(now + 0.18);
+        } else if (type === 'forge_ok') {
+          [880, 1320, 1760].forEach((f, i) => { const o2 = ctx.createOscillator(), g2 = ctx.createGain(); o2.type = 'sine'; o2.frequency.setValueAtTime(f, now + i * 0.045); g2.gain.setValueAtTime(0.10, now + i * 0.045); g2.gain.exponentialRampToValueAtTime(0.001, now + i * 0.045 + 0.34); o2.connect(g2); g2.connect(ctx.destination); o2.start(now + i * 0.045); o2.stop(now + i * 0.045 + 0.36); });
+        } else if (type === 'bomb') {
+          osc.type = 'sawtooth'; osc.frequency.setValueAtTime(160, now);
+          osc.frequency.exponentialRampToValueAtTime(42, now + 0.28);
+          gain.gain.setValueAtTime(0.14, now); gain.gain.exponentialRampToValueAtTime(0.001, now + 0.30);
+          osc.start(now); osc.stop(now + 0.32);
+        } else if (type === 'crit' || type === 'win') {
+          const notes = type === 'win' ? [523, 659, 784, 1046] : [659, 880, 1174];
+          notes.forEach((f, idx) => {
+            const o2 = ctx.createOscillator(), g2 = ctx.createGain();
+            o2.type = 'triangle'; o2.frequency.setValueAtTime(f, now + idx * 0.065);
+            g2.gain.setValueAtTime(0.09, now + idx * 0.065);
+            g2.gain.exponentialRampToValueAtTime(0.001, now + idx * 0.065 + 0.22);
+            o2.connect(g2); g2.connect(ctx.destination);
+            o2.start(now + idx * 0.065); o2.stop(now + idx * 0.065 + 0.24);
+          });
+        } else {
+          osc.type = 'sine'; osc.frequency.setValueAtTime(180, now);
+          osc.frequency.exponentialRampToValueAtTime(110, now + 0.18);
+          gain.gain.setValueAtTime(0.08, now); gain.gain.exponentialRampToValueAtTime(0.001, now + 0.20);
+          osc.start(now); osc.stop(now + 0.22);
+        }
+      } catch (e) {}
+    }
+    function vibratePulse(pattern = 18) {
+      if (state.hapticsEnabled === false) return;
+      try { if (navigator && typeof navigator.vibrate === 'function') navigator.vibrate(pattern); } catch (e) {}
+    }
+    function spawnBoardParticles(count = 10, color = '#FDE047') {
+      const mb = document.getElementById('matchBoard');
+      if (!mb) return;
+      const rc = mb.getBoundingClientRect();
+      if (!rc.width) return;
+      for (let i = 0; i < count; i++) {
+        const p = document.createElement('div');
+        p.className = 'gp-particle';
+        p.style.background = color;
+        const sx = rc.left + rc.width * (0.2 + Math.random() * 0.6);
+        const sy = rc.top + rc.height * (0.2 + Math.random() * 0.6);
+        const ang = Math.random() * Math.PI * 2;
+        const dist = 26 + Math.random() * 44;
+        p.style.left = `${sx}px`; p.style.top = `${sy}px`;
+        p.style.setProperty('--pdx', `${Math.round(Math.cos(ang) * dist)}px`);
+        p.style.setProperty('--pdy', `${Math.round(Math.sin(ang) * dist - 14)}px`);
+        document.body.appendChild(p);
+        setTimeout(() => p.remove(), 540);
+      }
+    }
+
+
+    // === GOOGLE PLAY v2: 60 FPS FULL-VIEWPORT CANVAS VFX ENGINE ===
+    window.FxCanvas = (() => {
+      let cv = null, ctx = null, w = 390, h = 844;
+      const amb = [], bursts = [], rings = [];
+      let raf = null;
+      function getBiomeKey() {
+        const mb = document.getElementById('matchBoard');
+        if (mb && !document.getElementById('battleView')?.classList.contains('hidden')) {
+          return mb.getAttribute('data-biome') || 'forest';
+        }
+        const lv = Math.max(1, toInt(state.maxUnlockedLevel, 1));
+        if (lv <= 625) return 'forest';
+        if (lv <= 1250) return 'beach';
+        if (lv <= 1875) return 'winter';
+        return 'star';
+      }
+      function resize() {
+        if (!cv) return;
+        const dpr = Math.min(2, window.devicePixelRatio || 1);
+        w = window.innerWidth; h = window.innerHeight;
+        cv.width = Math.round(w * dpr); cv.height = Math.round(h * dpr);
+        ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      }
+      function seedAmbient() {
+        amb.length = 0;
+        for (let i = 0; i < 20; i++) {
+          amb.push({
+            x: Math.random() * w, y: Math.random() * h,
+            r: 1.5 + Math.random() * 2.8,
+            vx: -0.25 + Math.random() * 0.5,
+            vy: 0.25 + Math.random() * 0.55,
+            ph: Math.random() * Math.PI * 2
+          });
+        }
+      }
+      function tick() {
+        if (!ctx) return;
+        ctx.clearRect(0, 0, w, h);
+        const bk = getBiomeKey();
+        const col = bk === 'beach' ? 'rgba(254,240,138,0.65)'
+          : (bk === 'winter' ? 'rgba(255,255,255,0.82)'
+            : (bk === 'star' ? 'rgba(253,224,71,0.75)' : 'rgba(250,204,21,0.55)'));
+        // Ambient biome particles
+        for (const p of amb) {
+          p.ph += 0.03;
+          p.x += p.vx + Math.sin(p.ph) * 0.22;
+          p.y += bk === 'winter' ? p.vy * 1.3 : (bk === 'beach' ? -p.vy * 0.7 : -p.vy * 0.35);
+          if (p.y < -10) p.y = h + 10;
+          if (p.y > h + 10) p.y = -10;
+          if (p.x < -10) p.x = w + 10;
+          if (p.x > w + 10) p.x = -10;
+          ctx.globalAlpha = 0.35 + 0.35 * Math.sin(p.ph);
+          ctx.fillStyle = col;
+          ctx.beginPath(); ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2); ctx.fill();
+        }
+        // Expanding shockwave rings
+        for (let i = rings.length - 1; i >= 0; i--) {
+          const rg = rings[i];
+          rg.r += 4.2; rg.life -= 0.045;
+          if (rg.life <= 0) { rings.splice(i, 1); continue; }
+          ctx.globalAlpha = rg.life * 0.75;
+          ctx.strokeStyle = rg.color;
+          ctx.lineWidth = 3 * rg.life;
+          ctx.beginPath(); ctx.arc(rg.x, rg.y, rg.r, 0, Math.PI * 2); ctx.stroke();
+        }
+        // Spark bursts
+        for (let i = bursts.length - 1; i >= 0; i--) {
+          const b = bursts[i];
+          b.x += b.vx; b.y += b.vy; b.vy += 0.14; b.life -= 0.028;
+          if (b.life <= 0) { bursts.splice(i, 1); continue; }
+          ctx.globalAlpha = b.life;
+          ctx.fillStyle = b.color;
+          ctx.beginPath(); ctx.arc(b.x, b.y, b.r * b.life, 0, Math.PI * 2); ctx.fill();
+        }
+        ctx.globalAlpha = 1;
+        raf = requestAnimationFrame(tick);
+      }
+      return {
+        init() {
+          cv = document.getElementById('fxCanvas');
+          if (!cv) return;
+          ctx = cv.getContext('2d');
+          resize(); seedAmbient();
+          window.addEventListener('resize', resize);
+          if (!raf) raf = requestAnimationFrame(tick);
+        },
+        burst(x, y, color = '#FDE047', count = 16) {
+          for (let i = 0; i < count; i++) {
+            const a = (Math.PI * 2 * i) / count + Math.random() * 0.35;
+            const sp = 2.0 + Math.random() * 3.8;
+            bursts.push({ x, y, vx: Math.cos(a) * sp, vy: Math.sin(a) * sp - 1.2, r: 2.5 + Math.random() * 3, color, life: 1 });
+          }
+        },
+        shockwave(x, y, color = '#F59E0B') {
+          rings.push({ x, y, r: 10, color, life: 1 });
+        }
+      };
+    })();
+
+    // === 5-TAB FULL-SCREEN CONTROLLER ===
+    let gp2ActiveTab = 'home';
+    let gp2HeroFilter = 'all';
+    let gp2PowerTab = 'relics';
+    let gp2MapChapter = 0;
+
+    function gp2HideAllTabs() {
+      ['gpTabHome','gpTabMap','gpTabHeroes','gpTabPower','gpTabMore'].forEach(id => {
+        document.getElementById(id)?.classList.add('hidden');
+      });
+    }
+    function gp2SwitchTab(tab) {
+      gp2ActiveTab = tab;
+      gp2HideAllTabs();
+      const map = { home:'gpTabHome', map:'gpTabMap', heroes:'gpTabHeroes', power:'gpTabPower', more:'gpTabMore' };
+      const btnMap = { home:'dockHome', map:'dockMap', heroes:'dockHeroes', power:'dockPower', more:'dockMore' };
+      document.getElementById(map[tab])?.classList.remove('hidden');
+      Object.values(btnMap).forEach(bid => document.getElementById(bid)?.classList.remove('active'));
+      document.getElementById(btnMap[tab])?.classList.add('active');
+      document.getElementById('gpDock')?.classList.remove('hidden');
+      if (tab === 'home') gp2RefreshHome();
+      else if (tab === 'map') gp2RefreshMap();
+      else if (tab === 'heroes') gp2RefreshHeroes();
+      else if (tab === 'power') gp2RefreshPower();
+      else if (tab === 'more') gp2RefreshMore();
+      gp2UpdateDockDots();
+    }
+    function gp2UpdateDockDots() {
+      const anyPower = RELICS.some(r => getRelicLvl(r.id) < r.max && toInt(state.dust,0) >= getRelicUpgradeCost(r))
+        || TOTEM_BRANCHES.some(b => getTotemLvl(b.id) < b.max && toInt(state.coins,0) >= getTotemCost(b.id).coins && toInt(state.dust,0) >= getTotemCost(b.id).dust);
+      document.getElementById('dockPowerDot')?.classList.toggle('hidden', !anyPower);
+      syncDailyPuzzles();
+      const pLeft = DAILY_PUZZLES.some(p => !state.puzzlesSolved[p.id]);
+      const eReady = (state.expeditions || []).some(e => Date.now() >= e.endTs);
+      document.getElementById('dockMoreDot')?.classList.toggle('hidden', !(pLeft || eReady));
+    }
+    function gp2StartCurrentLevel() {
+      const lv = Math.max(1, toInt(state.maxUnlockedLevel, 1));
+      gp2HideAllTabs();
+      document.getElementById('gpDock')?.classList.add('hidden');
+      startCampaignLevel(lv);
+    }
+    function gp2RefreshHome() {
+      const lv = Math.max(1, toInt(state.maxUnlockedLevel, 1));
+      const rk = getRankObj();
+      setElText('gp2RankText', rk.name);
+      setElText('gp2Coins', formatNum(state.coins));
+      setElText('gp2Dust', `${formatNum(state.dust)} п.`);
+      setElText('gp2Gems', `${formatNum(state.gems)} к.`);
+      setElText('gp2PlayCta', `В БОЙ · Ур. ${lv}`);
+      syncDailyBlitz(); syncDailyPuzzles();
+      setElText('gp2BlitzSub', `Билеты: ${state.blitzLeft}/${DAILY_BLITZ_LIMIT}`);
+      const pDone = DAILY_PUZZLES.filter(p => state.puzzlesSolved[p.id]).length;
+      setElText('gp2PuzSub', `${pDone}/${DAILY_PUZZLES.length} сегодня`);
+      setElText('gp2SleepSub', `Копится: ${formatNum(state.offlineBankedCoins)} мон. · ${formatNum(state.offlineBankedDust)} Пыли`);
+      const bio = getBiome(lv);
+      const pod = document.getElementById('gp2Podium');
+      if (pod) {
+        const pBg = bio.id === 'beach' ? 'linear-gradient(180deg,#C8F4F1 0%,#67CFCB 100%)'
+          : (bio.id === 'winter' ? 'linear-gradient(180deg,#E0F2FE 0%,#93C5FD 100%)'
+            : (bio.id === 'cosmic' ? 'linear-gradient(180deg,#3B2F6B 0%,#1E1B4B 100%)' : 'linear-gradient(180deg,#D9F0DE 0%,#9DD4AC 100%)'));
+        pod.style.setProperty('--gp2-podium-bg', pBg);
+        pod.style.setProperty('--gp2-podium-txt', bio.id === 'cosmic' ? '#FEF3C7' : '#1D4A36');
+      }
+      setElText('gp2BiomeTitle', bio.name);
+      const eq = (state.equippedHeroes || ['corgi','cat','bunny']).slice(0, 3);
+      const order = eq.length === 3 ? [eq[1], eq[0], eq[2]] : eq;
+      const trioEl = document.getElementById('gp2HeroTrio');
+      if (trioEl) {
+        trioEl.innerHTML = order.map((hid, idx) => {
+          const h = HEROES.find(x => x.id === hid) || HEROES[0];
+          const isCtr = idx === 1;
+          return `<div class="gp2-hero-pedestal ${isCtr ? 'center' : ''}" onclick="gp2SwitchTab('heroes')">
+            ${h.svg(isCtr ? 62 : 50)}
+            <div class="gp2-hero-nm">${h.name.split('-')[0]}</div>
+            <div class="gp2-hero-lv">Ур. ${getHeroLvl(h.id)}</div>
+          </div>`;
+        }).join('');
+      }
+    }
+    function gp2RefreshMap() {
+      const maxLv = Math.max(1, toInt(state.maxUnlockedLevel, 1));
+      const curCh = Math.floor((maxLv - 1) / 50);
+      if (gp2MapChapter === 0 && curCh > 0) gp2MapChapter = curCh;
+      const bio = getBiome(gp2MapChapter * 50 + 1);
+      setElText('gp2MapActName', bio.name);
+      setElText('gp2MapProgText', `Уровень ${maxLv} / 2 500`);
+      const chRow = document.getElementById('gp2ChapterRow');
+      if (chRow) {
+        const startC = Math.max(0, gp2MapChapter - 2), endC = Math.min(49, startC + 7);
+        chRow.innerHTML = Array.from({ length: endC - startC + 1 }, (_, i) => {
+          const c = startC + i;
+          return `<button type="button" class="btn ${c === gp2MapChapter ? 'btn-amber' : 'btn-soft'}" style="padding:5px 9px;font-size:10px;white-space:nowrap;" onclick="gp2MapChapter=${c};gp2RefreshMap();">Гл. ${c + 1}</button>`;
+        }).join('');
+      }
+      const grid = document.getElementById('gp2LevelGrid');
+      if (grid) {
+        const sLv = gp2MapChapter * 50 + 1;
+        grid.innerHTML = Array.from({ length: 50 }, (_, i) => {
+          const lv = sLv + i;
+          const unlocked = lv <= maxLv;
+          const isCur = lv === maxLv;
+          const isBoss = lv % 5 === 0;
+          return `<button type="button" class="btn ${isCur ? 'btn-amber' : (unlocked ? (isBoss ? 'btn-sage' : 'btn-soft') : 'btn-soft')}" style="padding:8px 2px;font-size:11px;font-weight:800;opacity:${unlocked ? 1 : 0.42};" ${unlocked ? `onclick="gp2HideAllTabs();document.getElementById('gpDock')?.classList.add('hidden');startCampaignLevel(${lv});"` : 'disabled'}>${lv}${isBoss ? '★' : ''}</button>`;
+        }).join('');
+      }
+    }
+    function gp2SetHeroFilter(r) {
+      gp2HeroFilter = r;
+      document.querySelectorAll('#gp2RoleFilterRow .gp2-seg-btn').forEach(b => b.classList.toggle('active', b.dataset.role === r));
+      gp2RefreshHeroes();
+    }
+    function gp2RefreshHeroes() {
+      const un = HEROES.filter(h => state.heroes?.unlocked?.[h.id]).length;
+      setElText('gp2HeroesCount', `${un}/24`);
+      const eq = state.equippedHeroes || ['corgi','cat','bunny'];
+      const fEl = document.getElementById('gp2ActiveFormation');
+      if (fEl) {
+        fEl.innerHTML = eq.slice(0,3).map(hid => {
+          const h = HEROES.find(x => x.id === hid) || HEROES[0];
+          return `<div class="gp2-hero-pedestal" style="padding:6px 4px;animation:none;">
+            ${h.svg(38)}<div class="gp2-hero-nm">${h.name.split('-')[0]}</div>
+          </div>`;
+        }).join('');
+      }
+      const list = HEROES.filter(h => gp2HeroFilter === 'all' || h.role === gp2HeroFilter);
+      const grid = document.getElementById('gp2HeroGrid');
+      if (grid) {
+        grid.innerHTML = list.map(h => {
+          const own = Boolean(state.heroes?.unlocked?.[h.id]);
+          const inEq = eq.includes(h.id);
+          const rm = ROLE_META[h.role];
+          const lv = getHeroLvl(h.id);
+          return `<div class="gp2-hcard r-${h.rarity} ${inEq ? 'equipped' : ''} ${own ? '' : 'locked'}">
+            ${h.svg(46)}
+            <div style="font-size:10.5px;font-weight:900;text-align:center;">${h.name}</div>
+            <div style="font-size:9px;font-weight:800;color:${rm?.color || '#374151'};">${rm?.label || h.role} · Ур. ${lv}</div>
+            <div style="display:flex;gap:4px;width:100%;margin-top:2px;">
+              ${own ? `<button type="button" class="btn ${inEq ? 'btn-soft' : 'btn-sage'}" style="flex:1;padding:4px 4px;font-size:9px;" onclick="toggleEquipHero('${h.id}');gp2RefreshHeroes();">${inEq ? 'В строю' : 'В отряд'}</button>`
+                : `<span style="font-size:9px;color:#637067;width:100%;text-align:center;">Из сундуков</span>`}
+            </div>
+          </div>`;
+        }).join('');
+      }
+    }
+    function gp2SetPowerTab(t) {
+      gp2PowerTab = t;
+      document.getElementById('gp2SubRelics')?.classList.toggle('active', t === 'relics');
+      document.getElementById('gp2SubTotem')?.classList.toggle('active', t === 'totem');
+      document.getElementById('gp2SubGear')?.classList.toggle('active', t === 'gear');
+      gp2RefreshPower();
+    }
+    function gp2RefreshPower() {
+      setElText('gp2PowerRes', `Мон.: ${formatNum(state.coins)} · Пыль: ${formatNum(state.dust)}`);
+      const body = document.getElementById('gp2PowerBody');
+      if (!body) return;
+      if (gp2PowerTab === 'relics') {
+        body.innerHTML = RELICS.map(r => {
+          const l = getRelicLvl(r.id), cost = getRelicUpgradeCost(r), ch = getRelicChance(r.id), pPct = getRelicPity(r.id) * 5;
+          const maxed = l >= r.max, can = !maxed && toInt(state.dust,0) >= cost;
+          return `<div class="gp2-list-card">
+            <div style="min-width:0;flex:1;">
+              <div style="font-size:12px;font-weight:900;">${r.name} · Ур. ${l}/${r.max}</div>
+              <div style="font-size:9.5px;color:#2E6F5E;font-weight:800;">${r.label.replace('%','')} +${l * r.perLvl}%${maxed ? '' : ` → +${(l+1)*r.perLvl}%`}${pPct > 0 ? ` · Удача +${pPct}%` : ''}</div>
+            </div>
+            <button type="button" class="btn btn-amber" style="padding:6px 9px;font-size:9.5px;white-space:nowrap;" ${can ? '' : 'disabled'} onclick="upgradeRelic('${r.id}');const rc=this.getBoundingClientRect();window.FxCanvas?.burst(rc.left+rc.width/2,rc.top,'#FDE047',18);gp2RefreshPower();">${maxed ? 'МАКС' : `${ch}% · ${formatNum(cost)}п`}</button>
+          </div>`;
+        }).join('');
+      } else if (gp2PowerTab === 'totem') {
+        body.innerHTML = TOTEM_BRANCHES.map(br => {
+          const l = getTotemLvl(br.id), c = getTotemCost(br.id), maxed = l >= br.max;
+          const can = !maxed && toInt(state.coins,0) >= c.coins && toInt(state.dust,0) >= c.dust;
+          return `<div class="gp2-list-card">
+            <div style="min-width:0;flex:1;">
+              <div style="font-size:12.5px;font-weight:900;color:${br.color};">${br.name} · Ур. ${l}/${br.max}</div>
+              <div style="font-size:9.5px;color:#637067;">${br.desc}</div>
+            </div>
+            <button type="button" class="btn btn-amber" style="padding:6px 9px;font-size:9.5px;white-space:nowrap;" ${can ? '' : 'disabled'} onclick="upgradeTotem('${br.id}');const rc=this.getBoundingClientRect();window.FxCanvas?.shockwave(rc.left+rc.width/2,rc.top,'${br.color}');gp2RefreshPower();">${maxed ? 'МАКС' : `${formatNum(c.coins)}м · ${formatNum(c.dust)}п`}</button>
+          </div>`;
+        }).join('');
+      } else {
+        body.innerHTML = GEAR_SLOTS.map(sl => {
+          const g = getGearObj(sl.id), rar = GEAR_RARITIES[Math.min(4, Math.max(0, toInt(g.rarity,0)))], c = getGearUpgradeCost(sl.id);
+          const can = toInt(state.coins,0) >= c.coins && toInt(state.dust,0) >= c.dust;
+          return `<div class="gp2-list-card">
+            <div style="min-width:0;flex:1;">
+              <div style="font-size:12.5px;font-weight:900;">${sl.name} · Ур. ${g.lvl} <span class="v17-rarity-badge" style="background:${rar.color};">${rar.name}</span></div>
+              <div style="font-size:9.5px;color:${sl.color};font-weight:800;">${sl.statDesc}</div>
+            </div>
+            <button type="button" class="btn btn-amber" style="padding:6px 9px;font-size:9.5px;white-space:nowrap;" ${can ? '' : 'disabled'} onclick="upgradeGear('${sl.id}');gp2RefreshPower();">${formatNum(c.coins)}м · ${formatNum(c.dust)}п</button>
+          </div>`;
+        }).join('');
+      }
+    }
+    function gp2RefreshMore() {
+      syncDailyPuzzles();
+      const pDone = DAILY_PUZZLES.filter(p => state.puzzlesSolved[p.id]).length;
+      setElText('gp2MorePuzBadge', `${pDone}/${DAILY_PUZZLES.length}`);
+      const pEl = document.getElementById('gp2MorePuzzles');
+      if (pEl) {
+        pEl.innerHTML = DAILY_PUZZLES.map(p => {
+          const solved = Boolean(state.puzzlesSolved[p.id]);
+          const bReady = solved && Boolean(state.puzzleDustBonusReady?.[p.id]);
+          return `<div class="gp2-list-card">
+            <div style="min-width:0;flex:1;"><div style="font-size:12px;font-weight:900;">${p.title}${solved ? ' ✓' : ''}</div><div style="font-size:9.5px;color:#637067;">+${p.coins}м · +${p.dust}п · +${p.gems}к</div></div>
+            ${bReady ? `<button type="button" class="btn btn-amber" style="padding:5px 8px;font-size:9.5px;" onclick="claimPuzzleDustX2('${p.id}');setTimeout(gp2RefreshMore,550);">×2 Пыль</button>`
+              : `<button type="button" class="btn ${solved ? 'btn-soft' : 'btn-violet'}" style="padding:5px 10px;font-size:10px;" ${solved ? 'disabled' : `onclick="gp2HideAllTabs();document.getElementById('gpDock')?.classList.add('hidden');startDailyPuzzle('${p.id}');"`}>${solved ? 'Готово' : 'Играть'}</button>`}
+          </div>`;
+        }).join('');
+      }
+      const exps = Array.isArray(state.expeditions) ? state.expeditions : [];
+      setElText('gp2MoreExpBadge', `${exps.length}/${EXP_MAX_SLOTS}`);
+      const eEl = document.getElementById('gp2MoreExps');
+      if (eEl) {
+        const activeHtml = exps.map(e => {
+          const h = HEROES.find(x => x.id === e.heroId) || HEROES[0];
+          const ready = Date.now() >= e.endTs;
+          return `<div class="gp2-list-card"><span style="font-size:12px;font-weight:800;">${h.name} · ${e.hours}ч</span><button type="button" class="btn ${ready ? 'btn-amber' : 'btn-soft'}" style="padding:5px 9px;font-size:10px;" ${ready ? `onclick="claimExpedition('${e.id}',false);gp2RefreshMore();"` : 'disabled'}>${ready ? 'Забрать' : 'В пути'}</button></div>`;
+        }).join('');
+        eEl.innerHTML = activeHtml + `<button type="button" class="btn btn-soft" style="width:100%;padding:7px;font-size:11px;" onclick="openExpeditionsModal()">Управление экспедициями</button>`;
+      }
+      const sb = document.getElementById('gp2SoundBtn');
+      if (sb) { const on = state.soundEnabled !== false; sb.textContent = on ? 'ВКЛ' : 'ВЫКЛ'; sb.classList.toggle('on', on); }
+      const hb = document.getElementById('gp2HapticBtn');
+      if (hb) { const on = state.hapticsEnabled !== false; hb.textContent = on ? 'ВКЛ' : 'ВЫКЛ'; hb.classList.toggle('on', on); }
+    }
+
+    // Boot v2 5-tab UI + Canvas FX Engine cleanly on load
+    setTimeout(() => {
+      window.FxCanvas?.init();
+      gp2SwitchTab('home');
+      // Ensure returning from battle restores the floating dock & Map tab
+      const backBtn = document.getElementById('backToMapBtn');
+      if (backBtn && !backBtn._gp2Bound) {
+        backBtn._gp2Bound = true;
+        backBtn.addEventListener('click', () => { gp2SwitchTab('map'); });
+      }
+    }, 120);
+
+  
+
+    // === GOOGLE PLAY v3 FLAGSHIP ENGINE ===
+    let gp3SelectedRelicId = 'feather';
+    let _lastBm = 0;
+
+    function hasTrioSynergy() {
+      const eq = (state.equippedHeroes || []).filter(id => state.heroes?.unlocked?.[id]).slice(0, 3);
+      if (eq.length < 3) return false;
+      const roles = new Set(eq.map(id => HEROES.find(h => h.id === id)?.role));
+      return roles.has('tank') && roles.has('dps') && roles.has('heal');
+    }
+    function getSquadCombatPower() {
+      const m = getV7PermMults();
+      const eq = (state.equippedHeroes || []).filter(id => state.heroes?.unlocked?.[id]).slice(0, 3);
+      let base = 0;
+      eq.forEach(id => {
+        const h = HEROES.find(x => x.id === id);
+        if (!h) return;
+        const lv = getHeroLvl(id);
+        const rar = h.rarity === 'legendary' ? 2.1 : (h.rarity === 'epic' ? 1.6 : (h.rarity === 'rare' ? 1.3 : 1.0));
+        base += Math.round((85 + lv * 34) * rar);
+      });
+      return Math.round(base * (m.atk * 0.58 + m.hp * 0.42) * (1 + toInt(state.atkLvl, 0) * 0.09 + toInt(state.hpLvl, 0) * 0.06));
+    }
+    function getFlagshipParallaxBg(biomeId) {
+      const b = biomeId === 'cozy' ? 'forest' : (biomeId === 'cosmic' ? 'star' : biomeId);
+      if (b === 'beach') {
+        return `<svg viewBox="0 0 400 240" width="100%" height="100%" preserveAspectRatio="xMidYMid slice"><defs><linearGradient id="pxB" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#0EA5A5"/><stop offset="58%" stop-color="#2DD4BF"/><stop offset="100%" stop-color="#FDE68A"/></linearGradient></defs><rect width="400" height="240" fill="url(#pxB)"/><circle cx="315" cy="54" r="32" fill="#FEF08A" opacity="0.88"/><path d="M0 148 Q100 128 200 148 T400 148 V240 H0Z" fill="#0D9488" opacity="0.55"/><path d="M0 172 Q120 154 240 176 T400 168 V240 H0Z" fill="#F59E0B" opacity="0.38"/></svg>`;
+      }
+      if (b === 'winter') {
+        return `<svg viewBox="0 0 400 240" width="100%" height="100%" preserveAspectRatio="xMidYMid slice"><defs><linearGradient id="pxW" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#1E3A8A"/><stop offset="55%" stop-color="#3B82F6"/><stop offset="100%" stop-color="#DBEAFE"/></linearGradient></defs><rect width="400" height="240" fill="url(#pxW)"/><polygon points="0,190 85,78 165,190" fill="#1E40AF" opacity="0.6"/><polygon points="110,200 225,52 340,200" fill="#1D4ED8" opacity="0.5"/><polygon points="240,205 330,92 420,205" fill="#60A5FA" opacity="0.45"/><path d="M0 185 Q200 160 400 185 V240 H0Z" fill="#EFF6FF" opacity="0.55"/></svg>`;
+      }
+      if (b === 'star') {
+        return `<svg viewBox="0 0 400 240" width="100%" height="100%" preserveAspectRatio="xMidYMid slice"><defs><linearGradient id="pxS" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#0F0C29"/><stop offset="55%" stop-color="#302B63"/><stop offset="100%" stop-color="#24243E"/></linearGradient></defs><rect width="400" height="240" fill="url(#pxS)"/><circle cx="72" cy="48" r="2" fill="#FEF08A"/><circle cx="148" cy="30" r="2.6" fill="#FFF"/><circle cx="290" cy="42" r="2" fill="#FDE68A"/><circle cx="342" cy="84" r="1.8" fill="#FFF"/><circle cx="202" cy="68" r="34" fill="#A78BFA" opacity="0.22"/><path d="M0 175 Q110 130 220 165 T400 155 V240 H0Z" fill="#4C1D95" opacity="0.55"/></svg>`;
+      }
+      return `<svg viewBox="0 0 400 240" width="100%" height="100%" preserveAspectRatio="xMidYMid slice"><defs><linearGradient id="pxF" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#0B3B2E"/><stop offset="55%" stop-color="#1E6B4F"/><stop offset="100%" stop-color="#65A30D"/></linearGradient></defs><rect width="400" height="240" fill="url(#pxF)"/><circle cx="200" cy="66" r="46" fill="#FDE68A" opacity="0.24"/><path d="M0 170 Q90 95 190 155 T400 135 V240 H0Z" fill="#114435" opacity="0.72"/><path d="M0 190 Q130 140 260 182 T400 165 V240 H0Z" fill="#0B2E24" opacity="0.88"/></svg>`;
+    }
+
+    // Override gp2RefreshHome to inject Parallax SVG, Combat Power БМ & Synergy
+    const _v2RefreshHome = gp2RefreshHome;
+    gp2RefreshHome = function() {
+      _v2RefreshHome();
+      const lv = Math.max(1, toInt(state.maxUnlockedLevel, 1));
+      const bio = getBiome(lv);
+      const pm = document.getElementById('gp3ParallaxMount');
+      if (pm) pm.innerHTML = getFlagshipParallaxBg(bio.id);
+      const bm = getSquadCombatPower();
+      const bmEl = document.getElementById('gp3BmVal');
+      if (bmEl) {
+        bmEl.textContent = `БМ ${formatNum(bm)}`;
+        if (bm > _lastBm && _lastBm > 0) {
+          bmEl.classList.remove('gp3-bm-pop'); void bmEl.offsetWidth; bmEl.classList.add('gp3-bm-pop');
+        }
+        _lastBm = bm;
+      }
+      const syn = hasTrioSynergy();
+      const sp = document.getElementById('gp3SynPill');
+      if (sp) {
+        sp.classList.toggle('off', !syn);
+        sp.textContent = syn ? 'СИНЕРГИЯ +15% БМ' : 'Собери Танк+ДПС+Хил';
+      }
+    };
+
+    // Override gp2RefreshMap with Winding S-Curve Fantasy Trail
+    gp2RefreshMap = function() {
+      const maxLv = Math.max(1, toInt(state.maxUnlockedLevel, 1));
+      const curCh = Math.floor((maxLv - 1) / 50);
+      if (gp2MapChapter === 0 && curCh > 0) gp2MapChapter = curCh;
+      const bio = getBiome(gp2MapChapter * 50 + 1);
+      setElText('gp2MapActName', bio.name);
+      setElText('gp2MapProgText', `Уровень ${maxLv} / 2 500`);
+      const chRow = document.getElementById('gp2ChapterRow');
+      if (chRow) {
+        const startC = Math.max(0, gp2MapChapter - 2), endC = Math.min(49, startC + 7);
+        chRow.innerHTML = Array.from({ length: endC - startC + 1 }, (_, i) => {
+          const c = startC + i;
+          return `<button type="button" class="btn ${c === gp2MapChapter ? 'btn-amber' : 'btn-soft'}" style="padding:5px 9px;font-size:10px;white-space:nowrap;" onclick="gp2MapChapter=${c};gp2RefreshMap();">Гл. ${c + 1}</button>`;
+        }).join('');
+      }
+      const grid = document.getElementById('gp2LevelGrid');
+      if (grid) {
+        const sLv = gp2MapChapter * 50 + 1;
+        // Show 10 landmark/curated S-curve nodes spanning the chapter (or scrollable 25 nodes)
+        const nodes = [];
+        for (let i = 0; i < 12; i++) {
+          const lv = sLv + Math.round((i / 11) * 49);
+          const x = 50 + Math.sin(i * 0.95) * 32; // %
+          const y = 38 + i * 54; // px
+          nodes.push({ lv, x, y, boss: lv % 5 === 0 || lv % 25 === 0 });
+        }
+        const totalH = nodes[nodes.length - 1].y + 44;
+        const pathD = nodes.map((n, i) => `${i === 0 ? 'M' : 'L'} ${(n.x * 3.4).toFixed(1)} ${n.y}`).join(' ');
+        const svgPath = `<svg width="100%" height="${totalH}" viewBox="0 0 340 ${totalH}" style="position:absolute;left:0;top:0;pointer-events:none;"><path d="${pathD}" stroke="rgba(212,169,67,0.55)" stroke-width="5" stroke-dasharray="8 8" fill="none" stroke-linecap="round"/></svg>`;
+        const btns = nodes.map(n => {
+          const unlocked = n.lv <= maxLv;
+          const isCur = n.lv === maxLv || (maxLv >= sLv && maxLv < sLv + 50 && Math.abs(n.lv - maxLv) <= 2 && n.lv <= maxLv);
+          const cls = `gp3-map-node ${n.boss ? 'boss' : ''} ${isCur ? 'current' : ''} ${unlocked ? '' : 'locked'}`;
+          const icon = n.boss ? '<span style="font-size:11px;line-height:1;">♛</span>' : '';
+          return `<button type="button" class="${cls}" style="left:${n.x}%;top:${n.y}px;" ${unlocked ? `onclick="gp2HideAllTabs();document.getElementById('gpDock')?.classList.add('hidden');startCampaignLevel(${n.lv});"` : 'disabled'}>${icon}<span>${n.lv}</span></button>`;
+        }).join('');
+        grid.style.height = `${totalH}px`;
+        grid.innerHTML = svgPath + btns;
+      }
+    };
+
+    // Override gp2RefreshPower with Forging Anvil (Relics), Runic Monolith (Totem), and 3-Slot Pedestal (Gear)
+    gp2RefreshPower = function() {
+      setElText('gp2PowerRes', `Мон.: ${formatNum(state.coins)} · Пыль: ${formatNum(state.dust)}`);
+      const body = document.getElementById('gp2PowerBody');
+      if (!body) return;
+      if (gp2PowerTab === 'relics') {
+        const r = RELICS.find(x => x.id === gp3SelectedRelicId) || RELICS[0];
+        const l = getRelicLvl(r.id), cost = getRelicUpgradeCost(r), ch = getRelicChance(r.id), pPct = getRelicPity(r.id) * 5;
+        const maxed = l >= r.max, can = !maxed && toInt(state.dust, 0) >= cost;
+        const anvil = `<div class="gp3-anvil-stage">
+          <div style="font-size:10px;font-weight:900;color:#FDE68A;letter-spacing:0.5px;">КУЗНИЦА РЕЛИКВИЙ</div>
+          <div class="gp3-relic-orb" style="--orb-col:${r.color};"><svg width="36" height="36" viewBox="0 0 24 24" fill="none">${r.svg}</svg></div>
+          <div style="font-size:15px;font-weight:900;color:#FFFDF9;">${r.name} · Ур. ${l}/${r.max}</div>
+          <div style="font-size:11px;font-weight:800;color:#6EE7B7;margin:2px 0 6px;">${r.label.replace('%','')} +${l*r.perLvl}%${maxed ? ' (МАКС)' : ` → +${(l+1)*r.perLvl}%`}</div>
+          <div style="display:flex;justify-content:space-between;font-size:10px;font-weight:800;color:#FDE68A;"><span>Шанс успеха: ${ch}%</span><span>Удача +${pPct}%</span></div>
+          <div class="gp3-pity-track"><div class="gp3-pity-fill" style="width:${Math.min(100, pPct * 2)}%;"></div></div>
+          <button type="button" class="gp2-play-cta" style="margin-top:6px;padding:11px;font-size:14px;background:linear-gradient(180deg,#F59E0B,#B45309);" ${can ? '' : 'disabled'} onclick="const prev=getRelicLvl('${r.id}');upgradeRelic('${r.id}');const ok=getRelicLvl('${r.id}')>prev;playSfx(ok?'forge_ok':'fail');const rc=this.getBoundingClientRect();window.FxCanvas?.burst(rc.left+rc.width/2,rc.top-60,ok?'#FDE047':'#EF4444',ok?26:12);if(ok)window.FxCanvas?.shockwave(rc.left+rc.width/2,rc.top-60,'#F59E0B');gp2RefreshPower();">${maxed ? 'МАКСИМУМ' : `КОВАТЬ · ${ch}% · ${formatNum(cost)} Пыли`}</button>
+        </div>`;
+        const grid = `<div style="display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin-top:4px;">` +
+          RELICS.map(x => {
+            const xl = getRelicLvl(x.id), sel = x.id === r.id;
+            return `<button type="button" class="gp2-list-card" style="flex-direction:column;gap:2px;padding:7px 4px;border-color:${sel ? '#FDE047' : 'rgba(212,169,67,0.4)'};${sel ? 'background:#1F4E42!important;' : ''}" onclick="gp3SelectedRelicId='${x.id}';gp2RefreshPower();"><svg width="20" height="20" viewBox="0 0 24 24" fill="none">${x.svg}</svg><span style="font-size:8.5px;font-weight:900;">${xl}/${x.max}</span></button>`;
+          }).join('') + `</div>`;
+        body.innerHTML = anvil + grid;
+      } else if (gp2PowerTab === 'totem') {
+        const pL = getTotemLvl('power'), vL = getTotemLvl('vitality'), fL = getTotemLvl('fortune');
+        const mono = `<div class="gp3-monolith-wrap">
+          <div style="font-size:10.5px;font-weight:900;color:#FDE68A;letter-spacing:0.5px;">РУНИЧЕСКИЙ МОНОЛИТ · ${pL+vL+fL}/150</div>
+          <svg width="150" height="128" viewBox="0 0 150 128" fill="none">
+            <polygon points="75,6 108,34 100,114 50,114 42,34" fill="#13382F" stroke="#D4A943" stroke-width="3"/>
+            <circle cx="75" cy="40" r="10" fill="${pL>0?'#EF4444':'#374151'}" opacity="${0.45 + pL/80}"/>
+            <circle cx="60" cy="76" r="10" fill="${vL>0?'#10B981':'#374151'}" opacity="${0.45 + vL/80}"/>
+            <circle cx="90" cy="76" r="10" fill="${fL>0?'#F59E0B':'#374151'}" opacity="${0.45 + fL/80}"/>
+            <path d="M75 50 L60 66 M75 50 L90 66 M60 86 L90 86" stroke="#FDE68A" stroke-width="2" opacity="0.65"/>
+          </svg>
+        </div>`;
+        body.innerHTML = mono + TOTEM_BRANCHES.map(br => {
+          const l = getTotemLvl(br.id), c = getTotemCost(br.id), maxed = l >= br.max;
+          const can = !maxed && toInt(state.coins,0) >= c.coins && toInt(state.dust,0) >= c.dust;
+          return `<div class="gp2-list-card">
+            <div style="min-width:0;flex:1;">
+              <div style="font-size:12.5px;font-weight:900;color:${br.color};">${br.name} · Ур. ${l}/${br.max}</div>
+              <div style="font-size:9.5px;color:#A7C4BA;">${br.desc}</div>
+            </div>
+            <button type="button" class="btn btn-amber" style="padding:7px 9px;font-size:9.5px;white-space:nowrap;" ${can ? '' : 'disabled'} onclick="upgradeTotem('${br.id}');playSfx('forge_ok');const rc=this.getBoundingClientRect();window.FxCanvas?.shockwave(rc.left+rc.width/2,rc.top,'${br.color}');gp2RefreshPower();">${maxed ? 'МАКС' : `${formatNum(c.coins)}м · ${formatNum(c.dust)}п`}</button>
+          </div>`;
+        }).join('');
+      } else {
+        body.innerHTML = `<div class="gp3-gear-pedestals">` + GEAR_SLOTS.map(sl => {
+          const g = getGearObj(sl.id), rar = GEAR_RARITIES[Math.min(4, Math.max(0, toInt(g.rarity,0)))], c = getGearUpgradeCost(sl.id);
+          const can = toInt(state.coins,0) >= c.coins && toInt(state.dust,0) >= c.dust;
+          return `<div class="gp3-gear-slot" style="--slot-col:${rar.color};--slot-glow:${rar.color}55;">
+            <div style="font-size:10px;font-weight:900;color:#FEF3C7;">${sl.name}</div>
+            <span class="v17-rarity-badge" style="background:${rar.color};">${rar.name}</span>
+            <div style="font-size:13px;font-weight:900;color:#6EE7B7;">Ур. ${g.lvl}</div>
+            <div style="font-size:8.5px;color:#A7C4BA;">${sl.statDesc}</div>
+            <button type="button" class="btn btn-amber" style="width:100%;padding:5px 4px;font-size:8.5px;" ${can ? '' : 'disabled'} onclick="upgradeGear('${sl.id}');playSfx('forge_ok');gp2RefreshPower();">${formatNum(c.coins)}м · ${formatNum(c.dust)}п</button>
+          </div>`;
+        }).join('') + `</div>`;
+      }
+    };
+
+    // Battle Juice Hook: dual-layer white HP trail, white boss hit-flash, slash arc SVG, hero lunge!
+    const _v2ApplyDmg = applyDamageToBoss;
+    applyDamageToBoss = function(rawDmg, isCrit, boltColor, tickBossTurn = false) {
+      const prevPct = Math.max(0, Math.min(100, (bossHp / Math.max(1, bossMaxHp)) * 100));
+      const trail = document.getElementById('bossHpTrail');
+      if (trail) trail.style.width = `${prevPct}%`;
+      const bImg = document.getElementById('bossSvgMount');
+      if (bImg) { bImg.classList.add('gp3-boss-hitflash'); setTimeout(() => bImg.classList.remove('gp3-boss-hitflash'), 120); }
+      const slash = document.getElementById('bossSlashSvg');
+      if (slash) { slash.classList.remove('show'); void slash.offsetWidth; slash.classList.add('show'); }
+      document.querySelectorAll('#squadSlots .hero-card, #squadSlots > div').forEach((el, i) => {
+        if (i === 0 || isCrit) { el.classList.remove('gp3-hero-lunge'); void el.offsetWidth; el.classList.add('gp3-hero-lunge'); }
+      });
+      _v2ApplyDmg(rawDmg, isCrit, boltColor, tickBossTurn);
+      const newPct = Math.max(0, Math.min(100, (bossHp / Math.max(1, bossMaxHp)) * 100));
+      if (trail) setTimeout(() => { trail.style.width = `${newPct}%`; }, 180);
+    };
+
+    // Refresh home immediately for v3 flagship visual boot
+    setTimeout(() => { if (gp2ActiveTab === 'home') gp2RefreshHome(); }, 180);
+
+  
+
+    function toggleGpSound() {
+      state.soundEnabled = state.soundEnabled === false;
+      saveState(); if (typeof gp2RefreshMore === 'function') gp2RefreshMore();
+      if (state.soundEnabled && typeof playSfx === 'function') playSfx('select');
+    }
+    function toggleGpHaptics() {
+      state.hapticsEnabled = state.hapticsEnabled === false;
+      saveState(); if (typeof gp2RefreshMore === 'function') gp2RefreshMore();
+      if (state.hapticsEnabled && typeof vibratePulse === 'function') vibratePulse(25);
+    }
+    function tg20OpenRaceHub() {
+      gp2HideAllTabs();
+      document.getElementById('gpDock')?.classList.add('hidden');
+      document.getElementById('tabIsland')?.classList.add('hidden');
+      document.getElementById('tabHub')?.classList.remove('hidden');
+      if (typeof renderHub === 'function') renderHub();
+    }
+    function tg20CloseRaceHub() {
+      document.getElementById('tabHub')?.classList.add('hidden');
+      gp2SwitchTab('more');
+    }
+    setTimeout(() => {
+      const _origR = gp2RefreshHome;
+      gp2RefreshHome = function() {
+        _origR();
+        const globalAds = Math.max(0, toInt(window.globalTotalAds ?? state.adsWatchedTotal, 0));
+        const pct = Math.min(100, Number(((globalAds / FUND_GOAL) * 100).toFixed(2)));
+        setElText('tg20RacePct', `${pct}%`);
+        const rf = document.getElementById('tg20RaceFill');
+        if (rf) rf.style.width = `${Math.max(4, pct)}%`;
+      };
+      gp2RefreshHome();
+    }, 260);
+
   </script>
+  <canvas id="fxCanvas"></canvas>
+  <div id="gp3ChainPill" class="hidden">×3</div>
+
+  <!-- === GOOGLE PLAY v2: 5 FULL-SCREEN VIEWS === -->
+  <div id="gpTabHome" class="gp2-view">
+    <div class="gp2-topbar">
+      <button type="button" class="gp2-rank-pill" onclick="openRanksModal()">
+        <svg width="13" height="13" viewBox="0 0 24 24" fill="none"><path d="M12 2L19 5V11C19 16 15.5 20.5 12 22C8.5 20.5 5 16 5 11V5L12 2Z" fill="#D97706" stroke="#78350F" stroke-width="1.6"/></svg>
+        <span id="gp2RankText">Новичок</span>
+      </button>
+      <div class="gp2-res-row">
+        <span id="gp2Coins" class="gp2-res-pill">0</span>
+        <span id="gp2Dust" class="gp2-res-pill" style="color:#92400E;">0 п.</span>
+        <span id="gp2Gems" class="gp2-res-pill" style="color:#6D28D9;">0 к.</span>
+      </div>
+    </div>
+
+    <div class="gp3-bm-bar"><div><div style="font-size:8.5px;font-weight:800;color:#A7C4BA;letter-spacing:0.4px;">БОЕВАЯ МОЩЬ</div><div id="gp3BmVal" class="gp3-bm-val">БМ 0</div></div><span id="gp3SynPill" class="gp3-syn-pill off">Синергия</span></div>
+    <div id="gp2Podium" class="gp2-podium">
+      <div id="gp3ParallaxMount" class="gp3-parallax-mount"></div>
+      <div id="gp2BiomeTitle" class="gp2-podium-label">Акт I · Уютный лес</div>
+      <div id="gp2HeroTrio" class="gp2-trio-row"></div>
+    </div>
+
+    <div class="gp2-sleep-card">
+      <div style="min-width:0;flex:1;">
+        <div style="font-size:12.5px;font-weight:900;color:#1D2A23;">Сундук сна <span style="font-size:9.5px;color:#637067;">(макс. 8ч)</span></div>
+        <div id="gp2SleepSub" style="font-size:10.5px;font-weight:800;color:#2E6F5E;">Копится: 0 мон. · 0 Пыли</div>
+      </div>
+      <div style="display:flex;gap:5px;flex-shrink:0;">
+        <button type="button" class="btn btn-soft" style="padding:7px 10px;font-size:10.5px;" onclick="claimOfflineChest(false);gp2RefreshHome();">Забрать</button>
+        <button type="button" class="btn btn-amber" style="padding:7px 10px;font-size:10.5px;" onclick="claimOfflineChest(true);setTimeout(gp2RefreshHome,600);">×2</button>
+      </div>
+    </div>
+
+    <button id="gp2PlayCta" type="button" class="gp2-play-cta" onclick="gp2StartCurrentLevel()">В БОЙ · Ур. 1</button>
+
+    <button type="button" class="tg20-race-bar" onclick="tg20OpenRaceHub()">
+      <div style="flex:1;min-width:0;text-align:left;">
+        <div style="display:flex;justify-content:space-between;gap:6px;">
+          <span>Гонка сезона · 500 000</span>
+          <span id="tg20RacePct" style="color:#FDE047;">0%</span>
+        </div>
+        <div class="tg20-race-track"><div id="tg20RaceFill" class="tg20-race-fill" style="width:6%;"></div></div>
+      </div>
+      <span style="font-size:10px;color:#6EE7B7;flex-shrink:0;">Топ-10 →</span>
+    </button>
+    <div class="gp2-quick-row">
+      <button type="button" class="gp2-quick-pill" onclick="runBlitzFarm();gp2RefreshHome();">
+        Блиц-фарм
+        <span id="gp2BlitzSub">Билеты: 5/5</span>
+      </button>
+      <button type="button" class="gp2-quick-pill" onclick="gp2SwitchTab('more')">
+        Головоломки
+        <span id="gp2PuzSub">0/3 сегодня</span>
+      </button>
+    </div>
+  </div>
+
+  <div id="gpTabMap" class="gp2-view hidden">
+    <div id="gp2MapBanner" class="gp2-sleep-card" style="background:linear-gradient(135deg,#2E6F5E,#1F5144);color:#FFFDF9;border-color:#D4A943;">
+      <div>
+        <div id="gp2MapActName" style="font-size:14px;font-weight:900;">Акт I · Уютный лес</div>
+        <div id="gp2MapProgText" style="font-size:10.5px;opacity:0.9;">Уровень 1 / 2 500</div>
+      </div>
+      <div style="display:flex;gap:5px;">
+        <button type="button" class="btn btn-soft" style="padding:6px 9px;font-size:10px;color:#1D2A23;" onclick="openChronicleModal()">Хроника</button>
+        <button type="button" class="btn btn-amber" style="padding:6px 9px;font-size:10px;" onclick="openRanksModal()">Ранги</button>
+      </div>
+    </div>
+    <div id="gp2ChapterRow" style="display:flex;gap:5px;overflow-x:auto;padding-bottom:2px;"></div>
+    <div id="gp2LevelGrid" class="gp3-trail-wrap"></div>
+  </div>
+
+  <div id="gpTabHeroes" class="gp2-view hidden">
+    <div class="gp2-section-title">
+      <span>Отряд и Герои</span>
+      <span id="gp2HeroesCount" style="font-size:11px;color:#2E6F5E;">3/24</span>
+    </div>
+    <div id="gp2ActiveFormation" class="gp2-trio-row" style="grid-template-columns:repeat(3,1fr);"></div>
+    <div class="gp2-seg-row" id="gp2RoleFilterRow">
+      <button type="button" class="gp2-seg-btn active" data-role="all" onclick="gp2SetHeroFilter('all')">Все</button>
+      <button type="button" class="gp2-seg-btn" data-role="tank" onclick="gp2SetHeroFilter('tank')">Защит.</button>
+      <button type="button" class="gp2-seg-btn" data-role="dps" onclick="gp2SetHeroFilter('dps')">Удар.</button>
+      <button type="button" class="gp2-seg-btn" data-role="heal" onclick="gp2SetHeroFilter('heal')">Целит.</button>
+    </div>
+    <div id="gp2HeroGrid" class="gp2-hero-grid"></div>
+  </div>
+
+  <div id="gpTabPower" class="gp2-view hidden">
+    <div class="gp2-section-title">
+      <span>Сила отряда</span>
+      <span id="gp2PowerRes" style="font-size:10.5px;color:#92400E;">Пыль: 0</span>
+    </div>
+    <div class="gp2-seg-row">
+      <button id="gp2SubRelics" type="button" class="gp2-seg-btn active" onclick="gp2SetPowerTab('relics')">Реликвии</button>
+      <button id="gp2SubTotem" type="button" class="gp2-seg-btn" onclick="gp2SetPowerTab('totem')">Тотем</button>
+      <button id="gp2SubGear" type="button" class="gp2-seg-btn" onclick="gp2SetPowerTab('gear')">Снаряж.</button>
+    </div>
+    <div id="gp2PowerBody" style="display:flex;flex-direction:column;gap:7px;"></div>
+  </div>
+
+  <div id="gpTabMore" class="gp2-view hidden">
+    <div class="gp2-section-title"><span>Ежедневные головоломки</span><span id="gp2MorePuzBadge" style="font-size:10.5px;color:#2E6F5E;">0/3</span></div>
+    <div id="gp2MorePuzzles" style="display:flex;flex-direction:column;gap:6px;"></div>
+
+    <div class="gp2-section-title" style="margin-top:4px;"><span>Экспедиции</span><span id="gp2MoreExpBadge" style="font-size:10.5px;color:#2E6F5E;">0/3</span></div>
+    <div id="gp2MoreExps" style="display:flex;flex-direction:column;gap:6px;"></div>
+
+    <div class="gp2-section-title" style="margin-top:4px;"><span>Настройки и прочее</span></div>
+    <div class="gp2-list-card">
+      <span style="font-size:12px;font-weight:800;">Награды за вход (7 дней)</span>
+      <button type="button" class="btn btn-amber" style="padding:5px 10px;font-size:10.5px;" onclick="document.getElementById('streakModal')?.classList.remove('hidden')">Открыть</button>
+    </div>
+    <div class="gp2-list-card">
+      <span style="font-size:12px;font-weight:800;">Звук (эффекты)</span>
+      <button id="gp2SoundBtn" type="button" class="gp-toggle on" onclick="toggleGpSound();gp2RefreshMore();">ВКЛ</button>
+    </div>
+    <div class="gp2-list-card">
+      <span style="font-size:12px;font-weight:800;">Вибрация</span>
+      <button id="gp2HapticBtn" type="button" class="gp-toggle on" onclick="toggleGpHaptics();gp2RefreshMore();">ВКЛ</button>
+    </div>
+    <div class="gp2-list-card">
+      <span style="font-size:12px;font-weight:800;">Гонка сезона (2× Топ-10 и реф.)</span>
+      <button type="button" class="btn btn-amber" style="padding:5px 10px;font-size:10.5px;" onclick="tg20OpenRaceHub()">Открыть</button>
+    </div>
+    <div class="gp2-list-card">
+      <span style="font-size:12px;font-weight:800;">Магазин Stars (кейсы и баффы)</span>
+      <button type="button" class="btn btn-violet" style="padding:5px 10px;font-size:10.5px;" onclick="tg20OpenRaceHub()">Открыть</button>
+    </div>
+  </div>
+
+  <nav id="gpDock" aria-label="Навигация">
+    <button id="dockHome" type="button" class="gp-dock-btn active" onclick="gp2SwitchTab('home')">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none"><path d="M4 11L12 4L20 11V19C20 19.6 19.6 20 19 20H5C4.4 20 4 19.6 4 19V11Z" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="M9 20V14H15V20" stroke="currentColor" stroke-width="2"/></svg>
+      <span>Остров</span>
+    </button>
+    <button id="dockMap" type="button" class="gp-dock-btn" onclick="gp2SwitchTab('map')">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none"><path d="M3 6L9 4L15 6L21 4V18L15 20L9 18L3 20V6Z" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="M9 4V18M15 6V20" stroke="currentColor" stroke-width="1.8"/></svg>
+      <span>Карта</span>
+    </button>
+    <button id="dockHeroes" type="button" class="gp-dock-btn" onclick="gp2SwitchTab('heroes')">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none"><circle cx="12" cy="8" r="4" stroke="currentColor" stroke-width="2"/><path d="M5 20C5 16.5 8 14 12 14C16 14 19 16.5 19 20" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+      <span>Герои</span>
+    </button>
+    <button id="dockPower" type="button" class="gp-dock-btn" onclick="gp2SwitchTab('power')">
+      <span id="dockPowerDot" class="gp-dock-dot hidden"></span>
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none"><path d="M12 2L14.8 8.2L21.5 9L16.5 13.5L18 20L12 16.6L6 20L7.5 13.5L2.5 9L9.2 8.2L12 2Z" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg>
+      <span>Сила</span>
+    </button>
+    <button id="dockMore" type="button" class="gp-dock-btn" onclick="gp2SwitchTab('more')">
+      <span id="dockMoreDot" class="gp-dock-dot hidden"></span>
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none"><rect x="4" y="4" width="6" height="6" rx="1.5" stroke="currentColor" stroke-width="2"/><rect x="14" y="4" width="6" height="6" rx="1.5" stroke="currentColor" stroke-width="2"/><rect x="4" y="14" width="6" height="6" rx="1.5" stroke="currentColor" stroke-width="2"/><rect x="14" y="14" width="6" height="6" rx="1.5" stroke="currentColor" stroke-width="2"/></svg>
+      <span>Ещё</span>
+    </button>
+  </nav>
 </body>
 </html>
